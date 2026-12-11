@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<title>Nano Banana 3 — v5 Demolab Parallax + Material 3 Real Gemini UI</title>
+<style>
+  @font-face {
+    font-family: 'Google Sans Flex';
+    src: url('../assets/fonts/GoogleSansFlex.woff2') format('woff2');
+    font-weight: 100 1000;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'Noto Sans Thai';
+    src: url('../assets/fonts/NotoSansThai-VF.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  /* Material Design 3 (@material/web) + Demolab Theme Tokens */
+  :root {
+    --md-ref-typeface: 'Google Sans Flex', 'Noto Sans Thai', sans-serif;
+    --md-sys-color-surface: #131314;
+    --md-sys-color-surface-container-lowest: #0E0E0F;
+    --md-sys-color-surface-container-low: #18191B;
+    --md-sys-color-surface-container: #1E1F20;
+    --md-sys-color-surface-container-high: #282A2C;
+    --md-sys-color-surface-container-highest: #333537;
+    --md-sys-color-on-surface: #E3E3E3;
+    --md-sys-color-on-surface-variant: #9AA0A6;
+    --md-sys-color-outline: #8E918F;
+    --md-sys-color-outline-variant: #444746;
+    --md-sys-color-primary: #A8C7FA;
+    --md-sys-color-primary-vivid: #4285F4;
+    --md-sys-color-accent-gold: #FACC15;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #06070B;
+    font-family: var(--md-ref-typeface);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #06070B;
+  }
+
+  .scene { position: absolute; inset: 0; overflow: hidden; }
+
+  /* Safe zone overlay (--safe-zone) */
+  #safe-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 9999; display: none; }
+  #safe-overlay .unsafe-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 20%;
+    background: rgba(239, 68, 68, 0.22); border-bottom: 3px dashed #22C55E;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.92); font: 700 22px var(--md-ref-typeface);
+  }
+  #safe-overlay .unsafe-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 22%;
+    background: rgba(239, 68, 68, 0.22); border-top: 3px dashed #22C55E;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.92); font: 700 22px var(--md-ref-typeface);
+  }
+  #safe-overlay .safe-sides {
+    position: absolute; top: 20%; bottom: 22%; left: 6.5%; right: 6.5%;
+    border-left: 2px dashed rgba(34, 197, 94, 0.75);
+    border-right: 2px dashed rgba(34, 197, 94, 0.75);
+  }
+
+  .safe-box {
+    position: absolute;
+    top: 20%; bottom: 22%; left: 6.5%; right: 6.5%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+
+  .gemini-grad-text {
+    background: linear-gradient(92deg, #4285F4 0%, #9B72CB 38%, #D96570 72%, #EA4335 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .screen-sheen {
+    position: absolute; inset: 0; pointer-events: none; z-index: 25;
+    background: linear-gradient(122deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 24%, rgba(255,255,255,0) 42%, rgba(255,255,255,0.025) 100%);
+  }
+
+  .pixel-chassis {
+    position: relative;
+    background: linear-gradient(145deg, #424754 0%, #161922 24%, #080A0E 60%, #2B303C 100%);
+    box-shadow:
+      0 42px 88px rgba(15, 23, 42, 0.34),
+      0 12px 26px rgba(15, 23, 42, 0.22),
+      0 1.5px 2px rgba(255, 255, 255, 0.45) inset,
+      0 -2px 4px rgba(0, 0, 0, 0.80) inset;
+  }
+
+  .alpha-checker-light {
+    background-color: #F8FAFC;
+    background-image:
+      linear-gradient(45deg, #E2E8F0 25%, transparent 25%),
+      linear-gradient(-45deg, #E2E8F0 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #E2E8F0 75%),
+      linear-gradient(-45deg, transparent 75%, #E2E8F0 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .alpha-checker-dark {
+    background-color: #171A24;
+    background-image:
+      linear-gradient(45deg, #242938 25%, transparent 25%),
+      linear-gradient(-45deg, #242938 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #242938 75%),
+      linear-gradient(-45deg, transparent 75%, #242938 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+
+  .royal-dot-grid {
+    background-image: radial-gradient(rgba(147, 197, 253, 0.32) 1.5px, transparent 1.5px);
+    background-size: 36px 36px;
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <div id="scene-root"></div>
+    <div id="safe-overlay">
+      <div class="unsafe-top">TOP UNSAFE (20% — IG REELS UI)</div>
+      <div class="safe-sides"></div>
+      <div class="unsafe-bottom">BOTTOM UNSAFE (22% — CAPTION / CTA UI)</div>
+    </div>
+  </div>
+
+<script type="module">
+  const params = new URLSearchParams(location.search);
+  const W = parseInt(params.get('w') || '1080', 10);
+  const H = parseInt(params.get('h') || '1920', 10);
+  const FPS = 30;
+
+  const stage = document.getElementById('stage');
+  stage.style.width = `${W}px`;
+  stage.style.height = `${H}px`;
+  const root = document.getElementById('scene-root');
+  const safeOverlay = document.getElementById('safe-overlay');
+
+  const GEMINI_SVG = '../assets/logos/gemini_sparkle_2025.svg';
+  const GOOGLE_G_SVG = '../assets/logos/google_g_2025.svg';
+  const S03_STUDIO_JPG = '../assets/layers/s03_studio_plate.jpg';
+  const S03_THREE_PNG = '../assets/layers/s03_three_alpha.png';
+  const S09_ORIG_JPG = '../assets/layers/s09_toy_original.jpg';
+  const S09_BG_JPG = '../assets/layers/s09_toy_autofill.jpg';
+  const S09_ALPHA_PNG = '../assets/layers/s09_toy_alpha.png';
+
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t), 3);
+  const easeInCubic = (t) => Math.pow(clamp(t), 3);
+  const easeInOutCubic = (t) => { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; };
+  const easeOutQuart = (t) => 1 - Math.pow(1 - clamp(t), 4);
+  const easeOutExpo = (t) => clamp(t) >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t));
+  const easeOutBack = (t, s = 1.2) => { t = clamp(t); return 1 + (s+1)*Math.pow(t-1,3) + s*Math.pow(t-1,2); };
+
+  // Crisp Material 3 Vector Icons
+  const ICO = {
+    menu: (sz=22, col='#C4C7C5') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="${col}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    plus: (sz=22, col='#E3E3E3') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="${col}" stroke-width="2.1" stroke-linecap="round"/></svg>`,
+    mic: (sz=24, col='#E3E3E3') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><rect x="9" y="3" width="6" height="11" rx="3" fill="${col}"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6" stroke="${col}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    send: (sz=20, col='#FFFFFF') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M5 12l7-7 7 7" stroke="${col}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    chevron: (sz=15, col='#C4C7C5') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    layers: (sz=18, col='#A8C7FA') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 3L2 8l10 5 10-5-10-5zM2 13l10 5 10-5M2 18l10 5 10-5" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    palette: (sz=18, col='#FACC15') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="${col}" stroke-width="2"/><circle cx="8.5" cy="10.5" r="1.4" fill="${col}"/><circle cx="12" cy="8" r="1.4" fill="${col}"/><circle cx="15.5" cy="10.5" r="1.4" fill="${col}"/></svg>`,
+    pen: (sz=18, col='#D0BCFF') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M12 19l7-7 3 3-7 7-3-3z" stroke="${col}" stroke-width="2"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" stroke="${col}" stroke-width="2"/></svg>`,
+    bulb: (sz=18, col='#A8C7FA') => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" stroke="${col}" stroke-width="2" stroke-linecap="round"/></svg>`,
+    lens: (sz=24) => `<svg width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="4" stroke="#4285F4" stroke-width="2.2"/><circle cx="12" cy="12" r="3" fill="#EA4335"/><circle cx="17.5" cy="15.5" r="1.5" fill="#34A853"/></svg>`,
+    drive: (sz=48) => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48"><path d="M17 8h14l13 22H30L17 8z" fill="#FFC107"/><path d="M4 30l7 12h26l7-12H4z" fill="#1976D2"/><path d="M17 8L4 30l7 12 13-22-7-12z" fill="#4CAF50"/></svg>`,
+    gmail: (sz=48) => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4" fill="#FFFFFF"/><path d="M6 14v24h8V22l10 8 10-8v16h8V14l-18 14L6 14z" fill="#EA4335"/><path d="M6 14v24h8V22L6 14z" fill="#4285F4"/><path d="M42 14v24h-8V22l8-8z" fill="#34A853"/></svg>`,
+    photos: (sz=48) => `<svg width="${sz}" height="${sz}" viewBox="0 0 48 48"><path d="M24 24H10a7 7 0 0 1 7-7h7v7z" fill="#EA4335"/><path d="M24 24V10a7 7 0 0 1 7 7v7h-7z" fill="#FBBC04"/><path d="M24 24h14a7 7 0 0 1-7 7h-7v-7z" fill="#4285F4"/><path d="M24 24v14a7 7 0 0 1-7-7v-7h7z" fill="#34A853"/></svg>`,
+    avatar: (sz=32) => `
+      <div style="width:${sz}px;height:${sz}px;border-radius:50%;padding:2px;background:conic-gradient(#EA4335 0 90deg,#FBBC04 90deg 180deg,#34A853 180deg 270deg,#4285F4 270deg);display:flex;align-items:center;justify-content:center;">
+        <div style="width:100%;height:100%;border-radius:50%;background:#1E293B;color:#FFFFFF;font-weight:700;font-size:${Math.round(sz*0.46)}px;display:flex;align-items:center;justify-content:center;">S</div>
+      </div>`,
+  };
+
+  function buildStarStreaksSVG(seed, progress, isFinal) {
+    let lines = '';
+    const count = 24;
+    for (let i = 0; i < count; i++) {
+      const ang = (i / count) * Math.PI * 2 + Math.sin(i * 12.7 + seed) * 0.14;
+      const r0 = 170 + (i % 5) * 70 + progress * 350;
+      const len = (120 + (i % 4) * 95) * (1 - progress * 0.35);
+      const x1 = 540 + Math.cos(ang) * r0;
+      const y1 = 960 + Math.sin(ang) * r0;
+      const x2 = 540 + Math.cos(ang) * (r0 + len);
+      const y2 = 960 + Math.sin(ang) * (r0 + len);
+      const op = (0.16 + (i % 3) * 0.14) * clamp(1 - progress * 0.55);
+      const col = isFinal && i % 4 === 0 ? '#FACC15' : '#FFFFFF';
+      lines += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-opacity="${op.toFixed(3)}" stroke-width="${1.3 + (i%3)*0.7}" stroke-linecap="round"/>`;
+    }
+    return `<svg viewBox="0 0 1080 1920" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">${lines}</svg>`;
+  }
+
+  // Typewriter helper: all graphemes are laid out up-front (hidden) so nothing re-centers while typing.
+  function typed(text, nChars, color) {
+    const seg = [...new Intl.Segmenter('th', {granularity:'grapheme'}).segment(text)].map(x=>x.segment);
+    return seg.map((g,i)=>`<span style="opacity:${i < nChars ? 1 : 0};${color||''}">${g}</span>`).join('');
+  }
+  function glowBlobs(t, alphaBase) {
+    const defs = [['#4285F4',-10,2,66,0.30,0.9],['#EA4335',58,8,56,0.37,1.1],['#FACC15',-6,70,58,0.33,0.8],['#34A853',60,76,60,0.41,1.0]];
+    return defs.map(([c,x,y,w,f,ph],i)=>{
+      const dx = Math.sin(t*f*2.2 + ph*3) * 9, dy = Math.cos(t*f*1.9 + ph*5) * 6;
+      const op = alphaBase * (0.85 + 0.15*Math.sin(t*1.6 + i*1.7));
+      return `<div style="position:absolute;left:${(x+dx).toFixed(2)}%;top:${(y+dy).toFixed(2)}%;width:${w}%;height:${(w*0.56).toFixed(1)}%;border-radius:50%;background:radial-gradient(circle, ${c}, transparent 70%);opacity:${op.toFixed(3)};filter:blur(50px);"></div>`;
+    }).join('');
+  }
+
+  // M3-expressive icon blobs + rainbow-edge "Ask" pill (from user's reference bento)
+  function introBlobs(t) {
+    const ic = {
+      mic:'<path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11z"/>',
+      up:'<path d="M11 20V8.8l-4.6 4.6L5 12l7-7 7 7-1.4 1.4L13 8.8V20z"/>',
+      heart:'<path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.700 3.100 5.500 6.300 5.500c2 0 3.200 1 3.700 2 .5-1 1.700-2 3.700-2 3.200 0 5.100 3.200 3.800 6.300C19.500 16.400 12 21 12 21z"/>',
+      film:'<path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4z"/>',
+      crop:'<path d="M17 15h2V7a2 2 0 0 0-2-2H9v2h8zM7 17V1H5v4H1v2h4v10a2 2 0 0 0 2 2h10v4h2v-4h4v-2z"/>',
+      bulb:'<path d="M9 21c0 .6.4 1 1 1h4c.6 0 1-.4 1-1v-1H9zm3-19a7 7 0 0 0-4 12.700V17c0 .6.4 1 1 1h6c.6 0 1-.4 1-1v-2.300A7 7 0 0 0 12 2z"/>'
+    };
+    const svg=(k,sz,c)=>`<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="${c}">${ic[k]}</svg>`;
+    const items = [
+      // [x%, y%, w, h, radius, bg, icon, color, phase]
+      [8, 24.5, 150, 150, 75, '#1F3FA8', 'mic', '#A8C7FA', 0.0],
+      [66, 22.8, 112, 112, 56, '#2B4FD6', 'heart', '#FFFFFF', 1.2],
+      [38, 22.5, 86, 150, 43, '#3B63E8', 'up', '#FFFFFF', 2.1],
+      [80, 33.5, 120, 70, 35, '#1C2A66', 'film', '#A8C7FA', 0.7],
+      [6, 35.5, 96, 96, 48, '#2A2F45', 'crop', '#C4D7FF', 1.7],
+      [74, 62.5, 130, 130, 65, '#2B4FD6', 'bulb', '#FFFFFF', 0.4],
+      [10, 63.5, 170, 80, 40, '#1F3FA8', 'up', '#A8C7FA', 2.6],
+    ];
+    return items.map(([x,y,w,h,r,bg,k,c,ph],i)=>{
+      const dy = Math.sin(t*1.5+ph*2)*14, dx = Math.cos(t*1.1+ph*3)*8, rot = Math.sin(t*0.9+ph)*5;
+      return `<div style="position:absolute;left:${x}%;top:${y}%;width:${w}px;height:${h}px;border-radius:${r}px;background:${bg};box-shadow:inset 0 2px 0 rgba(255,255,255,0.18),0 24px 50px rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;transform:translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${rot.toFixed(1)}deg);">${svg(k,Math.min(w,h)*0.42,c)}</div>`;
+    }).join('') + `<div style="position:absolute;left:36%;top:30.5%;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9CC4FF,#4F8EF7);box-shadow:0 0 90px rgba(100,160,255,0.55);display:flex;align-items:center;justify-content:center;transform:translateY(${(Math.sin(t*1.7)*12).toFixed(1)}px);"><img src="${GEMINI_SVG}" style="width:84px;height:84px;filter:brightness(0) invert(1);"/></div>`;
+  }
+  function askPill(text, n, top) {
+    return `<div style="position:absolute;left:7%;right:7%;top:${top}%;height:150px;">
+      <div style="position:absolute;inset:-6px 0 0 -6px;border-radius:80px;background:linear-gradient(90deg,#F97316 0%,#FACC15 22%,#34A853 48%,#4285F4 72%,rgba(66,133,244,0) 96%);filter:blur(14px);opacity:0.85;"></div>
+      <div style="position:absolute;inset:0;border-radius:75px;padding:3px 0 0 3px;background:linear-gradient(90deg,#F97316 0%,#FACC15 22%,#34A853 48%,#4285F4 72%,rgba(66,133,244,0) 96%);">
+        <div style="width:100%;height:100%;border-radius:73px;background:#050505;display:flex;align-items:center;gap:30px;padding-left:56px;font-size:58px;font-weight:600;color:#fff;white-space:nowrap;">
+          <span style="font-size:76px;font-weight:300;line-height:1;">+</span><span>${typed(text, n, '')}</span>
+        </div></div></div>`;
+  }
+
+  // S01: Wall-to-Wall Monumental Poster Choreography (gemini-frontend-design §2 + Reference S01b)
+  function renderS01(t) {
+    const beats = [
+      { text: 'วันนี้',      t0: 0.133, size: 238, final: false },
+      { text: 'ภาพนิ่ง',     t0: 0.400, size: 224, final: false },
+      { text: 'แยกเลเยอร์',  t0: 0.800, size: 174, final: false },
+      { text: 'ได้เอง.',     t0: 1.267, size: 256, final: true },
+    ];
+    let active = beats[0];
+    for (const b of beats) if (t >= b.t0) active = b;
+
+    const dt = Math.max(0, t - active.t0);
+    const idx = beats.indexOf(active);
+    const nextT0 = idx < beats.length-1 ? beats[idx+1].t0 : active.t0 + 1.2;
+    const nGr = [...new Intl.Segmenter('th',{granularity:'grapheme'}).segment(active.text)].length;
+    const per = Math.min(0.045, (nextT0 - active.t0) * 0.7 / nGr);
+    const nChars = Math.min(nGr, Math.floor(dt / per) + 1);
+    const typing = nChars < nGr;
+    const scale = 1 + dt * 0.03;
+    const txtColor = 'color:#FFFFFF;';
+    const caretOn = typing || (Math.floor(t*3) % 2 === 0 && active.final);
+    return `
+      <div class="scene" style="background: #000000;">
+        ${glowBlobs(t, 0.40)}
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(20,40,110,0.55) 100%);"></div>
+        <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.10) 1.6px, transparent 1.6px);background-size:40px 40px;"></div>
+        <div style="position:absolute;inset:0;opacity:${easeOutCubic(clamp(t/0.5)).toFixed(3)};">${introBlobs(t)}</div>
+        <div style="opacity:${easeOutCubic(clamp((t-0.8)/0.3)).toFixed(3)};">${askPill('Nano Banana 3', Math.max(0, Math.min(13, Math.floor((t-0.9)/0.045))), 62)}</div>
+        <div class="safe-box" style="left: 3.5%; right: 3.5%;">
+          <div style="font-weight: 900; font-size: ${active.size}px; line-height: 1.08; letter-spacing: -0.042em; transform: scale(${scale.toFixed(4)}); white-space: nowrap; text-align: center; filter: drop-shadow(0 10px 30px rgba(0,0,0,0.6));">${typed(active.text, nChars, txtColor)}<span style="display:inline-block;width:0.045em;height:0.8em;margin-left:0.05em;vertical-align:-0.06em;background:#fff;border-radius:3px;opacity:${caretOn ? 0.9 : 0};"></span></div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S02: Gallery-Light Porcelain Stage + Official Gemini Reveal (Reference S02)
+  function renderS02(t) {
+    const localT = t - 2.50;
+    const wordP = easeOutCubic(clamp((localT - 0.16) / 0.45));
+    const blur = lerp(16, 0, easeOutQuart(clamp((localT - 0.16) / 0.40)));
+    const scale = lerp(0.90, 1.02, wordP);
+    const spFly = easeInOutCubic(clamp((localT - 0.10) / 0.50));
+    const spSize = lerp(108, 52, spFly);
+    const spX = lerp(-110, 0, spFly);
+    const spY = lerp(-85, 0, spFly) - Math.sin(spFly * Math.PI) * 50;
+
+    return `
+      <div class="scene" style="background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #F6F8FC 74%, #ECEFF5 100%);">
+        <div class="safe-box">
+          <div style="
+            position: relative; display: inline-flex; align-items: center;
+            transform: scale(${scale.toFixed(4)}); opacity: ${wordP.toFixed(3)}; filter: blur(${blur.toFixed(1)}px);
+          ">
+            <span class="gemini-grad-text" style="font-weight: 500; font-size: 184px; letter-spacing: -0.038em; line-height: 1;">Gemini</span>
+            <img src="${GEMINI_SVG}" style="
+              position: absolute; right: -18px; top: -16px;
+              width: ${spSize.toFixed(1)}px; height: ${spSize.toFixed(1)}px;
+              transform: translate(${spX.toFixed(1)}px, ${spY.toFixed(1)}px);
+            "/>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S03: Demolab nano-banana-parallax Signature Move — Monumental Z-Sandwiched Title ("NANO BANANA") tucked BEHIND Raytraced Translucent Glass "3" + z-near Shallow-DOF Bokeh!
+  function renderS03(t) {
+    const localT = t - 3.50;
+    const p = clamp(localT / 2.0);
+    const enterP = easeOutBack(clamp(localT / 0.48), 1.12);
+    const exitP = easeInCubic(clamp((localT - 1.60) / 0.40));
+
+    const threeScale = lerp(0.62, 1.06, enterP) * lerp(1.0, 2.35, exitP);
+    const threeY = lerp(90, -18, enterP) + Math.sin(localT * 2.0) * 8;
+    const titleScale = lerp(0.88, 1.02, easeOutCubic(clamp(localT / 0.55)));
+    const titleX = lerp(-28, 22, p); // Distinct mid-plane parallax drift!
+    const nearX = lerp(86, 72, p);   // 2.5x faster z-near foreground bokeh!
+
+    return `
+      <div class="scene" style="background: #F4F6FA;">
+        <!-- z-scene (Plane 1): Raytraced Bright White Studio Cyclorama Base -->
+        <img src="${S03_STUDIO_JPG}" style="
+          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+          transform: scale(${(1.02 + p * 0.04).toFixed(4)});
+          opacity: ${(1 - exitP * 0.85).toFixed(3)};
+        "/>
+
+        <!-- z-title (Plane 1.5 — Z-Sandwiched BEHIND the 3D Glass "3"!): Wide Monumental Architectural Typography -->
+        <div class="safe-box" style="left: 2%; right: 2%; z-index: 2; pointer-events: none;">
+          <div style="
+            transform: translate(${titleX.toFixed(1)}px, -485px) scale(${titleScale.toFixed(4)});
+            text-align: center;
+            opacity: ${(easeOutCubic(clamp((localT - 0.08)/0.35)) * (1 - exitP)).toFixed(3)};
+          ">
+            <div style="font-size: 112px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; color: #0F172A; white-space: nowrap;">
+              NANO BANANA
+            </div>
+          </div>
+        </div>
+
+        <!-- z-mid (Plane 2 — IN FRONT of Monumental Typography!): Transparent RGBA Raytraced Glass "3" Cutout -->
+        <img src="${S03_THREE_PNG}" style="
+          position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3;
+          transform: translateY(${threeY.toFixed(1)}px) scale(${threeScale.toFixed(4)});
+          opacity: ${(clamp(localT / 0.14) * (1 - exitP * 0.85)).toFixed(3)};
+          pointer-events: none;
+        "/>
+
+        <!-- z-near (Plane 3): Shallow-DOF Near-Lens Glass Bokeh drifting 2.5x faster -->
+        <div style="
+          position: absolute; left: ${nearX.toFixed(1)}%; top: 67%; z-index: 4;
+          width: 240px; height: 240px; border-radius: 50%;
+          background: radial-gradient(circle at 30% 26%, rgba(255,255,255,0.92) 0%, rgba(96,165,250,0.36) 40%, rgba(250,204,21,0.22) 72%, rgba(255,255,255,0) 100%);
+          filter: blur(14px); transform: translate(-50%, -50%); pointer-events: none;
+        "></div>
+      </div>
+    `;
+  }
+
+  // S04: Reference S04 & S05a Exact Match — Close-up Lower Half of Google Pixel 9 Pro Home Screen on Porcelain White Stage -> Diving into Glowing Gemini Sparkle!
+  function renderS04(t) {
+    const localT = t - 5.50;
+    const riseP = easeOutQuart(clamp(localT / 0.60));
+    const diveP = easeInOutCubic(clamp((localT - 1.22) / 0.78));
+
+    const phoneY = lerp(520, 110, riseP);
+    const zoom = lerp(0.96, 1.0, riseP) * lerp(1.0, 3.8, diveP);
+    const focusX = lerp(0, -52, diveP);
+    const focusY = lerp(0, -175, diveP);
+    const darkFade = easeInCubic(clamp((localT - 1.74) / 0.26));
+
+    const dockIcon = (svg, glow = false) => `
+      <div style="
+        width: 116px; height: 116px; border-radius: 50%;
+        background: #FFFFFF;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: ${glow
+          ? '0 0 56px 22px rgba(255,255,255,0.92), 0 0 110px 30px rgba(250,204,21,0.58), 0 4px 12px rgba(15,23,42,0.18)'
+          : '0 14px 28px rgba(8, 20, 68, 0.28)'};
+        transform: scale(${glow ? (1.06 + diveP * 0.16).toFixed(3) : '1'});
+      ">${svg}</div>
+    `;
+
+    return `
+      <div class="scene" style="background: linear-gradient(180deg, #F8FAFC 0%, #EAEFF7 100%);">
+        <div class="safe-box" style="transform: scale(${zoom.toFixed(4)}) translate(${focusX.toFixed(1)}px, ${focusY.toFixed(1)}px);">
+          <div class="pixel-chassis" style="
+            width: 720px; height: 1120px; border-radius: 92px; padding: 22px;
+            transform: translateY(${phoneY.toFixed(1)}px);
+          ">
+            <div style="
+              width: 100%; height: 100%; border-radius: 72px;
+              background:
+                radial-gradient(circle at 22% 20%, #4F8DFD 0%, rgba(37,99,235,0) 54%),
+                linear-gradient(165deg, #1E56E8 0%, #153EC2 52%, #0B237E 100%);
+              position: relative; overflow: hidden;
+              display: flex; flex-direction: column; justify-content: flex-end;
+              padding: 56px 46px 58px; gap: 38px;
+            ">
+              <div class="screen-sheen"></div>
+              <!-- Subtle sculptural Material You wallpaper diagonal fold -->
+              <div style="
+                position: absolute; top: -120px; right: -140px; width: 540px; height: 540px; border-radius: 50%;
+                background: radial-gradient(circle, rgba(96,165,250,0.42) 0%, rgba(29,78,216,0) 70%);
+              "></div>
+
+              <!-- 4 Iconic Google Circular Dock Icons (Drive, Gmail, Glowing Gemini, Photos — Reference S04 1:1!) -->
+              <div style="display:flex; justify-content:space-between; align-items:center; z-index:2;">
+                ${dockIcon(ICO.drive(58))}
+                ${dockIcon(ICO.gmail(58))}
+                ${dockIcon(`<img src="${GEMINI_SVG}" style="width:66px;height:66px;"/>`, true)}
+                ${dockIcon(ICO.photos(58))}
+              </div>
+
+              <!-- Pixel Bottom Google Search Pill -->
+              <div style="
+                height: 92px; border-radius: 999px;
+                background: rgba(248, 250, 255, 0.96);
+                display: flex; align-items: center; justify-content: space-between;
+                padding: 0 32px;
+                box-shadow: 0 18px 38px rgba(7, 18, 62, 0.30);
+                z-index: 2;
+              ">
+                <img src="${GOOGLE_G_SVG}" style="width:40px;height:40px;"/>
+                <div style="display:flex; align-items:center; gap:26px;">
+                  ${ICO.mic(30, '#4285F4')}
+                  ${ICO.lens(30)}
+                </div>
+              </div>
+
+              <!-- Android Gesture Pill -->
+              <div style="width:190px;height:6px;border-radius:3px;background:rgba(255,255,255,0.72);margin:-10px auto -18px;z-index:2;"></div>
+            </div>
+          </div>
+        </div>
+        ${darkFade > 0.01 ? `<div style="position:absolute;inset:0;background:#050508;opacity:${darkFade.toFixed(3)};"></div>` : ''}
+      </div>
+    `;
+  }
+
+  // S05: Reference S05b Exact Match — Pure Velvet Black Stage + Zero Top Chrome + Centered Sparkle & 2-Line Question + Sleek Single-Row M3 Prompt Pill over Vivid Magenta-Violet Horizon!
+  function renderS05(t) {
+    const localT = t - 7.50;
+    const spP = easeOutBack(clamp(localT / 0.42), 1.15);
+    const camS = lerp(0.97, 1.03, clamp(localT / 2.0));
+
+    const line1 = [
+      { text: 'อยาก', t0: 7.62 },
+      { text: 'แก้',  t0: 7.83 },
+      { text: 'อะไร', t0: 7.98 },
+    ];
+    const line2 = [
+      { text: 'ใน',   t0: 8.23 },
+      { text: 'ภาพ',  t0: 8.36 },
+      { text: 'นี้?', t0: 8.53 },
+    ];
+    const renderWords = (arr) => arr.map((w) => {
+      const wp = t >= w.t0 ? easeOutCubic(clamp((t - w.t0) / 0.18)) : 0;
+      return `<span style="display:inline-block;opacity:${wp.toFixed(3)};transform:translateY(${lerp(16,0,wp).toFixed(1)}px);">${w.text}</span>`;
+    }).join('');
+
+    const barP = easeOutCubic(clamp((localT - 0.14) / 0.40));
+
+    return `
+      <div class="scene" style="background: #050508;">
+        <!-- Vivid Google Keynote Magenta-Fuchsia-Cobalt Horizon Band along bottom 38% (Reference S05b 1:1!) -->
+        <div style="
+          position: absolute; left: -20%; right: -20%; bottom: -10%; height: 54%;
+          background:
+            radial-gradient(ellipse 78% 54% at 50% 94%, #EC4899 0%, rgba(192, 38, 211, 0.72) 34%, rgba(79, 70, 229, 0.28) 58%, rgba(5, 5, 8, 0) 78%),
+            radial-gradient(ellipse 46% 38% at 16% 98%, rgba(217, 70, 239, 0.85) 0%, rgba(5, 5, 8, 0) 72%),
+            radial-gradient(ellipse 46% 38% at 84% 98%, rgba(244, 63, 94, 0.72) 0%, rgba(5, 5, 8, 0) 72%);
+          filter: blur(26px);
+        "></div>
+
+        <div class="safe-box" style="transform: scale(${camS.toFixed(4)}); justify-content: center; gap: 54px;">
+          <img src="${GEMINI_SVG}" style="
+            width: 104px; height: 104px; transform: scale(${spP.toFixed(3)});
+            filter: drop-shadow(0 0 38px rgba(96, 165, 250, 0.55));
+          "/>
+
+          <div style="
+            font-weight: 500; font-size: 68px; line-height: 1.26; letter-spacing: -0.02em;
+            color: #F8FAFC; text-align: center;
+          ">
+            <div>${renderWords(line1)}</div>
+            <div>${renderWords(line2)}</div>
+          </div>
+
+          <!-- Sleek Single-Row Translucent Dark Glass M3 Gemini Pill (Reference S05b 1:1!) -->
+          <div style="
+            width: 860px; height: 96px; border-radius: 999px;
+            background: rgba(24, 25, 32, 0.78);
+            backdrop-filter: blur(28px);
+            border: 1.5px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65), 0 1px 0 rgba(255,255,255,0.16) inset;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 18px 0 34px;
+            margin-top: 38px;
+            opacity: ${barP.toFixed(3)}; transform: translateY(${lerp(22, 0, barP).toFixed(1)}px);
+          ">
+            <div style="display:flex; align-items:center; gap:20px;">
+              ${ICO.plus(26, '#C4C7C5')}
+              <span style="font-size: 28px; color: #9AA0A6; font-weight: 400;">ถาม Gemini</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:18px;">
+              ${ICO.mic(26, '#E3E3E3')}
+              <div style="
+                width: 62px; height: 62px; border-radius: 50%;
+                background: linear-gradient(135deg, #4F8DFD 0%, #2563EB 100%);
+                box-shadow: 0 0 28px rgba(59, 130, 246, 0.75);
+                display: flex; align-items: center; justify-content: center;
+              ">${ICO.send(24, '#FFFFFF')}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S06: Reference S06 Exact Match — Macro Kinetic Typing with Layered Optical Motion-Echo + Royal-Blue Horizon Glow + Electric Blue Laser Cursor!
+  function renderS06(t) {
+    const localT = t - 9.50;
+    const chunks = [
+      { text: 'แยก',      t0: 9.50 },
+      { text: 'วัตถุ',    t0: 9.67 },
+      { text: 'เป็น',     t0: 9.93 },
+      { text: 'เลเยอร์ ', t0: 10.00 },
+      { text: 'พร้อม',    t0: 10.40 },
+      { text: 'พื้น',     t0: 10.63 },
+      { text: 'โปร่งใส',  t0: 10.83 },
+    ];
+    const spans = chunks.map((c) => {
+      const dt = t - c.t0;
+      if (dt < 0) return '';
+      const p = clamp(dt / 0.18);
+      const echoOp = (1 - p) * 0.36;
+      return `<span style="position:relative; display:inline-block; color:#F1F5F9; opacity:${clamp(dt/0.05).toFixed(3)};">
+        ${echoOp > 0.02 ? `<span style="position:absolute;left:-26px;top:0;opacity:${echoOp.toFixed(3)};filter:blur(4px);color:#93C5FD;">${c.text}</span>` : ''}
+        ${c.text}
+      </span>`;
+    }).join('');
+
+    const panX = clamp(localT / 1.45) * -940;
+
+    return `
+      <div class="scene" style="background: #060810;">
+        <!-- Subtle Royal-Blue Lower Horizon Glow (Reference S06 1:1!) -->
+        <div style="
+          position: absolute; left: -10%; right: -10%; bottom: -14%; height: 48%;
+          background: radial-gradient(ellipse 80% 55% at 50% 95%, rgba(37, 99, 235, 0.68) 0%, rgba(29, 78, 216, 0.24) 48%, rgba(6,8,16,0) 78%);
+          filter: blur(24px);
+        "></div>
+
+        <div class="safe-box" style="left: 4%; right: 4%; align-items: flex-start; overflow: hidden;">
+          <div style="
+            display: flex; align-items: center; white-space: nowrap;
+            font-weight: 500; font-size: 138px; letter-spacing: -0.03em;
+            transform: translateX(${panX.toFixed(1)}px);
+          ">
+            ${spans}
+            <span style="
+              display: inline-block; width: 7px; height: 156px; margin-left: 14px; border-radius: 4px;
+              background: #60A5FA;
+              box-shadow: 0 0 34px 8px rgba(59, 130, 246, 0.95), 0 0 80px 16px rgba(96, 165, 250, 0.65);
+            "></span>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S07: Real Gemini M3 Dark-Mode Composer with Attached Studio Photo Thumbnail + @Art Toy & #FACC15 M3 Assist Chips!
+  function renderS07(t) {
+    const localT = t - 11.00;
+    const pushP = easeInOutCubic(clamp((localT - 0.45) / 0.55));
+    const camS = lerp(1.0, 2.22, pushP);
+    const camX = lerp(0, -290, pushP);
+    const camY = lerp(0, -48, pushP);
+    const chipP = easeOutBack(clamp((localT - 0.12) / 0.34), 1.15);
+
+    return `
+      <div class="scene" style="background: #070910;">
+        <div style="
+          position: absolute; left: -15%; right: -15%; bottom: -12%; height: 55%;
+          background: radial-gradient(ellipse 75% 55% at 50% 92%, rgba(37, 99, 235, 0.56) 0%, rgba(139, 92, 246, 0.28) 44%, rgba(7,9,16,0) 76%);
+          filter: blur(26px);
+        "></div>
+        <div class="safe-box" style="transform: scale(${camS.toFixed(4)}) translate(${camX.toFixed(1)}px, ${camY.toFixed(1)}px);">
+          <div style="
+            width: 920px; border-radius: 40px;
+            background: rgba(30, 31, 34, 0.92); backdrop-filter: blur(30px);
+            border: 1.5px solid rgba(255,255,255,0.14);
+            box-shadow: 0 38px 92px rgba(0,0,0,0.75), 0 1px 0 rgba(255,255,255,0.18) inset;
+            padding: 28px 32px 26px; display: flex; flex-direction: column; gap: 22px;
+          ">
+            <!-- Real Gemini Attached Image Preview Tile + Prompt Text -->
+            <div style="display:flex; align-items:center; gap: 20px;">
+              <img src="${S09_ORIG_JPG}" style="width:84px;height:84px;border-radius:18px;object-fit:cover;border:1.5px solid rgba(255,255,255,0.22);box-shadow:0 8px 20px rgba(0,0,0,0.4);"/>
+              <div style="font-size: 34px; font-weight: 500; color: #F1F3F4; line-height: 1.35;">
+                แยกวัตถุเป็นเลเยอร์ พร้อมพื้นโปร่งใส
+              </div>
+            </div>
+            <!-- Material 3 Action & Token Chips Row -->
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap: 12px; transform: scale(${chipP.toFixed(3)}); transform-origin: left center;">
+                <div style="width:46px;height:46px;border-radius:50%;background:#282A2C;display:flex;align-items:center;justify-content:center;">${ICO.plus(22,'#E3E3E3')}</div>
+                <div style="padding: 10px 22px; border-radius: 12px; background: rgba(66,133,244,0.16); border: 1px solid rgba(168,199,250,0.45); color: #A8C7FA; font-weight: 600; font-size: 21px;">@Art Toy</div>
+                <div style="padding: 10px 22px; border-radius: 12px; background: #282A2C; border: 1px solid rgba(250,204,21,0.55); color: #F8FAFC; font-weight: 600; font-size: 21px; display: flex; align-items: center; gap: 10px;"><span style="width:16px;height:16px;border-radius:50%;background:#FACC15;"></span>#FACC15</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:16px;">
+                ${ICO.mic(26, '#C4C7C5')}
+                <div style="
+                  width: 72px; height: 72px; border-radius: 50%;
+                  background: radial-gradient(circle at 38% 35%, #FFFFFF 0%, #F0ABFC 42%, #818CF8 82%, #3B82F6 100%);
+                  box-shadow: 0 0 46px rgba(232, 121, 249, 0.78);
+                  display: flex; align-items: center; justify-content: center;
+                ">${ICO.send(28, '#0B1020')}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S08: Reference S08 Exact Match — Asymmetric Right-Corner Frosted Glass Composer Macro over Royal-Blue Horizon + White Mic + Radiant Lavender-White Orb!
+  function renderS08(t) {
+    const localT = t - 12.00;
+    const clickT = clamp((localT - 0.24) / 0.18);
+    const pressS = localT < 0.24 ? 1.0 : 1.0 - Math.sin(clickT * Math.PI) * 0.18;
+    const bloomP = easeInOutCubic(clamp((localT - 0.36) / 0.39));
+
+    return `
+      <div class="scene" style="background: #060915;">
+        <!-- Royal-Blue Lower-Right Ambient Glow (Reference S08 1:1!) -->
+        <div style="
+          position: absolute; inset: 0;
+          background: radial-gradient(circle at 55% 92%, rgba(37, 99, 235, 0.82) 0%, rgba(29, 78, 216, 0.34) 42%, rgba(6,9,21,0) 74%);
+          filter: blur(22px);
+        "></div>
+
+        <div class="safe-box">
+          <!-- Macro Crop of Right Corner of Frosted Glass Bar (bleeding left like Reference S08!) -->
+          <div style="
+            width: 820px; height: 420px;
+            margin-left: -140px;
+            border-radius: 0 96px 96px 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(148, 163, 184, 0.16) 100%);
+            backdrop-filter: blur(32px);
+            border-top: 1.5px solid rgba(255,255,255,0.18);
+            border-right: 1.5px solid rgba(255,255,255,0.22);
+            border-bottom: 1.5px solid rgba(255,255,255,0.18);
+            box-shadow: 0 42px 100px rgba(0,0,0,0.65);
+            display: flex; align-items: center; justify-content: flex-end;
+            padding-right: 74px; gap: 84px;
+          ">
+            ${ICO.mic(78, '#F8FAFC')}
+            <div style="
+              width: 196px; height: 196px; border-radius: 50%;
+              background: radial-gradient(circle at 46% 46%, #FFFFFF 0%, #FAE8FF 36%, #E879F9 68%, rgba(192,132,252,0) 100%);
+              box-shadow: 0 0 96px 32px rgba(232, 121, 249, 0.65), 0 0 160px 48px rgba(147, 197, 253, 0.35);
+              transform: scale(${pressS.toFixed(3)});
+            "></div>
+          </div>
+        </div>
+
+        ${bloomP > 0.005 ? `<div style="
+          position: absolute; inset: 0;
+          background: radial-gradient(circle at 62% 50%, #FFFFFF ${(bloomP * 78).toFixed(1)}%, rgba(255,255,255,0) ${(bloomP * 138).toFixed(1)}%);
+          opacity: ${clamp(bloomP * 1.15).toFixed(3)};
+        "></div>` : ''}
+      </div>
+    `;
+  }
+
+  // S09: MAJOR REDESIGN (Reference S09 4-Phone Edge-to-Edge White Studio Stage + Real Studio Photography & True RGBA Cutout inside Real Gemini Dark-Mode Chats!)
+  function renderS09(t) {
+    const localT = t - 12.75;
+    const enterP = easeOutQuart(clamp(localT / 0.55));
+    const drift = Math.sin(localT * 1.5) * 6;
+    const activeTab = Math.floor(clamp(localT / 1.05, 0, 2.99));
+
+    // Material 3 Connected Segmented Button Group
+    const segTabs = ['@Macro Shot', '@Beaded Stickers', '4K–8K'].map((label, idx) => `
+      <div style="
+        padding: 12px 26px; border-radius: 999px;
+        background: ${idx === activeTab ? '#131314' : 'transparent'};
+        color: ${idx === activeTab ? '#FACC15' : '#334155'};
+        font-weight: 600; font-size: 21px;
+        box-shadow: ${idx === activeTab ? '0 6px 18px rgba(15,23,42,0.18)' : 'none'};
+      ">${label}</div>
+    `).join('');
+
+    // Reusable Real Dark-Mode Gemini Phone Component (matching Reference S09!)
+    const geminiDarkPhone = ({ promptChip, replyTitle, mediaHTML, subCaption, hero = false, x, y }) => `
+      <div class="pixel-chassis" style="
+        position: absolute;
+        width: ${hero ? 316 : 296}px;
+        height: ${hero ? 660 : 624}px;
+        border-radius: 46px;
+        padding: 10px;
+        z-index: ${hero ? 4 : 2};
+        box-shadow: ${hero
+          ? '0 46px 96px rgba(15,23,42,0.34), 0 0 0 2px rgba(250,204,21,0.75)'
+          : '0 34px 72px rgba(15,23,42,0.24)'};
+        transform: translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0);
+      ">
+        <div style="
+          width: 100%; height: 100%; border-radius: 37px;
+          background: #131314;
+          padding: 16px 14px 14px;
+          display: flex; flex-direction: column; justify-content: space-between;
+          position: relative; overflow: hidden;
+        ">
+          <div class="screen-sheen"></div>
+          <!-- Real Gemini Mobile Top Bar -->
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${ICO.menu(15, '#9AA0A6')}
+              <span style="font-size:14px; font-weight:500; color:#E3E3E3;">Gemini</span>
+            </div>
+            ${ICO.avatar(22)}
+          </div>
+
+          <!-- Real Gemini User Prompt Bubble (Right-aligned M3 container) -->
+          <div style="
+            align-self: flex-end;
+            background: #282A2C;
+            color: #E3E3E3;
+            padding: 8px 13px;
+            border-radius: 16px 16px 4px 16px;
+            font-size: 12.5px; font-weight: 500;
+            margin-top: 8px;
+          ">${promptChip}</div>
+
+          <!-- Real Gemini Sparkle Response Header -->
+          <div style="display:flex; align-items:center; gap:6px; margin-top:8px;">
+            <img src="${GEMINI_SVG}" style="width:16px;height:16px;"/>
+            <span style="font-size:13px; font-weight:600; color:${hero ? '#FACC15' : '#A8C7FA'};">${replyTitle}</span>
+          </div>
+
+          <!-- Generated Layer Visual Card inside Chat -->
+          <div style="
+            flex: 1; margin: 8px 0 10px;
+            border-radius: 22px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255,255,255,0.12);
+          ">${mediaHTML}</div>
+
+          <div style="font-size:15px; font-weight:600; color:#E3E3E3; margin-bottom:8px; padding-left:4px;">
+            ${subCaption}
+          </div>
+
+          <!-- Bottom M3 Ask Gemini Pill -->
+          <div style="
+            height: 36px; border-radius: 999px;
+            background: #1E1F20; border: 1px solid rgba(255,255,255,0.08);
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 8px 0 12px;
+          ">
+            <span style="font-size:11.5px; color:#9AA0A6;">ถาม Gemini</span>
+            <div style="width:22px;height:22px;border-radius:50%;background:#4285F4;display:flex;align-items:center;justify-content:center;">${ICO.send(11,'#FFF')}</div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    const slideX = lerp(80, 0, enterP);
+
+    return `
+      <div class="scene" style="background: linear-gradient(180deg, #F8FAFC 0%, #EEF2F7 100%);">
+        <!-- Full-Width 4-Phone Architectural Row Bleeding Left & Right (Reference S09 1:1!) -->
+        <div style="
+          position: absolute; left: 0; right: 0; top: 50%; height: 700px;
+          transform: translateY(-50%);
+          display: flex; align-items: center; justify-content: center;
+        ">
+          <!-- Phone 1 (Far Left, bleeding off left viewport edge like Reference S09!) -->
+          ${geminiDarkPhone({
+            promptChip: 'สร้างภาพ @Art Toy',
+            replyTitle: 'ภาพต้นฉบับ 8K',
+            mediaHTML: `<img src="${S09_ORIG_JPG}" style="width:100%;height:100%;object-fit:cover;"/>`,
+            subCaption: 'ต้นฉบับพร้อมแยกชิ้น',
+            x: -505 - slideX,
+            y: 12 + drift,
+          })}
+
+          <!-- Phone 2 (Center-Left Full Hero): Auto-Fill Clean Studio Background -->
+          ${geminiDarkPhone({
+            promptChip: 'แยกพื้นหลัง Auto-Fill',
+            replyTitle: 'พื้นหลังเติมอัตโนมัติ',
+            mediaHTML: `
+              <img src="${S09_BG_JPG}" style="width:100%;height:100%;object-fit:cover;"/>
+              <div style="position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:rgba(19,19,20,0.76);backdrop-filter:blur(8px);color:#E3E3E3;font-size:11px;font-weight:600;">Auto-Fill Clean</div>
+            `,
+            subCaption: 'เติมพื้นหลังเนียนสนิท',
+            x: -176 - slideX * 0.4,
+            y: 6 - drift * 0.6,
+          })}
+
+          <!-- Phone 3 (Center-Right Main Hero): True Transparent RGBA Cutout on Alpha Checkerboard! -->
+          ${geminiDarkPhone({
+            hero: true,
+            promptChip: 'แยกวัตถุ Alpha PNG',
+            replyTitle: 'พื้นหลังโปร่งใสแท้',
+            mediaHTML: `
+              <div class="alpha-checker-light" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:12px;">
+                <img src="${S09_ALPHA_PNG}" style="height:94%;width:auto;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(15,23,42,0.32));transform:scale(${(1.02 + Math.sin(localT*2.2)*0.02).toFixed(3)});"/>
+              </div>
+              <div style="position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:999px;background:#131314;color:#FACC15;font-size:11px;font-weight:700;">RGBA PNG</div>
+            `,
+            subCaption: 'วัตถุโปร่งใสพร้อมใช้งาน',
+            x: 168 + slideX * 0.4,
+            y: -10 + drift * 0.5,
+          })}
+
+          <!-- Phone 4 (Far Right, bleeding off right viewport edge like Reference S09!) -->
+          ${geminiDarkPhone({
+            promptChip: 'แยกข้อความ Vector SVG',
+            replyTitle: 'เวกเตอร์คมชัดทุกระยะ',
+            mediaHTML: `
+              <div style="width:100%;height:100%;background:linear-gradient(160deg,#1B2234 0%,#0E1320 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;">
+                <div style="border:2px solid #60A5FA;padding:14px 16px;position:relative;">
+                  <span style="position:absolute;top:-4px;left:-4px;width:8px;height:8px;background:#FFF;border:2px solid #3B82F6;"></span>
+                  <span style="position:absolute;top:-4px;right:-4px;width:8px;height:8px;background:#FFF;border:2px solid #3B82F6;"></span>
+                  <span style="position:absolute;bottom:-4px;left:-4px;width:8px;height:8px;background:#FFF;border:2px solid #3B82F6;"></span>
+                  <span style="position:absolute;bottom:-4px;right:-4px;width:8px;height:8px;background:#FFF;border:2px solid #3B82F6;"></span>
+                  <div style="font-size:32px;font-weight:900;color:#FACC15;letter-spacing:-0.03em;line-height:1;">BANANA</div>
+                  <div style="font-size:20px;font-weight:700;color:#FFFFFF;margin-top:4px;">EDITION 3</div>
+                </div>
+              </div>
+            `,
+            subCaption: 'แก้ฟอนต์และ SVG ได้ทันที',
+            x: 505 + slideX,
+            y: 12 - drift,
+          })}
+        </div>
+
+        <!-- Safe-Zone Headline Top & M3 Segmented Control Bottom -->
+        <div class="safe-box" style="justify-content: space-between; padding: 18px 0; pointer-events: none;">
+          <div style="font-size: 48px; font-weight: 800; color: #0F172A; letter-spacing: -0.025em; text-align: center;">
+            แยก 3 เลเยอร์อัตโนมัติในคลิกเดียว
+          </div>
+
+          <div style="
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 6px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(15, 23, 42, 0.10);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+          ">${segTabs}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S10: Reference S10 Exact Match — Deep Electric Royal-Blue Dot-Matrix Stage + Crisp Centered Keynote Kinetic Type + M3 Hex Color Tokens!
+  function renderS10(t) {
+    const localT = t - 16.00;
+    const line2T0 = 16.867;
+    const n1 = Math.min(15, Math.floor(Math.max(0, t - 16.05) / 0.045) + (t >= 16.05 ? 1 : 0));
+    const n2 = t >= line2T0 ? Math.min(14, Math.floor((t - line2T0) / 0.04) + 1) : 0;
+    const chipP = easeOutCubic(clamp((t - (line2T0 + 0.6)) / 0.32));
+    const camS = 1 + clamp(localT / 2.5) * 0.03;
+    const caret = (on) => `<span style="display:inline-block;width:5px;height:0.78em;margin-left:6px;vertical-align:-0.05em;background:#fff;border-radius:3px;opacity:${on ? 0.9 : 0};"></span>`;
+    return `
+      <div class="scene" style="background: #000000;">
+        ${glowBlobs(t, 0.42)}
+        <div style="position:absolute;inset:-60px;background-image:radial-gradient(rgba(255,255,255,0.12) 1.4px, transparent 1.4px);background-size:36px 36px;transform:translate(${(localT*10).toFixed(1)}px, ${(-localT*6).toFixed(1)}px);"></div>
+        <div class="safe-box" style="transform: scale(${camS.toFixed(4)}); gap: 18px;">
+          <div style="font-size: 94px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.028em; line-height: 1.1; text-align: center; white-space: nowrap;">${typed('คุมได้ทุกพิกเซล.', n1)}${caret(n2 === 0)}</div>
+          <div style="font-size: 94px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.028em; line-height: 1.1; text-align: center; white-space: nowrap;">${typed('เป๊ะทุกโค้ดสี.', n2)}${n2 > 0 ? caret(true) : ''}</div>
+          <div style="display: flex; gap: 18px; margin-top: 32px; opacity: ${chipP.toFixed(3)}; transform: translateY(${lerp(18, 0, chipP).toFixed(1)}px);">
+            <div style="padding: 12px 26px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(147,197,253,0.55); display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 600; color: #F8FAFC;"><span style="width:18px;height:18px;border-radius:50%;background:#4285F4;"></span>#4285F4</div>
+            <div style="padding: 12px 26px; border-radius: 999px; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(250,204,21,0.68); display: flex; align-items: center; gap: 12px; font-size: 23px; font-weight: 600; color: #F8FAFC;"><span style="width:18px;height:18px;border-radius:50%;background:#FACC15;"></span>#FACC15</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S11: Reference S11 1:1 Match — Authentic Gemini Web App (with 4 Square-Rounded Suggestion Cards + Nav Rail) + Light-Mode Mobile Phone + z-near True RGBA Art Toy Sticker!
+  function renderS11(t) {
+    const localT = t - 18.50;
+    const enterP = easeOutQuart(clamp(localT / 0.55));
+    const floatY = Math.sin(localT * 2.0) * 6;
+
+    const webSuggestionCard = (text, icon) => `
+      <div style="
+        flex: 1; height: 112px; border-radius: 16px;
+        background: #1E1F20;
+        border: 1px solid rgba(255,255,255,0.07);
+        padding: 12px;
+        display: flex; flex-direction: column; justify-content: space-between;
+      ">
+        <div style="font-size: 11.5px; color: #E3E3E3; line-height: 1.35; font-weight: 400;">${text}</div>
+        <div style="align-self: flex-end; width: 26px; height: 26px; border-radius: 50%; background: #131314; display:flex; align-items:center; justify-content:center;">
+          ${icon}
+        </div>
+      </div>
+    `;
+
+    return `
+      <div class="scene" style="background: #060810;">
+        <!-- Royal-Cobalt + Violet + Warm Magenta-Gold Floor Horizon (Reference S11 1:1!) -->
+        <div style="
+          position: absolute; left: -14%; right: -14%; bottom: -8%; height: 66%;
+          background:
+            radial-gradient(ellipse 76% 62% at 52% 86%, rgba(37, 99, 235, 0.70) 0%, rgba(124, 58, 237, 0.38) 42%, rgba(6, 8, 16, 0) 76%),
+            radial-gradient(ellipse 46% 42% at 18% 92%, rgba(217, 70, 239, 0.48) 0%, rgba(6, 8, 16, 0) 72%);
+          filter: blur(26px);
+        "></div>
+
+        <div class="safe-box" style="justify-content: space-between; padding: 18px 0;">
+          <div style="text-align:center; opacity:${enterP.toFixed(3)}; transform:translateY(${lerp(22,0,enterP).toFixed(1)}px);">
+            <div style="font-size: 62px; font-weight: 700; color: #FFFFFF; letter-spacing: -0.025em;">
+              ลองใช้ <span class="gemini-grad-text">Nano Banana 3</span>
+            </div>
+            <div style="font-size: 24px; color: rgba(255,255,255,0.70); margin-top: 8px;">gemini.google.com</div>
+          </div>
+
+          <div style="
+            position: relative; width: 940px; height: 650px;
+            display: flex; align-items: center; justify-content: center;
+            transform: translateY(${(lerp(80, 0, enterP) + floatY * 0.5).toFixed(1)}px);
+          ">
+            <!-- Authentic gemini.google.com Dark-Mode Desktop Window (Reference S11 1:1!) -->
+            <div style="
+              width: 800px; height: 510px; margin-left: 110px;
+              border-radius: 24px; background: #131314;
+              padding: 2px;
+              background-image: linear-gradient(135deg, #60A5FA 0%, #A855F7 48%, #FACC15 100%);
+              box-shadow: 0 0 58px rgba(99, 102, 241, 0.46), 0 38px 84px rgba(0,0,0,0.76);
+            ">
+              <div style="width:100%;height:100%;border-radius:22px;background:#131314;overflow:hidden;display:flex;flex-direction:column;position:relative;">
+                <div class="screen-sheen"></div>
+                <!-- Minimal Browser Chrome -->
+                <div style="height:34px; background:#0D0E10; border-bottom:1px solid rgba(255,255,255,0.07); display:flex; align-items:center; padding:0 14px; gap:7px;">
+                  <span style="width:9px;height:9px;border-radius:50%;background:#EF4444;"></span>
+                  <span style="width:9px;height:9px;border-radius:50%;background:#F59E0B;"></span>
+                  <span style="width:9px;height:9px;border-radius:50%;background:#22C55E;"></span>
+                  <div style="margin:0 auto;font-size:12px;color:#9AA0A6;">gemini.google.com</div>
+                </div>
+
+                <!-- Real Gemini Web App Body: Slim Left M3 Navigation Rail + Center Greeting + 4 Cards + Bottom Pill -->
+                <div style="flex:1; display:flex;">
+                  <div style="width:54px; background:#1E1F20; border-right:1px solid rgba(255,255,255,0.05); padding:16px 0; display:flex; flex-direction:column; align-items:center; justify-content:space-between;">
+                    <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+                      ${ICO.menu(18, '#C4C7C5')}
+                      <div style="width:32px;height:32px;border-radius:50%;background:#282A2C;display:flex;align-items:center;justify-content:center;">${ICO.plus(16,'#E3E3E3')}</div>
+                    </div>
+                    <div style="width:8px;height:8px;border-radius:50%;background:#4285F4;"></div>
+                  </div>
+
+                  <div style="flex:1; padding:16px 24px 20px 128px; display:flex; flex-direction:column; justify-content:space-between;">
+                    <!-- Top Header: Gemini + Nano Banana 3 dropdown + Avatar -->
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                      <div style="display:flex; flex-direction:column;">
+                        <div style="display:flex;align-items:center;gap:6px;">
+                          <span style="font-size:17px;font-weight:500;color:#E3E3E3;">Gemini</span>
+                          ${ICO.chevron(14, '#9AA0A6')}
+                        </div>
+                        <span style="font-size:11.5px;color:#9AA0A6;">Nano Banana 3</span>
+                      </div>
+                      ${ICO.avatar(28)}
+                    </div>
+
+                    <!-- Center Greeting + 4 Authentic Gemini Suggestion Cards (100% Unobstructed Sightline!) -->
+                    <div style="padding: 0 4px;">
+                      <div class="gemini-grad-text" style="font-size:35px; font-weight:600; line-height:1.15; letter-spacing:-0.02em;">สวัสดี, @shz_axen</div>
+                      <div style="font-size:25px; font-weight:500; color:#5F6368; line-height:1.2; margin-top:2px;">วันนี้ให้ช่วยสร้างภาพอะไรดี?</div>
+
+                      <div style="display:flex; gap:8px; margin-top:20px;">
+                        ${webSuggestionCard('แยกวัตถุ 3 เลเยอร์ Auto-Fill', ICO.layers(14, '#A8C7FA'))}
+                        ${webSuggestionCard('สติกเกอร์ Alpha PNG โปร่งใส', ICO.palette(14, '#FACC15'))}
+                        ${webSuggestionCard('โปสเตอร์ Vector SVG 8K', ICO.pen(14, '#D0BCFF'))}
+                        ${webSuggestionCard('คุมโทนด้วยโค้ดสี Hex', ICO.bulb(14, '#A8C7FA'))}
+                      </div>
+                    </div>
+
+                    <!-- Bottom Ask Gemini Pill -->
+                    <div style="
+                      height: 46px; border-radius: 999px;
+                      background: #1E1F20; border: 1px solid rgba(255,255,255,0.10);
+                      display: flex; align-items: center; justify-content: space-between;
+                      padding: 0 16px 0 18px; margin: 0 4px;
+                    ">
+                      <div style="display:flex;align-items:center;gap:12px;">
+                        ${ICO.plus(18, '#C4C7C5')}
+                        <span style="font-size:14px; color:#9AA0A6;">ถาม Gemini</span>
+                      </div>
+                      <div style="display:flex;align-items:center;gap:12px;">
+                        ${ICO.mic(18, '#C4C7C5')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- z-mid Foreground Left: Clean Light-Mode iPhone/Pixel Gemini Mobile App (Reference S11 1:1!) -->
+            <div class="pixel-chassis" style="
+              position: absolute; left: 6px; bottom: 8px;
+              width: 278px; height: 544px; border-radius: 46px; padding: 10px;
+              z-index: 4;
+              box-shadow: 0 34px 74px rgba(0,0,0,0.78), 0 0 0 1.5px rgba(147,197,253,0.55);
+              transform: translateY(${(-floatY * 1.1).toFixed(1)}px);
+            ">
+              <div style="
+                width: 100%; height: 100%; border-radius: 37px;
+                background: #FFFFFF;
+                padding: 16px 16px 16px; display: flex; flex-direction: column; justify-content: space-between;
+                position: relative; overflow: hidden;
+              ">
+                <!-- Dynamic Island -->
+                <div style="width:74px;height:20px;border-radius:999px;background:#090B10;margin:0 auto;"></div>
+
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;">
+                  <span style="font-weight:600;font-size:16px;color:#1F1F1F;">Gemini</span>
+                  ${ICO.avatar(24)}
+                </div>
+
+                <div style="text-align:center; padding: 0 6px;">
+                  <img src="${GEMINI_SVG}" style="width:44px;height:44px;margin-bottom:10px;"/>
+                  <div class="gemini-grad-text" style="font-size:21px;font-weight:700;">สวัสดี, @shz_axen</div>
+                  <div style="font-size:13px;color:#64748B;margin-top:4px;">Nano Banana 3</div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div style="background:#F4F6FA;border-radius:14px;padding:10px;font-size:11px;color:#1E293B;font-weight:500;">แยกเลเยอร์ภาพ</div>
+                  <div style="background:#F4F6FA;border-radius:14px;padding:10px;font-size:11px;color:#1E293B;font-weight:500;">พื้นโปร่งใส PNG</div>
+                </div>
+
+                <div style="height:42px;border-radius:999px;background:#F1F4F9;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 14px;">
+                  <span style="font-size:12.5px;color:#64748B;">ถาม Gemini</span>
+                  ${ICO.mic(16, '#4285F4')}
+                </div>
+              </div>
+            </div>
+
+            <!-- z-near Foreground Right: Floating True Transparent RGBA Art Toy Cutout Sticker! -->
+            <img src="${S09_ALPHA_PNG}" style="
+              position: absolute; right: -8px; bottom: 16px; height: 225px; width: auto; z-index: 5;
+              filter: drop-shadow(0 20px 32px rgba(0,0,0,0.68)) drop-shadow(0 0 0 4px #FFFFFF);
+              transform: translateY(${(floatY * 1.4).toFixed(1)}px) rotate(6deg);
+            "/>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S12: Reference S12 Exact Match — Pure Obsidian Stage + Official Google G + Gleaming Gemini Sparkle + Bottom URL
+  function renderS12(t) {
+    const localT = t - 21.00;
+    const pushS = lerp(0.94, 1.06, clamp(localT / 3.0));
+    const gP = easeOutBack(clamp((localT - 0.35) / 0.45), 1.15);
+    const spP = easeOutBack(clamp((localT - 0.85) / 0.36), 1.2);
+    const blinkDist = Math.abs(localT - 1.60);
+    const blink = blinkDist < 0.24 ? Math.cos((blinkDist / 0.24) * Math.PI * 0.5) : 0;
+
+    return `
+      <div class="scene" style="background: radial-gradient(circle at 50% 42%, #0E121E 0%, #06070B 64%, #020305 100%);">
+        <div style="position:absolute;left:-15%;right:-15%;bottom:-2%;height:48%;filter:blur(30px);opacity:${easeOutCubic(clamp(localT/0.8)).toFixed(3)};
+          background: radial-gradient(ellipse 28% 60% at 20% 100%, rgba(66,133,244,1), transparent 78%),
+                      radial-gradient(ellipse 28% 52% at 42% 100%, rgba(234,67,53,1), transparent 78%),
+                      radial-gradient(ellipse 28% 56% at 62% 100%, rgba(250,204,21,1), transparent 78%),
+                      radial-gradient(ellipse 28% 60% at 82% 100%, rgba(52,168,83,1), transparent 78%);"></div>
+        <div class="safe-box" style="transform: scale(${pushS.toFixed(4)}); justify-content: space-between; padding: 36px 0;">
+          <div></div>
+          <div style="position: relative; display: flex; align-items: center; justify-content: center;">
+            <img src="${GOOGLE_G_SVG}" style="
+              width: 224px; height: 224px; transform: scale(${gP.toFixed(3)});
+              opacity: ${clamp((localT - 0.35) / 0.18).toFixed(3)};
+            "/>
+            <img src="${GEMINI_SVG}" style="
+              position: absolute; right: -116px; top: -82px;
+              width: ${(78 * spP * (1 + blink * 0.38)).toFixed(1)}px;
+              height: ${(78 * spP * (1 + blink * 0.38)).toFixed(1)}px;
+              opacity: ${clamp((localT - 0.85) / 0.16).toFixed(3)};
+              filter: drop-shadow(0 0 ${(22 + blink * 44).toFixed(1)}px rgba(96, 165, 250, 0.90));
+            "/>
+          </div>
+          <div style="
+            font-size: 24px; font-weight: 500; letter-spacing: 0.03em; color: rgba(255,255,255,0.62);
+            opacity: ${easeOutCubic(clamp((localT - 1.1) / 0.4)).toFixed(3)};
+          ">gemini.google.com</div>
+        </div>
+      </div>
+    `;
+  }
+
+  // S13: Editorial Google Keynote End Card — @shz_axen + Single High-Contrast M3 Filled Gold CTA Pill
+  function renderS13(t) {
+    const localT = t - 24.00;
+    const enterP = easeOutCubic(clamp(localT / 0.40));
+    return `
+      <div class="scene" style="background: #FBFBFA;">
+        <div style="position:absolute;inset:0;background-image: radial-gradient(rgba(55,53,47,0.26) 2.4px, transparent 2.4px);background-size: 40px 40px;"></div>
+        <div style="position:absolute;inset:0;background: radial-gradient(ellipse 80% 55% at 50% 50%, rgba(251,251,250,0.92) 0%, rgba(251,251,250,0) 100%);"></div>
+        <div class="safe-box" style="opacity: ${enterP.toFixed(3)}; transform: translateY(${lerp(16,0,enterP).toFixed(1)}px); gap: 22px;">
+          <img src="${GEMINI_SVG}" style="width:64px;height:64px;"/>
+          <div style="font-size:112px; font-weight:800; letter-spacing:-0.035em; line-height:1.02; color:#37352F;">@shz_axen</div>
+          <div style="font-size:28px; color:#6B6A66; font-weight:500;">สร้างด้วยโค้ด 100% บน Google Antigravity</div>
+          <div style="margin-top:32px; padding:24px 52px; border-radius:14px; background:#37352F; color:#FBFBFA; font-size:34px; font-weight:700; box-shadow: 0 2px 0 rgba(55,53,47,0.15), 0 14px 30px rgba(55,53,47,0.14);">คอมเมนต์ BANANA รับคู่มือพรอมต์</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTime(t) {
+    if (t < 2.50)       return renderS01(t);
+    if (t < 3.50)       return renderS02(t);
+    if (t < 5.50)       return renderS03(t);
+    if (t < 7.50)       return renderS04(t);
+    if (t < 9.50)       return renderS05(t);
+    if (t < 11.00)      return renderS06(t);
+    if (t < 12.00)      return renderS07(t);
+    if (t < 12.75)      return renderS08(t);
+    if (t < 16.00)      return renderS09(t);
+    if (t < 18.50)      return renderS10(t);
+    if (t < 21.00)      return renderS11(t);
+    if (t < 24.00)      return renderS12(t);
+    return renderS13(t);
+  }
+
+  async function init() {
+    await document.fonts.ready;
+    await Promise.all([
+      GEMINI_SVG, GOOGLE_G_SVG, S03_STUDIO_JPG, S03_THREE_PNG, S09_ORIG_JPG, S09_BG_JPG, S09_ALPHA_PNG
+    ].map((src) => new Promise((res) => {
+      const i = new Image();
+      i.onload = i.onerror = res;
+      i.src = src;
+    })));
+    window.renderFrame = (frameIdx, opts = {}) => {
+      const t = frameIdx / FPS;
+      root.innerHTML = renderTime(t);
+      safeOverlay.style.display = opts.safeZone ? 'block' : 'none';
+      return true;
+    };
+    window.__READY__ = true;
+  }
+  init();
+</script>
+</body>
+</html>

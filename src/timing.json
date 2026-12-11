@@ -1,0 +1,906 @@
+{
+  "project": "Today, pixels become layers. — Nano Banana 3",
+  "voice": "th-TH-NiwatNeural",
+  "handle": "@shz_axen",
+  "fps": 30,
+  "duration": 26.0,
+  "total_frames": 780,
+  "bpm": 120,
+  "frames_per_beat": 15,
+  "scenes": [
+    {
+      "id": "S1",
+      "name": "Hook: Word SLAM",
+      "start": 0.0,
+      "end": 2.5,
+      "start_frame": 0,
+      "end_frame": 75
+    },
+    {
+      "id": "S2",
+      "name": "Sparkle Window & Gemini",
+      "start": 2.5,
+      "end": 3.5,
+      "start_frame": 75,
+      "end_frame": 105
+    },
+    {
+      "id": "S3",
+      "name": "Drop 1: 3D NANO BANANA 3",
+      "start": 3.5,
+      "end": 5.5,
+      "start_frame": 105,
+      "end_frame": 165
+    },
+    {
+      "id": "S4",
+      "name": "Phone Float & Model Picker",
+      "start": 5.5,
+      "end": 7.5,
+      "start_frame": 165,
+      "end_frame": 225
+    },
+    {
+      "id": "S5",
+      "name": "Image UI & Question",
+      "start": 7.5,
+      "end": 9.5,
+      "start_frame": 225,
+      "end_frame": 285
+    },
+    {
+      "id": "S6",
+      "name": "Kinetic Typing",
+      "start": 9.5,
+      "end": 11.0,
+      "start_frame": 285,
+      "end_frame": 330
+    },
+    {
+      "id": "S7",
+      "name": "Fly into Prompt & Chips",
+      "start": 11.0,
+      "end": 12.0,
+      "start_frame": 330,
+      "end_frame": 360
+    },
+    {
+      "id": "S8",
+      "name": "Send Button & Luminous Wipe",
+      "start": 12.0,
+      "end": 12.75,
+      "start_frame": 360,
+      "end_frame": 382
+    },
+    {
+      "id": "S9",
+      "name": "White Stage 3D Layers",
+      "start": 12.75,
+      "end": 16.0,
+      "start_frame": 382,
+      "end_frame": 480
+    },
+    {
+      "id": "S10",
+      "name": "Drop 2: Every Pixel & Hex",
+      "start": 16.0,
+      "end": 18.5,
+      "start_frame": 480,
+      "end_frame": 555
+    },
+    {
+      "id": "S11",
+      "name": "Try Nano Banana 3 Mockups",
+      "start": 18.5,
+      "end": 21.0,
+      "start_frame": 555,
+      "end_frame": 630
+    },
+    {
+      "id": "S12",
+      "name": "Orb to Google G Logo",
+      "start": 21.0,
+      "end": 24.0,
+      "start_frame": 630,
+      "end_frame": 720
+    },
+    {
+      "id": "S13",
+      "name": "End Card & CTA",
+      "start": 24.0,
+      "end": 26.0,
+      "start_frame": 720,
+      "end_frame": 780
+    }
+  ],
+  "lines": [
+    {
+      "id": "L1_hook",
+      "scene": "S1",
+      "text": "วันนี้ ภาพนิ่ง แยกเลเยอร์ ได้เอง.",
+      "start": 0.16,
+      "end": 1.7525,
+      "start_frame": 5,
+      "end_frame": 53,
+      "words": [
+        {
+          "line_id": "L1_hook",
+          "text": "วัน",
+          "start": 0.16,
+          "end": 0.322,
+          "start_frame": 5,
+          "end_frame": 10,
+          "cue_frame": 4
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "นี้",
+          "start": 0.2647,
+          "end": 0.3921,
+          "start_frame": 8,
+          "end_frame": 12,
+          "cue_frame": 7
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "ภาพ",
+          "start": 0.4268,
+          "end": 0.6351,
+          "start_frame": 13,
+          "end_frame": 19,
+          "cue_frame": 12
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "นิ่ง",
+          "start": 0.6467,
+          "end": 0.8203,
+          "start_frame": 19,
+          "end_frame": 25,
+          "cue_frame": 18
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "แยก",
+          "start": 0.8319,
+          "end": 1.0286,
+          "start_frame": 25,
+          "end_frame": 31,
+          "cue_frame": 24
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "เลเยอร์",
+          "start": 1.0402,
+          "end": 1.2717,
+          "start_frame": 31,
+          "end_frame": 38,
+          "cue_frame": 30
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "ได้",
+          "start": 1.2948,
+          "end": 1.399,
+          "start_frame": 39,
+          "end_frame": 42,
+          "cue_frame": 38
+        },
+        {
+          "line_id": "L1_hook",
+          "text": "เอง.",
+          "start": 1.4106,
+          "end": 1.7462,
+          "start_frame": 42,
+          "end_frame": 52,
+          "cue_frame": 41
+        }
+      ]
+    },
+    {
+      "id": "L2_reveal",
+      "scene": "S2_S3",
+      "text": "Gemini Nano Banana สาม.",
+      "start": 3.15,
+      "end": 4.6219,
+      "start_frame": 94,
+      "end_frame": 139,
+      "words": [
+        {
+          "line_id": "L2_reveal",
+          "text": "Gemini",
+          "start": 3.15,
+          "end": 3.525,
+          "start_frame": 94,
+          "end_frame": 106,
+          "cue_frame": 93
+        },
+        {
+          "line_id": "L2_reveal",
+          "text": "Nano",
+          "start": 3.4715,
+          "end": 3.6965,
+          "start_frame": 104,
+          "end_frame": 111,
+          "cue_frame": 103
+        },
+        {
+          "line_id": "L2_reveal",
+          "text": "Banana",
+          "start": 3.7215,
+          "end": 4.0965,
+          "start_frame": 112,
+          "end_frame": 123,
+          "cue_frame": 111
+        },
+        {
+          "line_id": "L2_reveal",
+          "text": "สาม.",
+          "start": 4.109,
+          "end": 4.559,
+          "start_frame": 123,
+          "end_frame": 137,
+          "cue_frame": 122
+        }
+      ]
+    },
+    {
+      "id": "L3_prompt_q",
+      "scene": "S5",
+      "text": "อยากแก้อะไรในภาพนี้?",
+      "start": 7.65,
+      "end": 8.8978,
+      "start_frame": 230,
+      "end_frame": 267,
+      "words": [
+        {
+          "line_id": "L3_prompt_q",
+          "text": "อยาก",
+          "start": 7.65,
+          "end": 7.9024,
+          "start_frame": 230,
+          "end_frame": 237,
+          "cue_frame": 229
+        },
+        {
+          "line_id": "L3_prompt_q",
+          "text": "แก้",
+          "start": 7.8786,
+          "end": 8.0229,
+          "start_frame": 236,
+          "end_frame": 241,
+          "cue_frame": 235
+        },
+        {
+          "line_id": "L3_prompt_q",
+          "text": "อะไร",
+          "start": 8.0229,
+          "end": 8.2513,
+          "start_frame": 241,
+          "end_frame": 248,
+          "cue_frame": 240
+        },
+        {
+          "line_id": "L3_prompt_q",
+          "text": "ใน",
+          "start": 8.2753,
+          "end": 8.3715,
+          "start_frame": 248,
+          "end_frame": 251,
+          "cue_frame": 247
+        },
+        {
+          "line_id": "L3_prompt_q",
+          "text": "ภาพ",
+          "start": 8.3955,
+          "end": 8.5758,
+          "start_frame": 252,
+          "end_frame": 257,
+          "cue_frame": 251
+        },
+        {
+          "line_id": "L3_prompt_q",
+          "text": "นี้",
+          "start": 8.5758,
+          "end": 8.8642,
+          "start_frame": 257,
+          "end_frame": 266,
+          "cue_frame": 256
+        }
+      ]
+    },
+    {
+      "id": "L4_typing",
+      "scene": "S6",
+      "text": "แยกวัตถุเป็นเลเยอร์ พร้อมพื้นโปร่งใส.",
+      "start": 9.55,
+      "end": 11.3864,
+      "start_frame": 286,
+      "end_frame": 342,
+      "words": [
+        {
+          "line_id": "L4_typing",
+          "text": "แยก",
+          "start": 9.55,
+          "end": 9.7286,
+          "start_frame": 286,
+          "end_frame": 292,
+          "cue_frame": 285
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "วัตถุ",
+          "start": 9.7011,
+          "end": 9.9578,
+          "start_frame": 291,
+          "end_frame": 299,
+          "cue_frame": 290
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "เป็น",
+          "start": 9.9689,
+          "end": 10.0471,
+          "start_frame": 299,
+          "end_frame": 301,
+          "cue_frame": 298
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "เลเยอร์",
+          "start": 10.0471,
+          "end": 10.3931,
+          "start_frame": 301,
+          "end_frame": 312,
+          "cue_frame": 300
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "พร้อม",
+          "start": 10.4489,
+          "end": 10.6609,
+          "start_frame": 313,
+          "end_frame": 320,
+          "cue_frame": 312
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "พื้น",
+          "start": 10.6721,
+          "end": 10.8395,
+          "start_frame": 320,
+          "end_frame": 325,
+          "cue_frame": 319
+        },
+        {
+          "line_id": "L4_typing",
+          "text": "โปร่งใส.",
+          "start": 10.8618,
+          "end": 11.3529,
+          "start_frame": 326,
+          "end_frame": 341,
+          "cue_frame": 325
+        }
+      ]
+    },
+    {
+      "id": "L5_drop2",
+      "scene": "S10",
+      "text": "คุมได้ทุกพิกเซล เป๊ะทุกโค้ดสี.",
+      "start": 16.08,
+      "end": 17.7919,
+      "start_frame": 482,
+      "end_frame": 534,
+      "words": [
+        {
+          "line_id": "L5_drop2",
+          "text": "คุม",
+          "start": 16.08,
+          "end": 16.304,
+          "start_frame": 482,
+          "end_frame": 489,
+          "cue_frame": 481
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "ได้",
+          "start": 16.2411,
+          "end": 16.3355,
+          "start_frame": 487,
+          "end_frame": 490,
+          "cue_frame": 486
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "ทุก",
+          "start": 16.3709,
+          "end": 16.477,
+          "start_frame": 491,
+          "end_frame": 494,
+          "cue_frame": 490
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "พิกเซล",
+          "start": 16.5006,
+          "end": 16.8426,
+          "start_frame": 495,
+          "end_frame": 505,
+          "cue_frame": 494
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "เป๊ะ",
+          "start": 16.9015,
+          "end": 16.9959,
+          "start_frame": 507,
+          "end_frame": 510,
+          "cue_frame": 506
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "ทุก",
+          "start": 17.043,
+          "end": 17.1727,
+          "start_frame": 511,
+          "end_frame": 515,
+          "cue_frame": 510
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "โค้ด",
+          "start": 17.1845,
+          "end": 17.3614,
+          "start_frame": 516,
+          "end_frame": 521,
+          "cue_frame": 515
+        },
+        {
+          "line_id": "L5_drop2",
+          "text": "สี.",
+          "start": 17.3614,
+          "end": 17.7506,
+          "start_frame": 521,
+          "end_frame": 533,
+          "cue_frame": 520
+        }
+      ]
+    },
+    {
+      "id": "L6_try",
+      "scene": "S11",
+      "text": "ลองใช้ Nano Banana สาม บน Gemini.",
+      "start": 18.62,
+      "end": 20.4564,
+      "start_frame": 559,
+      "end_frame": 614,
+      "words": [
+        {
+          "line_id": "L6_try",
+          "text": "ลอง",
+          "start": 18.62,
+          "end": 18.8862,
+          "start_frame": 559,
+          "end_frame": 567,
+          "cue_frame": 558
+        },
+        {
+          "line_id": "L6_try",
+          "text": "ใช้",
+          "start": 18.8379,
+          "end": 18.9884,
+          "start_frame": 565,
+          "end_frame": 570,
+          "cue_frame": 564
+        },
+        {
+          "line_id": "L6_try",
+          "text": "Nano",
+          "start": 18.9999,
+          "end": 19.1966,
+          "start_frame": 570,
+          "end_frame": 576,
+          "cue_frame": 569
+        },
+        {
+          "line_id": "L6_try",
+          "text": "Banana",
+          "start": 19.2314,
+          "end": 19.6134,
+          "start_frame": 577,
+          "end_frame": 588,
+          "cue_frame": 576
+        },
+        {
+          "line_id": "L6_try",
+          "text": "สาม",
+          "start": 19.6134,
+          "end": 19.8333,
+          "start_frame": 588,
+          "end_frame": 595,
+          "cue_frame": 587
+        },
+        {
+          "line_id": "L6_try",
+          "text": "บน",
+          "start": 19.8564,
+          "end": 19.9837,
+          "start_frame": 596,
+          "end_frame": 600,
+          "cue_frame": 595
+        },
+        {
+          "line_id": "L6_try",
+          "text": "Gemini",
+          "start": 19.9953,
+          "end": 20.4351,
+          "start_frame": 600,
+          "end_frame": 613,
+          "cue_frame": 599
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "line_id": "L1_hook",
+      "text": "วัน",
+      "start": 0.16,
+      "end": 0.322,
+      "start_frame": 5,
+      "end_frame": 10,
+      "cue_frame": 4
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "นี้",
+      "start": 0.2647,
+      "end": 0.3921,
+      "start_frame": 8,
+      "end_frame": 12,
+      "cue_frame": 7
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "ภาพ",
+      "start": 0.4268,
+      "end": 0.6351,
+      "start_frame": 13,
+      "end_frame": 19,
+      "cue_frame": 12
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "นิ่ง",
+      "start": 0.6467,
+      "end": 0.8203,
+      "start_frame": 19,
+      "end_frame": 25,
+      "cue_frame": 18
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "แยก",
+      "start": 0.8319,
+      "end": 1.0286,
+      "start_frame": 25,
+      "end_frame": 31,
+      "cue_frame": 24
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "เลเยอร์",
+      "start": 1.0402,
+      "end": 1.2717,
+      "start_frame": 31,
+      "end_frame": 38,
+      "cue_frame": 30
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "ได้",
+      "start": 1.2948,
+      "end": 1.399,
+      "start_frame": 39,
+      "end_frame": 42,
+      "cue_frame": 38
+    },
+    {
+      "line_id": "L1_hook",
+      "text": "เอง.",
+      "start": 1.4106,
+      "end": 1.7462,
+      "start_frame": 42,
+      "end_frame": 52,
+      "cue_frame": 41
+    },
+    {
+      "line_id": "L2_reveal",
+      "text": "Gemini",
+      "start": 3.15,
+      "end": 3.525,
+      "start_frame": 94,
+      "end_frame": 106,
+      "cue_frame": 93
+    },
+    {
+      "line_id": "L2_reveal",
+      "text": "Nano",
+      "start": 3.4715,
+      "end": 3.6965,
+      "start_frame": 104,
+      "end_frame": 111,
+      "cue_frame": 103
+    },
+    {
+      "line_id": "L2_reveal",
+      "text": "Banana",
+      "start": 3.7215,
+      "end": 4.0965,
+      "start_frame": 112,
+      "end_frame": 123,
+      "cue_frame": 111
+    },
+    {
+      "line_id": "L2_reveal",
+      "text": "สาม.",
+      "start": 4.109,
+      "end": 4.559,
+      "start_frame": 123,
+      "end_frame": 137,
+      "cue_frame": 122
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "อยาก",
+      "start": 7.65,
+      "end": 7.9024,
+      "start_frame": 230,
+      "end_frame": 237,
+      "cue_frame": 229
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "แก้",
+      "start": 7.8786,
+      "end": 8.0229,
+      "start_frame": 236,
+      "end_frame": 241,
+      "cue_frame": 235
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "อะไร",
+      "start": 8.0229,
+      "end": 8.2513,
+      "start_frame": 241,
+      "end_frame": 248,
+      "cue_frame": 240
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "ใน",
+      "start": 8.2753,
+      "end": 8.3715,
+      "start_frame": 248,
+      "end_frame": 251,
+      "cue_frame": 247
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "ภาพ",
+      "start": 8.3955,
+      "end": 8.5758,
+      "start_frame": 252,
+      "end_frame": 257,
+      "cue_frame": 251
+    },
+    {
+      "line_id": "L3_prompt_q",
+      "text": "นี้",
+      "start": 8.5758,
+      "end": 8.8642,
+      "start_frame": 257,
+      "end_frame": 266,
+      "cue_frame": 256
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "แยก",
+      "start": 9.55,
+      "end": 9.7286,
+      "start_frame": 286,
+      "end_frame": 292,
+      "cue_frame": 285
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "วัตถุ",
+      "start": 9.7011,
+      "end": 9.9578,
+      "start_frame": 291,
+      "end_frame": 299,
+      "cue_frame": 290
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "เป็น",
+      "start": 9.9689,
+      "end": 10.0471,
+      "start_frame": 299,
+      "end_frame": 301,
+      "cue_frame": 298
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "เลเยอร์",
+      "start": 10.0471,
+      "end": 10.3931,
+      "start_frame": 301,
+      "end_frame": 312,
+      "cue_frame": 300
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "พร้อม",
+      "start": 10.4489,
+      "end": 10.6609,
+      "start_frame": 313,
+      "end_frame": 320,
+      "cue_frame": 312
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "พื้น",
+      "start": 10.6721,
+      "end": 10.8395,
+      "start_frame": 320,
+      "end_frame": 325,
+      "cue_frame": 319
+    },
+    {
+      "line_id": "L4_typing",
+      "text": "โปร่งใส.",
+      "start": 10.8618,
+      "end": 11.3529,
+      "start_frame": 326,
+      "end_frame": 341,
+      "cue_frame": 325
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "คุม",
+      "start": 16.08,
+      "end": 16.304,
+      "start_frame": 482,
+      "end_frame": 489,
+      "cue_frame": 481
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "ได้",
+      "start": 16.2411,
+      "end": 16.3355,
+      "start_frame": 487,
+      "end_frame": 490,
+      "cue_frame": 486
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "ทุก",
+      "start": 16.3709,
+      "end": 16.477,
+      "start_frame": 491,
+      "end_frame": 494,
+      "cue_frame": 490
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "พิกเซล",
+      "start": 16.5006,
+      "end": 16.8426,
+      "start_frame": 495,
+      "end_frame": 505,
+      "cue_frame": 494
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "เป๊ะ",
+      "start": 16.9015,
+      "end": 16.9959,
+      "start_frame": 507,
+      "end_frame": 510,
+      "cue_frame": 506
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "ทุก",
+      "start": 17.043,
+      "end": 17.1727,
+      "start_frame": 511,
+      "end_frame": 515,
+      "cue_frame": 510
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "โค้ด",
+      "start": 17.1845,
+      "end": 17.3614,
+      "start_frame": 516,
+      "end_frame": 521,
+      "cue_frame": 515
+    },
+    {
+      "line_id": "L5_drop2",
+      "text": "สี.",
+      "start": 17.3614,
+      "end": 17.7506,
+      "start_frame": 521,
+      "end_frame": 533,
+      "cue_frame": 520
+    },
+    {
+      "line_id": "L6_try",
+      "text": "ลอง",
+      "start": 18.62,
+      "end": 18.8862,
+      "start_frame": 559,
+      "end_frame": 567,
+      "cue_frame": 558
+    },
+    {
+      "line_id": "L6_try",
+      "text": "ใช้",
+      "start": 18.8379,
+      "end": 18.9884,
+      "start_frame": 565,
+      "end_frame": 570,
+      "cue_frame": 564
+    },
+    {
+      "line_id": "L6_try",
+      "text": "Nano",
+      "start": 18.9999,
+      "end": 19.1966,
+      "start_frame": 570,
+      "end_frame": 576,
+      "cue_frame": 569
+    },
+    {
+      "line_id": "L6_try",
+      "text": "Banana",
+      "start": 19.2314,
+      "end": 19.6134,
+      "start_frame": 577,
+      "end_frame": 588,
+      "cue_frame": 576
+    },
+    {
+      "line_id": "L6_try",
+      "text": "สาม",
+      "start": 19.6134,
+      "end": 19.8333,
+      "start_frame": 588,
+      "end_frame": 595,
+      "cue_frame": 587
+    },
+    {
+      "line_id": "L6_try",
+      "text": "บน",
+      "start": 19.8564,
+      "end": 19.9837,
+      "start_frame": 596,
+      "end_frame": 600,
+      "cue_frame": 595
+    },
+    {
+      "line_id": "L6_try",
+      "text": "Gemini",
+      "start": 19.9953,
+      "end": 20.4351,
+      "start_frame": 600,
+      "end_frame": 613,
+      "cue_frame": 599
+    }
+  ]
+}

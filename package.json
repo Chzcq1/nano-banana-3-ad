@@ -1,0 +1,6 @@
+{
+  "name": "nano-banana-3-ad",
+  "private": true,
+  "type": "module",
+  "dependencies": { "playwright-core": "*", "three": "*" }
+}

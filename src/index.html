@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nano Banana 3 — Today, pixels become layers.</title>
+  <style>
+    @font-face {
+      font-family: 'Google Sans Flex';
+      src: url('../assets/fonts/GoogleSansFlex.woff2') format('woff2');
+      font-weight: 100 1000;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Noto Sans Thai';
+      src: url('../assets/fonts/NotoSansThai-VF.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0B1020;
+    }
+    canvas#out {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="out"></canvas>
+  <script type="module">
+    import { getLayout, drawSafeZoneOverlay } from './kit/core.js';
+    import { ThreeStage } from './kit/three_stage.js';
+    import { renderS1, renderS2, renderS3, renderS4, renderS5, renderS6 } from './scenes/scenes_1_to_6.js';
+    import { renderS7, renderS8, renderS9, renderS10, renderS11, renderS12, renderS13 } from './scenes/scenes_7_to_13.js';
+
+    const params = new URLSearchParams(location.search);
+    const W = parseInt(params.get('w') || '1080', 10);
+    const H = parseInt(params.get('h') || '1920', 10);
+    const FPS = 30;
+
+    const outCanvas = document.getElementById('out');
+    outCanvas.width = W;
+    outCanvas.height = H;
+    const outCtx = outCanvas.getContext('2d', { alpha: false });
+
+    // Scratch canvas for sub-frame motion blur accumulation
+    const subCanvas = document.createElement('canvas');
+    subCanvas.width = W;
+    subCanvas.height = H;
+    const subCtx = subCanvas.getContext('2d', { alpha: false });
+
+    const L = getLayout(W, H);
+    const threeStage = new ThreeStage(W, H);
+
+    function loadImg(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = (e) => reject(new Error(`Failed to load ${src}: ${e}`));
+        img.src = src;
+      });
+    }
+
+    function renderAtTime(ctx, t, assets) {
+      if (t < 2.50)       renderS1(ctx, L, t, assets);
+      else if (t < 3.50)  renderS2(ctx, L, t, assets);
+      else if (t < 5.50)  renderS3(ctx, L, t, assets, threeStage);
+      else if (t < 7.50)  renderS4(ctx, L, t, assets);
+      else if (t < 9.50)  renderS5(ctx, L, t, assets);
+      else if (t < 11.00) renderS6(ctx, L, t, assets);
+      else if (t < 12.00) renderS7(ctx, L, t, assets);
+      else if (t < 12.75) renderS8(ctx, L, t, assets);
+      else if (t < 16.00) renderS9(ctx, L, t, assets, threeStage);
+      else if (t < 18.50) renderS10(ctx, L, t, assets);
+      else if (t < 21.00) renderS11(ctx, L, t, assets);
+      else if (t < 24.00) renderS12(ctx, L, t, assets);
+      else                renderS13(ctx, L, t, assets);
+    }
+
+    // Adaptive sub-frame count for genuine motion blur on fast velocity peaks
+    function getSubFrames(t, quality = 'full') {
+      if (quality === 'still') return 1;
+      // Fast slam/whip/dive windows get 6 sub-frames across 180-deg shutter
+      if ((t >= 0.12 && t < 0.28) || (t >= 0.39 && t < 0.55) || (t >= 0.79 && t < 0.96) || (t >= 1.25 && t < 1.48)) return 6;
+      if (t >= 2.50 && t < 3.15) return 5;            // S2 Sparkle iris + fly
+      if (t >= 3.50 && t < 3.92) return 4;            // S3 3D burst in
+      if (t >= 5.10 && t < 5.50) return 4;            // S3 3D sweep past camera
+      if (t >= 6.95 && t < 7.50) return 5;            // S4 camera dive into phone
+      if (t >= 11.00 && t < 11.42) return 5;          // S7 fly into box
+      if (t >= 12.25 && t < 12.75) return 5;          // S8 click & bloom
+      if ((t >= 16.00 && t < 16.24) || (t >= 16.85 && t < 17.28)) return 6; // S10 Drop 2 slam & pullback
+      if (t >= 21.00 && t < 21.85) return 5;          // S12 Orb swirl explosion
+      return 1;
+    }
+
+    async function init() {
+      await document.fonts.ready;
+      const [geminiSparkle, googleG] = await Promise.all([
+        loadImg('../assets/logos/gemini_sparkle_2025.svg'),
+        loadImg('../assets/logos/google_g_2025.svg'),
+      ]);
+      const assets = { geminiSparkle, googleG };
+
+      window.__READY__ = true;
+      window.renderFrame = (frameIdx, opts = {}) => {
+        const tCenter = frameIdx / FPS;
+        const quality = opts.quality || 'full';
+        const subN = opts.subFrames ?? getSubFrames(tCenter, quality);
+        const shutter = 0.52 / FPS; // ~187-degree filmic shutter
+
+        if (subN <= 1) {
+          renderAtTime(outCtx, tCenter, assets);
+        } else {
+          outCtx.save();
+          outCtx.clearRect(0, 0, W, H);
+          for (let s = 0; s < subN; s++) {
+            const frac = (s / (subN - 1)) - 0.5;
+            const ts = Math.max(0, Math.min(25.999, tCenter + frac * shutter));
+            renderAtTime(subCtx, ts, assets);
+            outCtx.globalAlpha = 1 / (s + 1);
+            outCtx.drawImage(subCanvas, 0, 0);
+          }
+          outCtx.restore();
+        }
+
+        if (opts.safeZone) {
+          drawSafeZoneOverlay(outCtx, L);
+        }
+        return true;
+      };
+    }
+
+    init().catch((err) => {
+      console.error(err);
+      window.__INIT_ERROR__ = String(err);
+    });
+  </script>
+</body>
+</html>
