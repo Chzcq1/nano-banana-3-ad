@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meet heyclicky — Reanimate Pixel-Faithful Clone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.render-mode {
+    background: #faf9fb;
+    display: block;
+  }
+  #stage {
+    position: relative;
+    width: 1276px;
+    height: 718px;
+    overflow: hidden;
+    background: #faf9fb;
+    transform-origin: center center;
+  }
+  body.render-mode #stage {
+    transform: none !important;
+  }
+
+  /* Subtle dot-grid paper background used in Scenes 6, 7, 8, 10, 11 */
+  .dot-bg {
+    background-color: #faf9fb;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+    background-position: 10px 10px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .scene.active {
+    display: block;
+  }
+
+  /* ==================== SCENES 1-5: FOOTAGE COMPOSITE ==================== */
+  #scene-footage img, #scene-footage video {
+    position: absolute;
+    inset: 0;
+    width: 1276px;
+    height: 718px;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* ==================== SCENE 6: APPLE NOTES HIGHLIGHT & ZOOM ==================== */
+  #scene-6 {
+    display: none;
+  }
+  #scene-6.active {
+    display: block;
+  }
+  #s6-camera {
+    position: absolute;
+    inset: 0;
+    transform-origin: 638px 344px;
+    will-change: transform;
+  }
+  .notes-card {
+    position: absolute;
+    left: 416px;
+    top: 68px;
+    width: 444px;
+    height: 590px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    overflow: hidden;
+  }
+  .notes-header {
+    height: 38px;
+    background: linear-gradient(180deg, #ece8ca 0%, #e7e2be 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  .notes-dots {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 8px;
+  }
+  .notes-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .notes-dot.r { background: #e86a5c; }
+  .notes-dot.y { background: #eab84b; }
+  .notes-dot.g { background: #64be59; }
+  .notes-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13.5px;
+    font-weight: 400;
+    color: #9e9b84;
+    letter-spacing: -0.01em;
+  }
+  .notes-icon {
+    width: 17px;
+    height: 17px;
+    border-radius: 3.5px;
+    background: #fff;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+  }
+  .notes-icon-top { height: 5px; background: #f2c94c; }
+  .notes-icon-body { flex: 1; background: repeating-linear-gradient(180deg, #fff 0 3px, #ececec 3px 4px); }
+
+  .notes-body {
+    padding: 11px 18px 14px 22px;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 17.8px;
+    font-weight: 300;
+    line-height: 1.42;
+    letter-spacing: -0.044em;
+    color: #9b9b9b;
+  }
+  .notes-line {
+    white-space: nowrap;
+    position: relative;
+    height: 25.3px;
+  }
+  .notes-line.indent {
+    padding-left: 3px;
+  }
+  .notes-hl-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .notes-hl-bg {
+    position: absolute;
+    left: -5px;
+    top: -1px;
+    bottom: 0px;
+    background: #fef4b4;
+    width: 0%;
+    z-index: 0;
+  }
+  .notes-hl-text-gray {
+    position: relative;
+    z-index: 1;
+    color: #9b9b9b;
+  }
+  .notes-hl-text-black {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    color: #0b0b0b;
+    font-weight: 300;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 0%;
+  }
+
+  /* ==================== SCENE 7: DOTS -> COLORFUL CIRCLE ==================== */
+  #s7-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1276px;
+    height: 718px;
+  }
+  #s7-text {
+    position: absolute;
+    left: 0; right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: 'Inter', 'Poppins', sans-serif;
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: #111111;
+    pointer-events: none;
+  }
+  #s7-text .s7-word {
+    display: inline-block;
+    transition: none;
+  }
+
+  /* ==================== SCENE 8: CREATE YOUR OWN CLICKYS ==================== */
+  #s8-wrap {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+  }
+  #s8-left-panel {
+    position: absolute;
+    left: 75px;
+    top: 75px;
+    width: 556px;
+    height: 558px;
+    overflow: hidden;
+    background: #0d0e11;
+    will-change: transform;
+  }
+  #s8-left-panel img, #s8-left-panel video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #s8-right-panel {
+    position: absolute;
+    left: 647px;
+    top: 77px;
+    width: 554px;
+    height: 555px;
+    background-color: #040404;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1.8px, transparent 1.8px);
+    background-size: 42.5px 42.5px;
+    background-position: 19px 19px;
+    overflow: hidden;
+    color: #ffffff;
+    will-change: transform;
+  }
+  .s8-text {
+    position: absolute;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 82px;
+    font-weight: 400;
+    letter-spacing: -0.048em;
+    line-height: 1;
+    color: #ffffff;
+    white-space: nowrap;
+  }
+  #s8-t-create { left: 32px; top: 109px; }
+  #s8-t-your   { left: 356px; top: 240px; }
+  #s8-t-own    { left: 30px; top: 386px; }
+  #s8-sp-top {
+    position: absolute;
+    left: 278px;
+    top: 101px;
+    width: 250px;
+    height: 96px;
+    mix-blend-mode: lighten;
+  }
+  #s8-sp-mid {
+    position: absolute;
+    left: 15px;
+    top: 228px;
+    width: 336px;
+    height: 98px;
+    mix-blend-mode: lighten;
+  }
+
+  /* ==================== SCENE 9: BLUE SKY + FROSTED GLASS CARDS ==================== */
+  #s9-sky {
+    position: absolute;
+    inset: 0;
+    width: 1276px;
+    height: 718px;
+    object-fit: cover;
+  }
+  .s9-card-wrap {
+    position: absolute;
+    left: 275px;
+    width: 726px;
+    height: 112px;
+    will-change: transform, opacity;
+  }
+  .s9-string {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1.5px;
+    height: 600px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.85));
+    transform: translateX(-50%);
+  }
+  .s9-pin {
+    position: absolute;
+    left: 50%;
+    top: -4.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffffff;
+    transform: translateX(-50%);
+    z-index: 3;
+    box-shadow: 0 0 6px rgba(255,255,255,0.7);
+  }
+  .s9-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(15, 75, 160, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 24px;
+    color: #ffffff;
+  }
+  .s9-icon-box {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .s9-icon-inner {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .s9-card-title {
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-shadow: 0 1px 8px rgba(0, 50, 120, 0.18);
+  }
+  .s9-card-sub {
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: rgba(255, 255, 255, 0.94);
+    margin-top: 2px;
+    text-shadow: 0 1px 6px rgba(0, 50, 120, 0.18);
+  }
+
+  /* ==================== SCENE 10: YOUR APPS / WORKFLOW / BUDDY ==================== */
+  #scene-10 {
+    background-color: #faf9fb;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    background-position: 10px 10px;
+  }
+  .s10-grid-v {
+    position: absolute; top: 0; bottom: 0; width: 1px;
+    background: rgba(0, 0, 0, 0.19);
+  }
+  .s10-grid-h {
+    position: absolute; left: 0; right: 0; height: 1px;
+    background: rgba(0, 0, 0, 0.19);
+  }
+  .s10-widget {
+    position: absolute;
+    will-change: transform;
+  }
+  /* Left vertical dock */
+  #s10-dock {
+    left: 145px; top: 75px; width: 67px; height: 194px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #cbe9ff 0%, #bde3ff 100%);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    padding: 8px 0;
+  }
+  /* Top segmented bar */
+  #s10-seg {
+    left: 433px; top: 123px; width: 222px; height: 61px;
+    border-radius: 12px;
+    background: #f1f2f5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex; align-items: center; padding: 6px; gap: 6px;
+  }
+  .s10-seg-btn {
+    flex: 1; height: 100%; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: #e6e7eb;
+  }
+  .s10-seg-btn.active {
+    background: linear-gradient(180deg, #5cb2ff 0%, #2b8eff 100%);
+    box-shadow: 0 2px 8px rgba(43, 142, 255, 0.35);
+  }
+  /* Top-right slider */
+  #s10-slider {
+    left: 877px; top: 96px; width: 254px; height: 42px;
+    border-radius: 10px;
+    background: #f2f3f6;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    display: flex; align-items: center; padding: 0 18px;
+  }
+  .s10-slider-track {
+    position: relative; width: 100%; height: 9px; border-radius: 5px; background: #c5c8cf;
+  }
+  .s10-slider-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 57%; border-radius: 5px; background: #1982ff;
+  }
+  .s10-slider-knob {
+    position: absolute; left: 57%; top: 50%; width: 24px; height: 24px; border-radius: 50%;
+    background: #ffffff; border: 1.5px solid #cfd3db;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  /* Dropdown card */
+  #s10-drop {
+    left: 997px; top: 175px; width: 158px; height: 83px;
+    border-radius: 10px;
+    background: #f1f2f5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    padding: 18px 18px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .s10-bar { height: 8px; border-radius: 4px; background: #cfd2d8; }
+  /* Calendar */
+  #s10-cal {
+    left: 91px; top: 505px; width: 148px; height: 142px;
+    border-radius: 12px;
+    background: #f6f7f9;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    overflow: hidden;
+  }
+  .s10-cal-top {
+    height: 33px; background: #8dc8ff;
+    display: flex; align-items: center; padding-left: 12px; gap: 6px;
+  }
+  .s10-cal-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.65); }
+  .s10-cal-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px;
+    padding: 14px 16px;
+  }
+  .s10-cal-cell { width: 14px; height: 14px; border-radius: 3px; background: #dadce2; }
+  .s10-cal-cell.hi { background: #368eff; }
+  /* Small media pill */
+  #s10-media {
+    left: 335px; top: 518px; width: 170px; height: 61px;
+    border-radius: 10px;
+    background: #f1f2f5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    display: flex; align-items: center; padding: 10px 12px; gap: 12px;
+  }
+  .s10-media-thumb {
+    width: 40px; height: 40px; border-radius: 7px;
+    background: linear-gradient(135deg, #d7d9df, #bfc2c9);
+    flex-shrink: 0;
+  }
+  /* 3-swatch pill */
+  #s10-swatch {
+    left: 580px; top: 483px; width: 144px; height: 55px;
+    border-radius: 12px;
+    background: #f1f2f5;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 11px;
+  }
+  .s10-sw { width: 36px; height: 36px; border-radius: 7px; }
+  /* Bottom-right timeline card */
+  #s10-timeline {
+    left: 763px; top: 495px; width: 530px; height: 240px;
+    border-radius: 18px;
+    background: #eceef1;
+    border: 1px solid #d7d9de;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+    padding: 62px 24px 0 24px;
+    overflow: hidden;
+  }
+  .s10-tl-row {
+    height: 76px; border-top: 1px solid #d9dbe0;
+    display: flex; align-items: center; gap: 26px;
+  }
+  .s10-tl-dot { width: 20px; height: 20px; border-radius: 50%; background: #a8abb2; flex-shrink: 0; }
+  .s10-tl-bar { height: 52px; border-radius: 10px; background: #8ac4ff; }
+
+  /* Center headline */
+  #s10-headline {
+    position: absolute;
+    left: 0; right: 0;
+    top: 303px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 86px;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    color: #0b0b0b;
+    line-height: 88px;
+    white-space: pre;
+  }
+  .s10-apps-stroke {
+    color: #cdeaff;
+    -webkit-text-stroke: 1.5px #53789c;
+  }
+  .s10-selected {
+    background: #c5e8ff;
+    padding: 0 8px 0 4px;
+    display: inline-block;
+    height: 88px;
+    line-height: 88px;
+  }
+  .s10-wf-char {
+    display: inline-block;
+    will-change: transform;
+  }
+  #s10-cursor {
+    position: absolute;
+    width: 24px; height: 24px;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* ==================== SCENE 11: WHITE OUTRO ==================== */
+  #s11-logo {
+    position: absolute;
+    left: 565px;
+    top: 215px;
+    width: 120px;
+    height: 84px;
+  }
+  #s11-text-wrap {
+    position: absolute;
+    left: 0; right: 0;
+    top: 312px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 76px;
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    color: #090909;
+    line-height: 1;
+  }
+  #s11-caret {
+    display: inline-block;
+    width: 6px;
+    height: 96px;
+    background: #090909;
+    margin-left: 5px;
+    transform: translateY(-2px);
+  }
+
+  /* ==================== INTERACTIVE PLAYER CONTROLS ==================== */
+  #controls {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 24, 0.88);
+    backdrop-filter: blur(12px);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+    z-index: 9999;
+  }
+  body.render-mode #controls { display: none !important; }
+  #controls button {
+    background: #2b8eff;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  #controls input[type="range"] { width: 280px; accent-color: #2b8eff; }
+  #controls .time-label { font-variant-numeric: tabular-nums; min-width: 90px; opacity: 0.85; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- SCENES 1-5: Photographic / Desktop / App Recording Composite -->
+  <div id="scene-footage" class="scene">
+    <img id="footage-img" src="../assets/heyclicky/s1_5/0001.jpg" alt="" />
+  </div>
+
+  <!-- SCENE 6: Apple Notes Highlight & Zoom-Out (100% HTML/CSS) -->
+  <div id="scene-6" class="scene dot-bg">
+    <div id="s6-camera">
+      <div class="notes-card">
+        <div class="notes-header">
+          <div class="notes-dots">
+            <span class="notes-dot r"></span>
+            <span class="notes-dot y"></span>
+            <span class="notes-dot g"></span>
+          </div>
+          <div class="notes-title">
+            <span class="notes-icon"><span class="notes-icon-top"></span><span class="notes-icon-body"></span></span>
+            <span>notes</span>
+          </div>
+        </div>
+        <div class="notes-body">
+          <div class="notes-line">Meet HeyClicky — an AI buddy that lives on</div>
+          <div class="notes-line indent">your Mac and helps you get things done.</div>
+          <div class="notes-line">Because HeyClicky understands what you're</div>
+          <div class="notes-line indent">looking at, you can ask questions about any</div>
+          <div class="notes-line">app, any screen, or any workflow.</div>
+          <div class="notes-line">It sees the context and guides you exactly</div>
+          <div class="notes-line">where you need to go.</div>
+          <div class="notes-line">
+            <span class="notes-hl-wrap">
+              <span class="notes-hl-bg" id="s6-hl-bg"></span>
+              <span class="notes-hl-text-gray">But HeyClicky doesn't just answer questions.</span>
+              <span class="notes-hl-text-black" id="s6-hl-black">But HeyClicky doesn't just answer questions.</span>
+            </span>
+          </div>
+          <div class="notes-line">Give it a goal, and your Clicky can help</div>
+          <div class="notes-line">complete the work for you.</div>
+          <div class="notes-line">Create your own Clickys for the tasks you do</div>
+          <div class="notes-line indent">repeatedly.</div>
+          <div class="notes-line">They remember their purpose, keep context,</div>
+          <div class="notes-line indent">and work alongside you whenever you need</div>
+          <div class="notes-line">them.</div>
+          <div class="notes-line">Your apps. Your workflow. Your AI buddy.</div>
+          <div class="notes-line">Meet HeyClicky.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: Dot-Grid -> Colorful Rotating Circle (100% HTML/CSS/Canvas) -->
+  <div id="scene-7" class="scene dot-bg">
+    <canvas id="s7-canvas" width="1276" height="718"></canvas>
+    <div id="s7-text"></div>
+  </div>
+
+  <!-- SCENE 8: Split-Screen "Create your own Clickys" -->
+  <div id="scene-8" class="scene dot-bg">
+    <div id="s8-wrap">
+      <div id="s8-left-panel">
+        <img id="s8-left-img" src="../assets/heyclicky/s8_left/0001.jpg" alt="" />
+      </div>
+      <div id="s8-right-panel">
+        <div id="s8-t-create" class="s8-text">Create</div>
+        <img id="s8-sp-top" src="../assets/heyclicky/s8_sprites_top.png" alt="" />
+        <img id="s8-sp-mid" src="../assets/heyclicky/s8_sprites_mid.png" alt="" />
+        <div id="s8-t-your" class="s8-text">your</div>
+        <div id="s8-t-own" class="s8-text">own Clickys</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 9: Blue Sky + Frosted Glass Hanging Cards -->
+  <div id="scene-9" class="scene">
+    <img id="s9-sky" src="../assets/heyclicky/sky_clean.png" alt="" />
+
+    <!-- Card 1: They remember their purpose -->
+    <div id="s9-c1" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background: #f5c842;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5c4300" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#5c4300"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">They remember their purpose</div>
+          <div class="s9-card-sub">Each Clicky remembers the job you created it to do.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Keep Context -->
+    <div id="s9-c2" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background: #e977b8;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0-6 6c0 2.5 1.5 4.2 3 5.2V17a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1v-2.8c1.5-1 3-2.7 3-5.2a6 6 0 0 0-6-6z"/>
+              <line x1="9.5" y1="21" x2="14.5" y2="21"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">Keep Context</div>
+          <div class="s9-card-sub">Remembers the details, so you can keep going.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Work alongside you -->
+    <div id="s9-c3" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background: #175498;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9fd1ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h6v3a2 2 0 1 0 4 0V4h6v6h-3a2 2 0 1 0 0 4h3v6h-6v-3a2 2 0 1 0-4 0v3H4v-6h3a2 2 0 1 0 0-4H4V4z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">Work alongside you</div>
+          <div class="s9-card-sub">Your AI buddy is ready to help wherever you need it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 10: Light UI Grid + "your apps / workflow / ai buddy / buddy" (100% HTML/CSS/SVG) -->
+  <div id="scene-10" class="scene">
+    <div class="s10-grid-v" style="left: 173px;"></div>
+    <div class="s10-grid-v" style="left: 546px;"></div>
+    <div class="s10-grid-v" style="left: 1024px;"></div>
+    <div class="s10-grid-v" style="left: 1221px;"></div>
+    <div class="s10-grid-h" style="top: 303px;"></div>
+    <div class="s10-grid-h" style="top: 391px;"></div>
+
+    <div id="s10-dock" class="s10-widget">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      </svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#111"/><circle cx="18" cy="16" r="3" fill="#111"/>
+      </svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </div>
+
+    <div id="s10-seg" class="s10-widget">
+      <div class="s10-seg-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#1a1a1a"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>
+      </div>
+      <div class="s10-seg-btn active">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><rect x="4" y="8" width="11" height="11" rx="2"/><rect x="9" y="4" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"/></svg>
+      </div>
+      <div class="s10-seg-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="8" x2="20" y2="8"/><circle cx="14" cy="8" r="2.5" fill="#1a1a1a"/>
+          <line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="16" r="2.5" fill="#1a1a1a"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s10-slider" class="s10-widget">
+      <div class="s10-slider-track">
+        <div class="s10-slider-fill"></div>
+        <div class="s10-slider-knob"></div>
+      </div>
+    </div>
+
+    <div id="s10-drop" class="s10-widget">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="s10-bar" style="width:76px;"></div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="s10-bar" style="width:52px;"></div>
+      <div class="s10-bar" style="width:74px;"></div>
+    </div>
+
+    <div id="s10-cal" class="s10-widget">
+      <div class="s10-cal-top">
+        <span class="s10-cal-dot"></span><span class="s10-cal-dot"></span><span class="s10-cal-dot"></span>
+      </div>
+      <div class="s10-cal-grid">
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell hi"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+      </div>
+    </div>
+
+    <div id="s10-media" class="s10-widget">
+      <div class="s10-media-thumb"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+        <div class="s10-bar" style="width:92%;height:7px;"></div>
+        <div class="s10-bar" style="width:65%;height:6px;opacity:0.7;"></div>
+      </div>
+    </div>
+
+    <div id="s10-swatch" class="s10-widget">
+      <div class="s10-sw" style="background:#2085ff;"></div>
+      <div class="s10-sw" style="background:#8bc2ff;"></div>
+      <div class="s10-sw" style="background:#d9dbe0;"></div>
+    </div>
+
+    <div id="s10-timeline" class="s10-widget">
+      <div class="s10-tl-row">
+        <div class="s10-tl-dot"></div>
+        <div class="s10-tl-bar" style="width:356px;margin-left:38px;"></div>
+        <div class="s10-tl-bar" style="width:120px;"></div>
+      </div>
+      <div class="s10-tl-row">
+        <div class="s10-tl-dot"></div>
+        <div class="s10-tl-bar" style="width:270px;margin-left:242px;"></div>
+      </div>
+    </div>
+
+    <div id="s10-headline"></div>
+
+    <svg id="s10-cursor" viewBox="0 0 24 24" fill="#2186ff">
+      <path d="M5 3l15 9.5-7 1.8L9.5 21z"/>
+    </svg>
+  </div>
+
+  <!-- SCENE 11: White Outro — Meet heyclicky| (100% HTML/CSS/SVG) -->
+  <div id="scene-11" class="scene dot-bg">
+    <svg id="s11-logo" viewBox="0 0 120 84" fill="none" stroke="#0b0b0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 34 L34 12 L64 74 L95 74" />
+      <path id="s11-right-eye" d="M72 34 L92 12 L112 34" />
+    </svg>
+    <div id="s11-text-wrap">
+      <span id="s11-text"></span><span id="s11-caret"></span>
+    </div>
+  </div>
+</div>
+
+<div id="controls">
+  <button id="btn-play">Pause</button>
+  <input id="scrubber" type="range" min="0" max="35.22" step="0.01" value="0" />
+  <span class="time-label" id="time-label">0.00 / 35.22s</span>
+</div>
+
+<script>
+const DURATION = 35.22;
+const params = new URLSearchParams(location.search);
+const RENDER_MODE = params.get('render') === '1';
+if (RENDER_MODE) document.body.classList.add('render-mode');
+
+// Easing helpers
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutQuart = t => 1 - Math.pow(1 - clamp(t), 4);
+const easeOutExpo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t));
+const easeInOutCubic = t => { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+
+// Scene elements
+const elFootage = document.getElementById('scene-footage');
+const elFootageImg = document.getElementById('footage-img');
+const elS6 = document.getElementById('scene-6');
+const elS6Cam = document.getElementById('s6-camera');
+const elS6HlBg = document.getElementById('s6-hl-bg');
+const elS6HlBlack = document.getElementById('s6-hl-black');
+const elS7 = document.getElementById('scene-7');
+const elS7Canvas = document.getElementById('s7-canvas');
+const s7Ctx = elS7Canvas.getContext('2d');
+const elS7Text = document.getElementById('s7-text');
+const elS8 = document.getElementById('scene-8');
+const elS8Wrap = document.getElementById('s8-wrap');
+const elS8LeftImg = document.getElementById('s8-left-img');
+const elS8Create = document.getElementById('s8-t-create');
+const elS8SpTop = document.getElementById('s8-sp-top');
+const elS8SpMid = document.getElementById('s8-sp-mid');
+const elS8Your = document.getElementById('s8-t-your');
+const elS8Own = document.getElementById('s8-t-own');
+const elS9 = document.getElementById('scene-9');
+const elS9C1 = document.getElementById('s9-c1');
+const elS9C2 = document.getElementById('s9-c2');
+const elS9C3 = document.getElementById('s9-c3');
+const elS10 = document.getElementById('scene-10');
+const elS10Head = document.getElementById('s10-headline');
+const elS10Cur = document.getElementById('s10-cursor');
+const elS11 = document.getElementById('scene-11');
+const elS11Eye = document.getElementById('s11-right-eye');
+const elS11Text = document.getElementById('s11-text');
+const elS11Caret = document.getElementById('s11-caret');
+
+const scenes = [elFootage, elS6, elS7, elS8, elS9, elS10, elS11];
+function showScene(activeEl) {
+  for (const s of scenes) s.classList.toggle('active', s === activeEl);
+}
+
+// Scene 7 exact 16 dot coordinates (bracket state -> circle state)
+const S7_BRACKET_PTS = [
+  [347, 206], [930, 205],
+  [338, 268], [397, 268], [498, 268],
+  [777, 268], [880, 268], [935, 268],
+  [341, 448], [397, 448], [499, 448],
+  [777, 448], [880, 448], [935, 448],
+  [347, 511], [930, 511],
+];
+// Order dots around circle (16 evenly spaced angles starting from -174 deg at t=18.4s)
+const S7_CIRCLE_COLORS = [
+  [245, 190, 45],  // -174 yellow
+  [105, 165, 248], // -151.5 light blue
+  [45, 157, 105],  // -129 green
+  [222, 82, 76],   // -106.5 red
+  [54, 128, 245],  // -84 blue
+  [45, 157, 105],  // -61.5 green
+  [245, 190, 45],  // -39 yellow
+  [105, 165, 248], // -16.5 light blue
+  [45, 157, 105],  // +6 green
+  [222, 82, 76],   // +28.5 red
+  [54, 128, 245],  // +51 blue
+  [245, 190, 45],  // +73.5 yellow
+  [105, 165, 248], // +96 light blue
+  [45, 157, 105],  // +118.5 green
+  [222, 82, 76],   // +141 red
+  [54, 128, 245],  // +163.5 blue
+];
+
+function renderScene6(t) {
+  showScene(elS6);
+  // Highlight sweeps from t=13.22s to 14.55s across "But HeyClicky doesn't just answer questions."
+  const hlP = clamp((t - 13.22) / 1.33);
+  const hlPct = (easeOutCubic(hlP) * 90).toFixed(2) + '%';
+  elS6HlBg.style.width = hlPct;
+  elS6HlBlack.style.width = hlPct;
+
+  // Camera zoom: close-up (t=12.90..13.86) -> zoom out to full Notes card (13.86..14.12)
+  const zoomP = easeOutCubic(clamp((t - 13.86) / 0.26));
+  const scale = lerp(3.06, 1.0, zoomP);
+  const tx = lerp(40, 0, zoomP);
+  const ty = lerp(89, 0, zoomP);
+  elS6Cam.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+}
+
+function renderScene7(t) {
+  showScene(elS7);
+  s7Ctx.clearRect(0, 0, 1276, 718);
+
+  const cx = 637, cy = 358, R = 332;
+  const morphP = easeInOutCubic(clamp((t - 17.05) / 0.35));
+  // Subtle slow rotation in circle state
+  const rotRad = ((t - 18.4) * 5.0) * Math.PI / 180;
+
+  for (let i = 0; i < 16; i++) {
+    const [bx, by] = S7_BRACKET_PTS[i];
+    const baseAngle = (-174 + i * 22.5) * Math.PI / 180 + rotRad;
+    const tx = cx + Math.cos(baseAngle) * R;
+    const ty = cy + Math.sin(baseAngle) * R;
+
+    const x = lerp(bx, tx, morphP);
+    const y = lerp(by, ty, morphP);
+
+    const [cr, cg, cb] = S7_CIRCLE_COLORS[i];
+    const r = Math.round(lerp(52, cr, morphP));
+    const g = Math.round(lerp(152, cg, morphP));
+    const b = Math.round(lerp(245, cb, morphP));
+
+    // Fade in outer dots on t=16.10..16.35
+    let alpha = 1;
+    if (t < 16.35 && (i === 0 || i === 1 || i === 14 || i === 15)) {
+      alpha = clamp((t - 16.20) / 0.15);
+    }
+
+    s7Ctx.beginPath();
+    s7Ctx.arc(x, y, lerp(6.2, 7.2, morphP), 0, Math.PI * 2);
+    s7Ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+    s7Ctx.fill();
+  }
+
+  // Center text
+  if (t < 17.12) {
+    const words = [
+      { w: 'Give', at: 16.12 },
+      { w: 'it', at: 16.22 },
+      { w: 'a', at: 16.35 },
+      { w: 'Goal', at: 16.52 },
+    ];
+    elS7Text.innerHTML = words.map(item => {
+      const p = clamp((t - item.at) / 0.18);
+      return `<span class="s7-word" style="opacity:${p};margin:0 5px;">${item.w}</span>`;
+    }).join('');
+  } else {
+    const sentence = ['and', 'your', 'Clicky', 'can', 'help', 'complete', 'the', 'work', 'for', 'you.'];
+    elS7Text.innerHTML = sentence.map((w, idx) => {
+      const at = 17.15 + idx * 0.11;
+      const p = clamp((t - at) / 0.22);
+      const col = Math.round(lerp(175, 17, p));
+      return `<span class="s7-word" style="opacity:${p > 0.01 ? 1 : 0};color:rgb(${col},${col},${col});margin:0 3.5px;">${w}</span>`;
+    }).join('');
+  }
+}
+
+function renderScene8(t) {
+  showScene(elS8);
+  const localT = clamp(t - 19.90, 0, 3.65);
+  const frameIdx = clamp(Math.floor(localT * 30) + 1, 1, 111);
+  const src = `../assets/heyclicky/s8_left/${String(frameIdx).padStart(4, '0')}.jpg`;
+  if (elS8LeftImg.dataset.src !== src) {
+    elS8LeftImg.src = src;
+    elS8LeftImg.dataset.src = src;
+  }
+
+  // Pop-in sequence on right black card
+  elS8Create.style.opacity = t >= 19.95 ? 1 : 0;
+  elS8SpTop.style.opacity  = t >= 20.15 ? 1 : 0;
+  elS8Your.style.opacity   = t >= 20.32 ? 1 : 0;
+  elS8SpMid.style.opacity  = t >= 20.52 ? 1 : 0;
+  elS8Own.style.opacity    = t >= 20.56 ? 1 : 0;
+
+  // Right panel slide-up exit at t=23.22..23.52 (left panel clip already slides in-frame)
+  const exitP = easeInOutCubic(clamp((t - 23.22) / 0.30));
+  elS8Wrap.style.transform = 'none';
+  document.getElementById('s8-left-panel').style.transform = 'none';
+  document.getElementById('s8-right-panel').style.transform = `translateY(${-exitP * 95}px)`;
+}
+
+const elS9Sky = document.getElementById('s9-sky');
+function renderScene9(t) {
+  showScene(elS9);
+  const localT = clamp(t - 23.50, 0, 5.45);
+  const frameIdx = clamp(Math.floor(localT * 30) + 1, 1, 165);
+  const src = `../assets/heyclicky/s9_sky/${String(frameIdx).padStart(4, '0')}.jpg`;
+  if (elS9Sky.dataset.src !== src) {
+    elS9Sky.src = src;
+    elS9Sky.dataset.src = src;
+  }
+  elS9C1.style.opacity = 0;
+  elS9C2.style.opacity = 0;
+  elS9C3.style.opacity = 0;
+}
+
+function renderScene10(t) {
+  showScene(elS10);
+  // Slight initial settle of widgets at t=28.90..29.25
+  const settle = easeOutCubic(clamp((t - 28.90) / 0.35));
+  const tilt = (1 - settle) * 4;
+  document.getElementById('s10-dock').style.transform = `rotate(${-tilt}deg)`;
+  document.getElementById('s10-cal').style.transform = `rotate(${tilt}deg)`;
+  document.getElementById('s10-timeline').style.transform = `rotate(${tilt * 0.5}deg)`;
+
+  if (t < 30.10) {
+    // "your apps"
+    const p = clamp((t - 28.92) / 0.25);
+    const chars = Math.max(1, Math.min(4, Math.ceil(p * 4)));
+    const appsStr = 'apps'.slice(0, chars);
+    elS10Head.innerHTML = `<span>your </span><span class="s10-apps-stroke">${appsStr}</span>`;
+    elS10Cur.style.left = lerp(710, 725, settle) + 'px';
+    elS10Cur.style.top = lerp(420, 405, settle) + 'px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 31.50) {
+    // "your workflow" with wave following pointer
+    const sweep = clamp((t - 30.15) / 1.15);
+    const cx = lerp(580, 995, sweep);
+    const word = 'workflow';
+    const spans = word.split('').map((ch, i) => {
+      const charX = 565 + i * 52;
+      const dist = Math.abs(cx - charX);
+      const lift = Math.max(0, 1 - dist / 95) * -14;
+      return `<span class="s10-wf-char" style="transform:translateY(${lift.toFixed(1)}px)">${ch}</span>`;
+    }).join('');
+    elS10Head.innerHTML = `<span>your </span>${spans}`;
+    elS10Cur.style.left = cx + 'px';
+    elS10Cur.style.top = '402px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 32.30) {
+    // "your ai buddy" with selection highlight
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">ai buddy</span>`;
+    elS10Cur.style.left = '1135px';
+    elS10Cur.style.top = '286px';
+    elS10Cur.style.opacity = 1;
+  } else {
+    // "your buddy"
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">buddy</span>`;
+    elS10Cur.style.opacity = 0;
+  }
+}
+
+function renderScene11(t) {
+  showScene(elS11);
+  // Typing "Meet heyclicky" from t=32.55 to 33.25
+  const full = 'Meet heyclicky';
+  const typeP = clamp((t - 32.55) / 0.65);
+  const count = Math.max(5, Math.round(5 + typeP * (full.length - 5)));
+  elS11Text.textContent = full.slice(0, count);
+
+  // Wink right eye around t=32.95..33.12
+  if (t >= 32.95 && t <= 33.12) {
+    elS11Eye.setAttribute('d', 'M72 24 L112 24');
+  } else {
+    elS11Eye.setAttribute('d', 'M72 34 L92 12 L112 34');
+  }
+
+  // Caret blinks after typing finishes through 34.80s
+  let caretOn = true;
+  if (t >= 33.30) {
+    const phase = Math.floor((t - 33.30) / 0.45) % 2;
+    caretOn = (phase === 1) && t < 34.80;
+  }
+  elS11Caret.style.opacity = caretOn ? 1 : 0;
+}
+
+window.renderFrame = function(tSec) {
+  const t = clamp(tSec, 0, DURATION);
+  if (t < 12.90) {
+    showScene(elFootage);
+    const frameIdx = clamp(Math.floor(t * 30) + 1, 1, 390);
+    const src = `../assets/heyclicky/s1_5/${String(frameIdx).padStart(4, '0')}.jpg`;
+    if (elFootageImg.dataset.src !== src) {
+      elFootageImg.src = src;
+      elFootageImg.dataset.src = src;
+    }
+  } else if (t < 16.10) {
+    renderScene6(t);
+  } else if (t < 19.90) {
+    renderScene7(t);
+  } else if (t < 23.50) {
+    renderScene8(t);
+  } else if (t < 28.90) {
+    renderScene9(t);
+  } else if (t < 32.50) {
+    renderScene10(t);
+  } else {
+    renderScene11(t);
+  }
+};
+
+// Responsive scaling for live browser preview
+function fitStage() {
+  if (RENDER_MODE) return;
+  const s = Math.min(window.innerWidth / 1276, window.innerHeight / 718);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+// Interactive playback loop (disabled in render mode)
+if (!RENDER_MODE) {
+  let playing = true;
+  let curT = 0;
+  let lastNow = performance.now();
+  const scrubber = document.getElementById('scrubber');
+  const timeLabel = document.getElementById('time-label');
+  const btnPlay = document.getElementById('btn-play');
+
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? 'Pause' : 'Play';
+    lastNow = performance.now();
+  };
+  scrubber.oninput = () => {
+    curT = parseFloat(scrubber.value);
+    window.renderFrame(curT);
+    timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`;
+  };
+
+  function tick(now) {
+    if (playing) {
+      curT = (curT + (now - lastNow) / 1000) % DURATION;
+      scrubber.value = curT.toFixed(2);
+      timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`;
+      window.renderFrame(curT);
+    }
+    lastNow = now;
+    requestAnimationFrame(tick);
+  }
+  window.renderFrame(0);
+  requestAnimationFrame(tick);
+} else {
+  window.renderFrame(0);
+}
+
+document.fonts.ready.then(() => {
+  window.__READY__ = true;
+});
+</script>
+</body>
+</html>

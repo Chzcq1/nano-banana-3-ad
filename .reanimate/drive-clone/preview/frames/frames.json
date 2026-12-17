@@ -1,0 +1,11 @@
+{
+  "input": "/home/antigravity/Chzcq1/nano-banana-3-ad/.reanimate/drive-clone/ref.mp4",
+  "durationS": 35.22,
+  "width": 1276,
+  "height": 718,
+  "sourceFps": 30,
+  "fps": 1,
+  "count": 35,
+  "start": 0,
+  "note": "frame i (1-based file name) is at t = start + (i-1)/fps seconds of the source"
+}

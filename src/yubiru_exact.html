@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Meet yubiru — 1:1 Reference Style Clone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/yubiru/fonts/fonts.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: 'Poppins', 'Anuphan', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.render-mode { background: #faf9fb; display: block; }
+  #stage {
+    position: relative;
+    width: 1276px;
+    height: 718px;
+    overflow: hidden;
+    background: #faf9fb;
+    transform-origin: center center;
+  }
+  body.render-mode #stage { transform: none !important; }
+
+  /* Exact dot-grid paper background from reference */
+  .dot-bg {
+    background-color: #faf9fb;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.085) 1.25px, transparent 1.25px);
+    background-size: 22px 22px;
+    background-position: 10px 10px;
+  }
+
+  .scene { position: absolute; inset: 0; display: none; overflow: hidden; }
+  .scene.active { display: block; }
+
+  /* ==================== SCENE 1 & 2: SUNRISE -> BLUE SKY CLOUDS ==================== */
+  #scene-1-2 { background: #56a8ff; }
+  #s12-sky-img {
+    position: absolute;
+    inset: -5%;
+    width: 110%; height: 110%;
+    object-fit: cover;
+    will-change: transform, opacity;
+  }
+  #s12-sunrise {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, #ffcf72 0%, #f7a685 45%, #d6e4f7 82%, #ffffff 100%);
+    pointer-events: none;
+    will-change: opacity;
+  }
+  .s12-sticker {
+    position: absolute;
+    will-change: transform, opacity;
+    filter: drop-shadow(0 8px 18px rgba(0, 40, 100, 0.18));
+  }
+  .hello-tag {
+    width: 124px; height: 78px; border-radius: 7px; overflow: hidden;
+    background: #ffffff; display: flex; flex-direction: column;
+    font-family: 'Poppins', sans-serif;
+  }
+  .hello-tag-top {
+    height: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #fff; font-size: 9px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.05;
+  }
+  .hello-tag-top small { font-size: 6px; font-weight: 400; opacity: 0.9; }
+  .hello-tag-body {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 500; color: #161616; letter-spacing: -0.03em;
+  }
+  .mac-folder {
+    width: 68px; height: 54px; border-radius: 7px;
+    background: linear-gradient(180deg, #79a6ff 0%, #5878f5 100%);
+    position: relative;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  .mac-folder::before {
+    content: ""; position: absolute; left: 0; top: -7px;
+    width: 26px; height: 10px; border-radius: 5px 5px 0 0; background: #6c96fa;
+  }
+  #s12-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    will-change: transform;
+  }
+  #s12-logo-row {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+  }
+  #s12-title-row {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 86px; font-weight: 400; letter-spacing: -0.045em;
+    color: #ffffff; line-height: 1;
+    text-shadow: 0 2px 18px rgba(15, 75, 165, 0.14);
+  }
+  #s12-caret {
+    display: inline-block; width: 6px; height: 92px;
+    background: #ffffff; margin-left: 5px;
+  }
+  #s12-subtitle {
+    margin-top: 14px;
+    font-size: 27px; font-weight: 400; letter-spacing: -0.02em;
+    color: rgba(255, 255, 255, 0.96); min-height: 36px;
+    text-shadow: 0 1px 10px rgba(15, 75, 165, 0.18);
+  }
+  #s12-beachball {
+    position: absolute;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: conic-gradient(#ff5c5c 0 60deg, #ffb838 60deg 120deg, #ffe247 120deg 180deg, #4cd964 180deg 240deg, #32a0ff 240deg 300deg, #9b6dff 300deg 360deg);
+    box-shadow: inset 0 2px 6px rgba(255,255,255,0.6), 0 4px 12px rgba(0,40,120,0.2);
+    will-change: transform;
+  }
+  #s12-cursor-badge {
+    position: absolute; display: flex; flex-direction: column; align-items: flex-start;
+    will-change: transform, opacity;
+  }
+  .blue-pill-badge {
+    background: #1678f2; color: #ffffff;
+    font-size: 21px; font-weight: 400; letter-spacing: -0.02em;
+    padding: 8px 18px; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 75, 165, 0.28);
+    margin-left: 22px; margin-top: 2px;
+    white-space: nowrap;
+  }
+
+  /* ==================== SCENE 3: WHITE DOT-GRID + YUBIRU PILL + BLUE GLASS ORB ==================== */
+  .yb-gloss-pill {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 13px 30px; border-radius: 999px;
+    background: linear-gradient(180deg, #e0f0ff 0%, #99ccff 48%, #63b0ff 100%);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+    box-shadow: 0 10px 28px rgba(45, 130, 240, 0.25), inset 0 2px 4px rgba(255,255,255,0.9);
+    font-size: 27px; font-weight: 400; letter-spacing: -0.04em; color: #0c0d10;
+    white-space: nowrap;
+  }
+  .yb-gloss-pill.sm {
+    padding: 7px 18px; font-size: 15px;
+    box-shadow: 0 6px 16px rgba(45, 130, 240, 0.22), inset 0 1px 3px rgba(255,255,255,0.9);
+  }
+  #s3-stack {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    will-change: transform, opacity;
+  }
+  #s3-app-icon {
+    width: 112px; height: 112px; border-radius: 26px;
+    margin-bottom: -14px; z-index: 2;
+    filter: drop-shadow(0 12px 24px rgba(25, 95, 210, 0.24));
+  }
+  #s3-orb {
+    position: absolute; left: 50%; top: 50%;
+    width: 480px; height: 480px; border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background:
+      radial-gradient(circle at 32% 28%, rgba(255,255,255,0.85) 0%, rgba(165,212,255,0.55) 28%, rgba(35,115,235,0.78) 68%, rgba(12,68,185,0.95) 100%);
+    box-shadow: inset 0 0 36px rgba(255,255,255,0.8), 0 16px 48px rgba(15, 75, 190, 0.35);
+    pointer-events: none; z-index: 5;
+  }
+  #s3-cursor {
+    position: absolute; width: 22px; height: 22px; z-index: 6; pointer-events: none;
+  }
+
+  /* ==================== SCENE 4: MACOS DESKTOP SHOWCASE ==================== */
+  #scene-4 {
+    background: linear-gradient(135deg, #9ed0ff 0%, #3a8df5 35%, #1256c8 68%, #4da3ff 100%);
+  }
+  #s4-warm-flash {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #ffd19c 0%, #f594b6 45%, #8bb4ff 100%);
+    opacity: 0; pointer-events: none;
+  }
+  .mac-menubar {
+    position: absolute; left: 0; right: 0; top: 0; height: 24px;
+    background: rgba(255,255,255,0.28); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; font-size: 11px; font-weight: 500; color: #fff;
+  }
+  .s4-win {
+    position: absolute; border-radius: 10px; overflow: hidden;
+    background: #fff; border: 1px solid rgba(0,0,0,0.18);
+    box-shadow: 0 18px 44px rgba(0, 20, 70, 0.32);
+  }
+  .s4-win img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mac-dock {
+    position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%);
+    height: 46px; padding: 0 12px; border-radius: 14px;
+    background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dock-ic {
+    width: 32px; height: 32px; border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  #s4-laptop-text {
+    position: absolute; inset: 0; background: #edeae0;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 22px; font-weight: 500; color: #161616; padding: 20px;
+    opacity: 0;
+  }
+
+  /* ==================== SCENE 5: 3 LIVE APP DEMOS + BLUE/ORANGE BUBBLES ==================== */
+  #s5-top-mascot {
+    position: absolute; top: 18px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; z-index: 10;
+  }
+  #s5-top-icon { width: 64px; height: 64px; border-radius: 16px; margin-bottom: -8px; z-index: 2; }
+  #s5-win-wrap {
+    position: absolute; top: 168px; width: 616px; height: 410px;
+    border-radius: 10px; overflow: hidden; background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.24);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.14);
+    display: flex; flex-direction: column;
+  }
+  .s5-titlebar {
+    height: 26px; background: linear-gradient(180deg, #ededed 0%, #dcdcdc 100%);
+    border-bottom: 1px solid #c6c6c6;
+    display: flex; align-items: center; justify-content: center; position: relative;
+    font-size: 12px; color: #444; font-weight: 500; flex-shrink: 0;
+  }
+  .s5-dots { position: absolute; left: 10px; display: flex; gap: 6px; }
+  .s5-dots span { width: 10px; height: 10px; border-radius: 50%; }
+  #s5-win-img { width: 100%; flex: 1; object-fit: cover; display: block; }
+  #s5-chat-wrap {
+    position: absolute; top: 300px; width: 420px;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+  }
+  .imsg-blue {
+    background: linear-gradient(180deg, #b5dcff 0%, #6cb8ff 100%);
+    border: 1px solid #4d9be6;
+    border-radius: 18px 18px 4px 18px;
+    padding: 8px 18px;
+    font-size: 15.5px; font-weight: 400; color: #0c0d10;
+    box-shadow: 0 4px 14px rgba(50, 140, 240, 0.2);
+  }
+  .imsg-orange {
+    background: linear-gradient(180deg, #ffd3ae 0%, #ffa86a 100%);
+    border: 1px solid #e08646;
+    border-radius: 18px 18px 18px 4px;
+    padding: 6px 16px;
+    font-size: 15px; font-weight: 400; color: #0c0d10;
+    box-shadow: 0 4px 12px rgba(235, 135, 65, 0.2);
+  }
+
+  /* ==================== SCENE 6: EXACT APPLE NOTES HIGHLIGHT & ZOOM ==================== */
+  #s6-camera { position: absolute; inset: 0; transform-origin: 638px 344px; will-change: transform; }
+  .notes-card {
+    position: absolute; left: 416px; top: 68px; width: 444px; height: 590px;
+    background: #ffffff; border-radius: 10px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04); overflow: hidden;
+  }
+  .notes-header {
+    height: 38px; background: linear-gradient(180deg, #ece8ca 0%, #e7e2be 100%);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  }
+  .notes-dots { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; gap: 8px; }
+  .notes-dot { width: 11px; height: 11px; border-radius: 50%; }
+  .notes-dot.r { background: #e86a5c; }
+  .notes-dot.y { background: #eab84b; }
+  .notes-dot.g { background: #64be59; }
+  .notes-title { display: flex; align-items: center; gap: 7px; font-size: 13.5px; color: #9e9b84; }
+  .notes-icon { width: 17px; height: 17px; border-radius: 3.5px; background: #fff; overflow: hidden; display: flex; flex-direction: column; }
+  .notes-icon-top { height: 5px; background: #f2c94c; }
+  .notes-icon-body { flex: 1; background: repeating-linear-gradient(180deg, #fff 0 3px, #ececec 3px 4px); }
+  .notes-body {
+    padding: 11px 18px 14px 22px;
+    font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 17.8px; font-weight: 300; line-height: 1.42; letter-spacing: -0.044em;
+    color: #9b9b9b;
+  }
+  .notes-line { white-space: nowrap; position: relative; height: 25.3px; }
+  .notes-line.indent { padding-left: 3px; }
+  .notes-hl-wrap { position: relative; display: inline-block; }
+  .notes-hl-bg { position: absolute; left: -5px; top: -1px; bottom: 0; background: #fef4b4; width: 0%; z-index: 0; }
+  .notes-hl-text-gray { position: relative; z-index: 1; color: #9b9b9b; }
+  .notes-hl-text-black { position: absolute; left: 0; top: 0; z-index: 2; color: #0b0b0b; font-weight: 300; overflow: hidden; white-space: nowrap; width: 0%; }
+
+  /* ==================== SCENE 7: EXACT 16-DOT BRACKETS -> COLORFUL CIRCLE ==================== */
+  #s7-canvas { position: absolute; inset: 0; width: 1276px; height: 718px; }
+  #s7-text {
+    position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+    text-align: center; font-family: 'Inter', 'Poppins', sans-serif;
+    font-size: 27px; font-weight: 400; letter-spacing: -0.02em; color: #111111;
+    pointer-events: none;
+  }
+  #s7-text .s7-word { display: inline-block; }
+
+  /* ==================== SCENE 8: EXACT SPLIT-SCREEN BLACK CARD ==================== */
+  #s8-left-panel {
+    position: absolute; left: 75px; top: 75px; width: 556px; height: 558px;
+    overflow: hidden; background: #0d0e11; will-change: transform;
+  }
+  #s8-left-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #s8-right-panel {
+    position: absolute; left: 647px; top: 77px; width: 554px; height: 555px;
+    background-color: #040404;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.26) 1.8px, transparent 1.8px);
+    background-size: 42.5px 42.5px; background-position: 19px 19px;
+    overflow: hidden; color: #ffffff; will-change: transform;
+  }
+  .s8-text {
+    position: absolute; font-family: 'Poppins', 'Inter', sans-serif;
+    font-size: 80px; font-weight: 400; letter-spacing: -0.048em; line-height: 1;
+    color: #ffffff; white-space: nowrap;
+  }
+  .s8-icon-row {
+    position: absolute; display: flex; align-items: center; gap: 10px;
+  }
+  .s8-chip {
+    width: 68px; height: 68px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  }
+
+  /* ==================== SCENE 9: EXACT BLUE SKY + FROSTED GLASS CARDS ==================== */
+  #s9-sky { position: absolute; inset: -4%; width: 108%; height: 108%; object-fit: cover; will-change: transform; }
+  .s9-card-wrap { position: absolute; left: 275px; width: 726px; height: 112px; will-change: transform, opacity; }
+  .s9-string {
+    position: absolute; left: 50%; bottom: 100%; width: 1.5px; height: 640px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0.88));
+    transform: translateX(-50%);
+  }
+  .s9-pin {
+    position: absolute; left: 50%; top: -4.5px; width: 9px; height: 9px; border-radius: 50%;
+    background: #ffffff; transform: translateX(-50%); z-index: 3;
+    box-shadow: 0 0 6px rgba(255,255,255,0.7);
+  }
+  .s9-card {
+    position: relative; width: 100%; height: 100%; border-radius: 22px;
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
+    background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.08) 100%);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 32px rgba(15, 75, 160, 0.14), inset 0 1px 0 rgba(255,255,255,0.35);
+    display: flex; align-items: center; padding: 0 24px; gap: 24px; color: #ffffff;
+  }
+  .s9-icon-box {
+    width: 72px; height: 72px; border-radius: 16px;
+    border: 1.5px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.28);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .s9-icon-inner { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .s9-card-title { font-size: 27px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.25; text-shadow: 0 1px 8px rgba(0,50,120,0.18); }
+  .s9-card-sub { font-size: 18.5px; font-weight: 400; letter-spacing: -0.015em; color: rgba(255,255,255,0.95); margin-top: 2px; text-shadow: 0 1px 6px rgba(0,50,120,0.18); }
+
+  /* ==================== SCENE 10: EXACT BLUE/GRAY UI GRID + KINETIC TYPE ==================== */
+  .s10-grid-v { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(0, 0, 0, 0.19); }
+  .s10-grid-h { position: absolute; left: 0; right: 0; height: 1px; background: rgba(0, 0, 0, 0.19); }
+  .s10-widget { position: absolute; will-change: transform; }
+  #s10-dock {
+    left: 145px; top: 75px; width: 67px; height: 194px; border-radius: 12px;
+    background: linear-gradient(180deg, #cbe9ff 0%, #bde3ff 100%);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; padding: 8px 0;
+  }
+  #s10-seg {
+    left: 433px; top: 123px; width: 222px; height: 61px; border-radius: 12px;
+    background: #f1f2f5; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex; align-items: center; padding: 6px; gap: 6px;
+  }
+  .s10-seg-btn { flex: 1; height: 100%; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #e6e7eb; }
+  .s10-seg-btn.active { background: linear-gradient(180deg, #5cb2ff 0%, #2b8eff 100%); box-shadow: 0 2px 8px rgba(43, 142, 255, 0.35); }
+  #s10-slider {
+    left: 877px; top: 96px; width: 254px; height: 42px; border-radius: 10px;
+    background: #f2f3f6; box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    display: flex; align-items: center; padding: 0 18px;
+  }
+  .s10-slider-track { position: relative; width: 100%; height: 9px; border-radius: 5px; background: #c5c8cf; }
+  .s10-slider-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 57%; border-radius: 5px; background: #1982ff; }
+  .s10-slider-knob {
+    position: absolute; left: 57%; top: 50%; width: 24px; height: 24px; border-radius: 50%;
+    background: #ffffff; border: 1.5px solid #cfd3db; transform: translate(-50%, -50%);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  #s10-drop {
+    left: 997px; top: 175px; width: 158px; height: 83px; border-radius: 10px;
+    background: #f1f2f5; box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .s10-bar { height: 8px; border-radius: 4px; background: #cfd2d8; }
+  #s10-cal {
+    left: 91px; top: 505px; width: 148px; height: 142px; border-radius: 12px;
+    background: #f6f7f9; box-shadow: 0 6px 18px rgba(0,0,0,0.05); overflow: hidden;
+  }
+  .s10-cal-top { height: 33px; background: #8dc8ff; display: flex; align-items: center; padding-left: 12px; gap: 6px; }
+  .s10-cal-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.65); }
+  .s10-cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; padding: 14px 16px; }
+  .s10-cal-cell { width: 14px; height: 14px; border-radius: 3px; background: #dadce2; }
+  .s10-cal-cell.hi { background: #368eff; }
+  #s10-media {
+    left: 335px; top: 518px; width: 170px; height: 61px; border-radius: 10px;
+    background: #f1f2f5; box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+    display: flex; align-items: center; padding: 10px 12px; gap: 12px;
+  }
+  .s10-media-thumb { width: 40px; height: 40px; border-radius: 7px; background: linear-gradient(135deg, #d7d9df, #bfc2c9); flex-shrink: 0; }
+  #s10-swatch {
+    left: 580px; top: 483px; width: 144px; height: 55px; border-radius: 12px;
+    background: #f1f2f5; box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between; padding: 9px 11px;
+  }
+  .s10-sw { width: 36px; height: 36px; border-radius: 7px; }
+  #s10-timeline {
+    left: 763px; top: 495px; width: 530px; height: 240px; border-radius: 18px;
+    background: #eceef1; border: 1px solid #d7d9de; box-shadow: 0 10px 28px rgba(0,0,0,0.06);
+    padding: 62px 24px 0 24px; overflow: hidden;
+  }
+  .s10-tl-row { height: 76px; border-top: 1px solid #d9dbe0; display: flex; align-items: center; gap: 26px; }
+  .s10-tl-dot { width: 20px; height: 20px; border-radius: 50%; background: #a8abb2; flex-shrink: 0; }
+  .s10-tl-bar { height: 52px; border-radius: 10px; background: #8ac4ff; }
+  #s10-headline {
+    position: absolute; left: 0; right: 0; top: 303px; height: 88px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', 'Inter', sans-serif; font-size: 86px; font-weight: 400;
+    letter-spacing: -0.03em; color: #0b0b0b; line-height: 88px; white-space: pre;
+  }
+  .s10-apps-stroke { color: #cdeaff; -webkit-text-stroke: 1.5px #53789c; }
+  .s10-selected { background: #c5e8ff; padding: 0 8px 0 4px; display: inline-block; height: 88px; line-height: 88px; }
+  .s10-wf-char { display: inline-block; will-change: transform; }
+  #s10-cursor { position: absolute; width: 24px; height: 24px; pointer-events: none; z-index: 10; }
+
+  /* ==================== SCENE 11: EXACT WHITE OUTRO ==================== */
+  #s11-logo { position: absolute; left: 590px; top: 208px; width: 96px; height: 96px; }
+  #s11-text-wrap {
+    position: absolute; left: 0; right: 0; top: 312px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Poppins', 'Inter', sans-serif; font-size: 76px; font-weight: 400;
+    letter-spacing: -0.045em; color: #090909; line-height: 1;
+  }
+  #s11-caret {
+    display: inline-block; width: 6px; height: 96px; background: #090909;
+    margin-left: 5px; transform: translateY(-2px);
+  }
+
+  /* Interactive Controls */
+  #controls {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(20, 20, 24, 0.88); backdrop-filter: blur(12px);
+    color: #fff; padding: 8px 16px; border-radius: 999px;
+    display: flex; align-items: center; gap: 12px; font-size: 13px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35); z-index: 9999;
+  }
+  body.render-mode #controls { display: none !important; }
+  #controls button { background: #2b8eff; color: #fff; border: none; border-radius: 999px; padding: 5px 14px; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+  #controls input[type="range"] { width: 280px; accent-color: #2b8eff; }
+  #controls .time-label { font-variant-numeric: tabular-nums; min-width: 90px; opacity: 0.85; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- SCENE 1 & 2: Exact Sunrise -> Blue Sky Clouds + Floating Stickers + Meet yubiru| -->
+  <div id="scene-1-2" class="scene">
+    <img id="s12-sky-img" src="../assets/heyclicky/sky_clean.png" alt="" />
+    <div id="s12-sunrise"></div>
+
+    <!-- Floating stickers matching Scene 1 reference -->
+    <div id="s12-st1" class="s12-sticker" style="left:242px;top:64px;">
+      <div class="hello-tag" style="transform:rotate(11deg);">
+        <div class="hello-tag-top" style="background:#5c8e58;">HELLO<small>my name is</small></div>
+        <div class="hello-tag-body">yubiru</div>
+      </div>
+    </div>
+    <div id="s12-st2" class="s12-sticker" style="right:42px;top:206px;">
+      <div class="hello-tag" style="transform:rotate(-8deg);">
+        <div class="hello-tag-top" style="background:#d94c3d;">HELLO<small>my name is</small></div>
+        <div class="hello-tag-body">yubiru</div>
+      </div>
+    </div>
+    <div id="s12-st3" class="s12-sticker" style="left:226px;top:228px;"><div class="mac-folder"></div></div>
+    <div id="s12-st4" class="s12-sticker" style="right:286px;bottom:192px;"><div class="mac-folder" style="transform:scale(0.62);"></div></div>
+    <div id="s12-st5" class="s12-sticker" style="left:778px;bottom:62px;">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="#eef1f7" stroke="#222" stroke-width="1.4"><rect x="3" y="4" width="18" height="12" rx="2"/><rect x="5" y="6" width="14" height="8" fill="#5aa8ff"/><path d="M2 19h20l-2-3H4z"/></svg>
+    </div>
+
+    <div id="s12-center">
+      <div id="s12-logo-row">
+        <svg id="s12-logo" width="88" height="88" viewBox="10 14 88 88" fill="none">
+          <g transform="translate(4 -2.45)">
+            <path fill="#ffffff" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+            <path fill="#d8ecff" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+          </g>
+        </svg>
+      </div>
+      <div id="s12-title-row"><span id="s12-title"></span><span id="s12-caret"></span></div>
+      <div id="s12-subtitle"></div>
+    </div>
+
+    <div id="s12-beachball" style="left:954px;top:128px;"></div>
+
+    <div id="s12-cursor-badge">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="#1678f2"><path d="M4 3l16 8.5-7 2-3.5 7z"/></svg>
+      <div class="blue-pill-badge">hey, Yubiru! (•‿•)</div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Exact White Dot-Grid + Yubiru Icon/Pill + Expanding Blue Glass Orb -->
+  <div id="scene-3" class="scene dot-bg">
+    <div id="s3-stack">
+      <img id="s3-app-icon" src="../assets/yubiru/logo.png" alt="" />
+      <div id="s3-pill" class="yb-gloss-pill">hey, how can i help you? (•‿•)</div>
+    </div>
+    <svg id="s3-cursor" viewBox="0 0 24 24" fill="#1678f2"><path d="M5 3l15 9.5-7 1.8L9.5 21z"/></svg>
+    <div id="s3-orb"></div>
+  </div>
+
+  <!-- SCENE 4: Exact macOS Desktop Showcase with Live Yubiru Windows -->
+  <div id="scene-4" class="scene">
+    <div id="s4-warm-flash"></div>
+    <div class="mac-menubar">
+      <span> &nbsp; Yubiru &nbsp; File &nbsp; Edit &nbsp; View &nbsp; Window &nbsp; Help</span>
+      <span>100% &nbsp; Tue 9:41 AM</span>
+    </div>
+    <!-- Top-left window: Carbonara demo -->
+    <div class="s4-win" style="left:36px;top:76px;width:440px;height:310px;">
+      <img id="s4-w1" src="../assets/yubiru/s5b_pasta/0001.jpg" alt="" />
+    </div>
+    <!-- Top-right window: DAW Piano Roll demo -->
+    <div class="s4-win" style="right:36px;top:48px;width:460px;height:320px;">
+      <img id="s4-w2" src="../assets/yubiru/s5c_winmac/0001.jpg" alt="" />
+    </div>
+    <!-- Bottom-right laptop window: Google Sheets -> typing -->
+    <div class="s4-win" style="right:180px;bottom:48px;width:460px;height:260px;border:10px solid #1d1e22;border-radius:14px;">
+      <img id="s4-w3" src="../assets/yubiru/s5a_sheets/0001.jpg" alt="" />
+      <div id="s4-laptop-text">an ai with eyes &amp; hands<br/>on your mac &amp; pc.</div>
+    </div>
+    <!-- Center floating Yubiru pill -->
+    <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;z-index:6;">
+      <img src="../assets/yubiru/logo.png" style="width:62px;height:62px;border-radius:15px;margin-bottom:-8px;z-index:2;" alt="" />
+      <div class="yb-gloss-pill sm">hey, how can i help you? (•‿•)</div>
+    </div>
+    <!-- macOS Dock -->
+    <div class="mac-dock">
+      <div class="dock-ic" style="background:linear-gradient(180deg,#52b6ff,#1976f2);"></div>
+      <div class="dock-ic" style="background:linear-gradient(180deg,#fff,#e5e7eb);"></div>
+      <div class="dock-ic" style="background:linear-gradient(180deg,#54d669,#22a841);"></div>
+      <img src="../assets/yubiru/logo.png" class="dock-ic" alt="" />
+      <div class="dock-ic" style="background:linear-gradient(180deg,#ffd54f,#f59e0b);"></div>
+      <div class="dock-ic" style="background:linear-gradient(180deg,#ff6b6b,#e11d48);"></div>
+      <div class="dock-ic" style="background:linear-gradient(180deg,#818cf8,#4f46e5);"></div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: Exact 3 Live App Demos on White Dot-Grid + Blue/Orange Chat Bubbles -->
+  <div id="scene-5" class="scene dot-bg">
+    <div id="s5-top-mascot">
+      <img id="s5-top-icon" src="../assets/yubiru/logo.png" alt="" />
+      <div class="yb-gloss-pill sm">hey, how can i help you? (•‿•)</div>
+    </div>
+    <div id="s5-win-wrap" style="left:124px;">
+      <div class="s5-titlebar">
+        <div class="s5-dots">
+          <span style="background:#ff5f57;"></span>
+          <span style="background:#febc2e;"></span>
+          <span style="background:#28c840;"></span>
+        </div>
+        <span id="s5-win-title">Google Sheets</span>
+      </div>
+      <img id="s5-win-img" src="../assets/yubiru/s5a_sheets/0001.jpg" alt="" />
+    </div>
+    <div id="s5-chat-wrap" style="left:820px;">
+      <div id="s5-msg-user" class="imsg-blue">yubiru, ช่วยคิดคะแนนรวมกับตัดเกรดให้หน่อย</div>
+      <div id="s5-msg-bot" class="imsg-orange">on it!</div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: Exact Apple Notes Highlight & Zoom-Out (100% Reference Style) -->
+  <div id="scene-6" class="scene dot-bg">
+    <div id="s6-camera">
+      <div class="notes-card">
+        <div class="notes-header">
+          <div class="notes-dots">
+            <span class="notes-dot r"></span>
+            <span class="notes-dot y"></span>
+            <span class="notes-dot g"></span>
+          </div>
+          <div class="notes-title">
+            <span class="notes-icon"><span class="notes-icon-top"></span><span class="notes-icon-body"></span></span>
+            <span>notes</span>
+          </div>
+        </div>
+        <div class="notes-body">
+          <div class="notes-line">Meet Yubiru — an AI with eyes &amp; hands on</div>
+          <div class="notes-line indent">your Mac &amp; PC that helps get things done.</div>
+          <div class="notes-line">Because Yubiru understands what you're</div>
+          <div class="notes-line indent">looking at, you can ask in Thai about any</div>
+          <div class="notes-line">app, any screen, or any workflow.</div>
+          <div class="notes-line">It sees the context and circles exactly</div>
+          <div class="notes-line">where you need to click.</div>
+          <div class="notes-line">
+            <span class="notes-hl-wrap">
+              <span class="notes-hl-bg" id="s6-hl-bg"></span>
+              <span class="notes-hl-text-gray">But Yubiru doesn't just answer questions.</span>
+              <span class="notes-hl-text-black" id="s6-hl-black">But Yubiru doesn't just answer questions.</span>
+            </span>
+          </div>
+          <div class="notes-line">Just point &amp; speak, and Yubiru can help</div>
+          <div class="notes-line">complete the work right beside you.</div>
+          <div class="notes-line">No more screenshots, copy-paste, or</div>
+          <div class="notes-line indent">memorizing shortcuts.</div>
+          <div class="notes-line">It sees your workspace, guides your click,</div>
+          <div class="notes-line indent">and works alongside you whenever you need</div>
+          <div class="notes-line">it.</div>
+          <div class="notes-line">Your apps. Your workflow. Your deskmate.</div>
+          <div class="notes-line">Meet Yubiru.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: Exact 16-Dot Brackets -> 16-Dot Colorful Rotating Circle -->
+  <div id="scene-7" class="scene dot-bg">
+    <canvas id="s7-canvas" width="1276" height="718"></canvas>
+    <div id="s7-text"></div>
+  </div>
+
+  <!-- SCENE 8: Exact Split-Screen Black Dot-Grid Card -->
+  <div id="scene-8" class="scene dot-bg">
+    <div id="s8-left-panel">
+      <img id="s8-left-img" src="../assets/yubiru/s8_action/0001.jpg" alt="" />
+    </div>
+    <div id="s8-right-panel">
+      <div id="s8-t-1" class="s8-text" style="left:32px;top:109px;">Eyes</div>
+      <div id="s8-ic-top" class="s8-icon-row" style="left:242px;top:114px;">
+        <div class="s8-chip" style="background:linear-gradient(135deg,#4da6ff,#1f6feb);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>
+        </div>
+        <div class="s8-chip" style="background:linear-gradient(135deg,#34d399,#059669);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="s8-chip" style="background:linear-gradient(135deg,#a78bfa,#6d28d9);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+        </div>
+      </div>
+      <div id="s8-ic-mid" class="s8-icon-row" style="left:28px;top:244px;">
+        <img src="../assets/yubiru/logo.png" class="s8-chip" alt="" />
+        <div class="s8-chip" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="s8-chip" style="background:linear-gradient(135deg,#f472b6,#db2777);">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        </div>
+      </div>
+      <div id="s8-t-2" class="s8-text" style="left:200px;top:240px;">&amp; Hands</div>
+      <div id="s8-t-3" class="s8-text" style="left:30px;top:386px;">with Yubiru</div>
+    </div>
+  </div>
+
+  <!-- SCENE 9: Exact Blue Sky Clouds + 3 Frosted Glass Hanging Cards -->
+  <div id="scene-9" class="scene">
+    <img id="s9-sky" src="../assets/heyclicky/sky_clean.png" alt="" />
+
+    <div id="s9-c1" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background:#f5c842;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5c4300" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">Sees your workspace</div>
+          <div class="s9-card-sub">No more screenshots, copy-paste, or explaining context.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s9-c2" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background:#e977b8;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">Points where to click</div>
+          <div class="s9-card-sub">Guidance Mode circles the exact button right on screen.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s9-c3" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box">
+          <div class="s9-icon-inner" style="background:#175498;">
+            <svg width="26" height="26" viewBox="10 14 88 88" fill="none">
+              <g transform="translate(4 -2.45)">
+                <path fill="#ffffff" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+                <path fill="#8dc8ff" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="s9-card-title">Work alongside you</div>
+          <div class="s9-card-sub">Speak in Thai on Mac &amp; Windows. Yubiru is ready to help.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 10: Exact Blue/Gray Architectural Grid + 8 Widgets + Kinetic Type -->
+  <div id="scene-10" class="scene dot-bg">
+    <div class="s10-grid-v" style="left: 173px;"></div>
+    <div class="s10-grid-v" style="left: 546px;"></div>
+    <div class="s10-grid-v" style="left: 1024px;"></div>
+    <div class="s10-grid-v" style="left: 1221px;"></div>
+    <div class="s10-grid-h" style="top: 303px;"></div>
+    <div class="s10-grid-h" style="top: 391px;"></div>
+
+    <div id="s10-dock" class="s10-widget">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#111"/><circle cx="18" cy="16" r="3" fill="#111"/></svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    </div>
+
+    <div id="s10-seg" class="s10-widget">
+      <div class="s10-seg-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1a1a1a"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg></div>
+      <div class="s10-seg-btn active"><svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff"><rect x="4" y="8" width="11" height="11" rx="2"/><rect x="9" y="4" width="11" height="11" rx="2" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
+      <div class="s10-seg-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><circle cx="14" cy="8" r="2.5" fill="#1a1a1a"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="16" r="2.5" fill="#1a1a1a"/></svg></div>
+    </div>
+
+    <div id="s10-slider" class="s10-widget"><div class="s10-slider-track"><div class="s10-slider-fill"></div><div class="s10-slider-knob"></div></div></div>
+
+    <div id="s10-drop" class="s10-widget">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><div class="s10-bar" style="width:76px;"></div><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+      <div class="s10-bar" style="width:52px;"></div>
+      <div class="s10-bar" style="width:74px;"></div>
+    </div>
+
+    <div id="s10-cal" class="s10-widget">
+      <div class="s10-cal-top"><span class="s10-cal-dot"></span><span class="s10-cal-dot"></span><span class="s10-cal-dot"></span></div>
+      <div class="s10-cal-grid">
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell hi"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+      </div>
+    </div>
+
+    <div id="s10-media" class="s10-widget">
+      <div class="s10-media-thumb"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;"><div class="s10-bar" style="width:92%;height:7px;"></div><div class="s10-bar" style="width:65%;height:6px;opacity:0.7;"></div></div>
+    </div>
+
+    <div id="s10-swatch" class="s10-widget">
+      <div class="s10-sw" style="background:#2085ff;"></div>
+      <div class="s10-sw" style="background:#8bc2ff;"></div>
+      <div class="s10-sw" style="background:#d9dbe0;"></div>
+    </div>
+
+    <div id="s10-timeline" class="s10-widget">
+      <div class="s10-tl-row"><div class="s10-tl-dot"></div><div class="s10-tl-bar" style="width:356px;margin-left:38px;"></div><div class="s10-tl-bar" style="width:120px;"></div></div>
+      <div class="s10-tl-row"><div class="s10-tl-dot"></div><div class="s10-tl-bar" style="width:270px;margin-left:242px;"></div></div>
+    </div>
+
+    <div id="s10-headline"></div>
+    <svg id="s10-cursor" viewBox="0 0 24 24" fill="#2186ff"><path d="M5 3l15 9.5-7 1.8L9.5 21z"/></svg>
+  </div>
+
+  <!-- SCENE 11: Exact Clean White Dot-Grid Outro — Meet yubiru| -->
+  <div id="scene-11" class="scene dot-bg">
+    <svg id="s11-logo" viewBox="10 14 88 88" fill="none">
+      <g transform="translate(4 -2.45)">
+        <path fill="#15161b" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+        <path id="s11-wing" fill="#2f7bff" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+      </g>
+    </svg>
+    <div id="s11-text-wrap"><span id="s11-text"></span><span id="s11-caret"></span></div>
+  </div>
+</div>
+
+<div id="controls">
+  <button id="btn-play">Pause</button>
+  <input id="scrubber" type="range" min="0" max="35.22" step="0.01" value="0" />
+  <span class="time-label" id="time-label">0.00 / 35.22s</span>
+</div>
+
+<script>
+const DURATION = 35.22;
+const params = new URLSearchParams(location.search);
+const RENDER_MODE = params.get('render') === '1';
+if (RENDER_MODE) document.body.classList.add('render-mode');
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutExpo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t));
+const easeInOutCubic = t => { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+
+const elS12 = document.getElementById('scene-1-2');
+const elS3  = document.getElementById('scene-3');
+const elS4  = document.getElementById('scene-4');
+const elS5  = document.getElementById('scene-5');
+const elS6  = document.getElementById('scene-6');
+const elS7  = document.getElementById('scene-7');
+const elS8  = document.getElementById('scene-8');
+const elS9  = document.getElementById('scene-9');
+const elS10 = document.getElementById('scene-10');
+const elS11 = document.getElementById('scene-11');
+const allScenes = [elS12, elS3, elS4, elS5, elS6, elS7, elS8, elS9, elS10, elS11];
+function showScene(s) { for (const el of allScenes) el.classList.toggle('active', el === s); }
+
+// Scene 1 & 2
+const elS12Sky   = document.getElementById('s12-sky-img');
+const elS12Sun   = document.getElementById('s12-sunrise');
+const elS12Ctr   = document.getElementById('s12-center');
+const elS12Title = document.getElementById('s12-title');
+const elS12Caret = document.getElementById('s12-caret');
+const elS12Sub   = document.getElementById('s12-subtitle');
+const elS12Ball  = document.getElementById('s12-beachball');
+const elS12Cur   = document.getElementById('s12-cursor-badge');
+const s12Stickers = ['s12-st1','s12-st2','s12-st3','s12-st4','s12-st5'].map(id => document.getElementById(id));
+
+function renderScene12(t) {
+  showScene(elS12);
+  // Sunrise crossfades into blue sky clouds over 0.00..0.75s
+  elS12Sun.style.opacity = (1 - easeInOutCubic(clamp(t / 0.75))).toFixed(3);
+  const s2Cut = t >= 1.50;
+  const skyScale = s2Cut ? lerp(1.16, 1.24, clamp((t - 1.50) / 2.05)) : lerp(1.0, 1.06, clamp(t / 1.50));
+  elS12Sky.style.transform = `scale(${skyScale}) translateX(${-t * 8}px)`;
+
+  // Typing "Meet yubiru" from 0.05..0.80s
+  const full = 'Meet yubiru';
+  const chars = Math.round(clamp((t - 0.05) / 0.72) * full.length);
+  elS12Title.textContent = full.slice(0, chars);
+  elS12Caret.style.opacity = (t < 1.05 || Math.floor((t - 1.05) / 0.45) % 2 === 1) ? 1 : 0;
+
+  // Scene 1 -> Scene 2 punch-in zoom at t=1.50s (matches exact ref cut!)
+  elS12Ctr.style.transform = s2Cut ? 'scale(1.38)' : 'scale(0.92)';
+
+  // Floating stickers visible in Scene 1 (0.15..1.49s)
+  s12Stickers.forEach((st, i) => {
+    const pIn = easeOutCubic(clamp((t - (0.12 + i * 0.06)) / 0.35));
+    st.style.opacity = s2Cut ? 0 : pIn;
+    st.style.transform = `translateY(${Math.sin(t * 2.5 + i) * 6}px) scale(${lerp(0.7, 1, pIn)})`;
+  });
+
+  // Spinning rainbow beachball
+  elS12Ball.style.opacity = t >= 0.45 ? 1 : 0;
+  elS12Ball.style.transform = `rotate(${t * 260}deg) scale(${s2Cut ? 1.15 : 0.65})`;
+  elS12Ball.style.left = s2Cut ? '954px' : '742px';
+  elS12Ball.style.top  = s2Cut ? '128px' : '232px';
+
+  // Subtitle typing word-by-word in Scene 2 (1.58..3.30s)
+  if (s2Cut) {
+    const words = ['an','ai','with','eyes','&','hands','on','your','mac','&','pc'];
+    const n = Math.min(words.length, Math.floor(clamp((t - 1.58) / 1.65) * (words.length + 1)));
+    elS12Sub.textContent = words.slice(0, n).join(' ');
+  } else {
+    elS12Sub.textContent = '';
+  }
+
+  // Blue cursor + pill badge glides in at t=2.05..3.50s
+  const cp = easeOutExpo(clamp((t - 2.05) / 0.55));
+  elS12Cur.style.opacity = s2Cut ? cp : 0;
+  elS12Cur.style.left = lerp(1040, 875, cp) + 'px';
+  elS12Cur.style.top  = lerp(475, 420, cp) + 'px';
+}
+
+// Scene 3: White dot-grid + Yubiru icon/pill + glossy blue orb reveal
+const elS3Stack = document.getElementById('s3-stack');
+const elS3Orb   = document.getElementById('s3-orb');
+const elS3Cur   = document.getElementById('s3-cursor');
+
+function renderScene3(t) {
+  showScene(elS3);
+  const pIn = easeOutCubic(clamp((t - 3.55) / 0.30));
+  elS3Stack.style.transform = `translateY(${lerp(28, 0, pIn)}px) scale(${lerp(0.82, 1, pIn)})`;
+  elS3Stack.style.opacity = pIn;
+
+  // Pointer moves across pill at 4.35..5.20s
+  const curP = clamp((t - 4.35) / 0.85);
+  elS3Cur.style.opacity = (t >= 4.32 && t < 5.25) ? 1 : 0;
+  elS3Cur.style.left = lerp(940, 560, easeInOutCubic(curP)) + 'px';
+  elS3Cur.style.top  = lerp(420, 445, Math.sin(curP * Math.PI)) + 'px';
+
+  // Glossy blue glass orb expands radially at 5.20..5.55s
+  const orbP = easeInOutCubic(clamp((t - 5.20) / 0.35));
+  elS3Orb.style.transform = `translate(-50%, -50%) scale(${(orbP * 3.1).toFixed(3)})`;
+}
+
+// Scene 4: macOS Desktop Showcase
+const elS4Warm = document.getElementById('s4-warm-flash');
+const elS4W1   = document.getElementById('s4-w1');
+const elS4W2   = document.getElementById('s4-w2');
+const elS4W3   = document.getElementById('s4-w3');
+const elS4Lap  = document.getElementById('s4-laptop-text');
+
+function renderScene4(t) {
+  showScene(elS4);
+  // Brief warm wallpaper flash at 7.10..7.70s (matches ref!)
+  const wFlash = (t >= 7.05 && t <= 7.75) ? Math.sin(clamp((t - 7.05) / 0.70) * Math.PI) : 0;
+  elS4Warm.style.opacity = (wFlash * 0.85).toFixed(3);
+
+  const i1 = clamp(Math.floor((t - 5.55) * 15) + 1, 1, 45);
+  const i2 = clamp(Math.floor((t - 5.55) * 12) + 1, 1, 33);
+  const i3 = clamp(Math.floor((t - 5.55) * 20) + 1, 1, 69);
+  const s1 = `../assets/yubiru/s5b_pasta/${String(i1).padStart(4,'0')}.jpg`;
+  const s2 = `../assets/yubiru/s5c_winmac/${String(i2).padStart(4,'0')}.jpg`;
+  const s3 = `../assets/yubiru/s5a_sheets/${String(i3).padStart(4,'0')}.jpg`;
+  if (elS4W1.dataset.src !== s1) { elS4W1.src = s1; elS4W1.dataset.src = s1; }
+  if (elS4W2.dataset.src !== s2) { elS4W2.src = s2; elS4W2.dataset.src = s2; }
+  if (elS4W3.dataset.src !== s3) { elS4W3.src = s3; elS4W3.dataset.src = s3; }
+  elS4Lap.style.opacity = easeOutCubic(clamp((t - 7.88) / 0.25));
+}
+
+// Scene 5: 3 Live App Demos + Blue/Orange Chat Bubbles
+const elS5WinWrap = document.getElementById('s5-win-wrap');
+const elS5Title   = document.getElementById('s5-win-title');
+const elS5Img     = document.getElementById('s5-win-img');
+const elS5Chat    = document.getElementById('s5-chat-wrap');
+const elS5User    = document.getElementById('s5-msg-user');
+const elS5Bot     = document.getElementById('s5-msg-bot');
+
+function renderScene5(t) {
+  showScene(elS5);
+  let src = '';
+  if (t < 10.55) {
+    elS5WinWrap.style.left = '124px';
+    elS5Chat.style.left = '790px';
+    elS5Title.textContent = 'Google Sheets';
+    elS5User.textContent = 'yubiru, ช่วยคิดคะแนนรวมกับตัดเกรดให้หน่อย';
+    elS5User.style.opacity = clamp((t - 8.65) / 0.15);
+    elS5Bot.style.opacity  = clamp((t - 8.85) / 0.15);
+    const idx = clamp(Math.floor((t - 8.35) * 30) + 1, 1, 69);
+    src = `../assets/yubiru/s5a_sheets/${String(idx).padStart(4,'0')}.jpg`;
+  } else if (t < 11.95) {
+    elS5WinWrap.style.left = '536px';
+    elS5Chat.style.left = '76px';
+    elS5Title.textContent = 'Photos · Notes';
+    elS5User.textContent = 'yubiru, จดวัตถุดิบจานนี้ลงโน้ตให้หน่อย';
+    elS5User.style.opacity = clamp((t - 10.65) / 0.12);
+    elS5Bot.style.opacity  = clamp((t - 10.80) / 0.12);
+    const idx = clamp(Math.floor((t - 10.55) * 30) + 1, 1, 45);
+    src = `../assets/yubiru/s5b_pasta/${String(idx).padStart(4,'0')}.jpg`;
+  } else {
+    elS5WinWrap.style.left = '124px';
+    elS5Chat.style.left = '790px';
+    elS5Title.textContent = 'Studio DAW';
+    elS5User.textContent = 'yubiru, ช่วยวางคอร์ดเปียโนให้หน่อย';
+    elS5User.style.opacity = clamp((t - 12.02) / 0.12);
+    elS5Bot.style.opacity  = clamp((t - 12.15) / 0.12);
+    const idx = clamp(Math.floor((t - 11.95) * 30) + 1, 1, 33);
+    src = `../assets/yubiru/s5c_winmac/${String(idx).padStart(4,'0')}.jpg`;
+  }
+  if (elS5Img.dataset.src !== src) { elS5Img.src = src; elS5Img.dataset.src = src; }
+}
+
+// Scene 6: Exact Apple Notes Highlight & Zoom-Out
+const elS6Cam = document.getElementById('s6-camera');
+const elS6HlBg = document.getElementById('s6-hl-bg');
+const elS6HlBlack = document.getElementById('s6-hl-black');
+
+function renderScene6(t) {
+  showScene(elS6);
+  const hlP = clamp((t - 13.22) / 1.33);
+  const hlPct = (easeOutCubic(hlP) * 95).toFixed(2) + '%';
+  elS6HlBg.style.width = hlPct;
+  elS6HlBlack.style.width = hlPct;
+
+  const zoomP = easeOutCubic(clamp((t - 13.86) / 0.26));
+  elS6Cam.style.transform = `translate(${lerp(40, 0, zoomP)}px, ${lerp(89, 0, zoomP)}px) scale(${lerp(3.06, 1.0, zoomP)})`;
+}
+
+// Scene 7: Exact 16-Dot Brackets -> 16-Dot Colorful Circle
+const s7Ctx = document.getElementById('s7-canvas').getContext('2d');
+const elS7Text = document.getElementById('s7-text');
+const S7_BRACKET_PTS = [
+  [347, 206], [930, 205],
+  [338, 268], [397, 268], [498, 268],
+  [777, 268], [880, 268], [935, 268],
+  [341, 448], [397, 448], [499, 448],
+  [777, 448], [880, 448], [935, 448],
+  [347, 511], [930, 511],
+];
+const S7_CIRCLE_COLORS = [
+  [245, 190, 45], [105, 165, 248], [45, 157, 105], [222, 82, 76],
+  [54, 128, 245], [45, 157, 105], [245, 190, 45], [105, 165, 248],
+  [45, 157, 105], [222, 82, 76], [54, 128, 245], [245, 190, 45],
+  [105, 165, 248], [45, 157, 105], [222, 82, 76], [54, 128, 245],
+];
+
+function renderScene7(t) {
+  showScene(elS7);
+  s7Ctx.clearRect(0, 0, 1276, 718);
+  const cx = 637, cy = 358, R = 332;
+  const morphP = easeInOutCubic(clamp((t - 17.05) / 0.35));
+  const rotRad = ((t - 18.4) * 5.0) * Math.PI / 180;
+
+  for (let i = 0; i < 16; i++) {
+    const [bx, by] = S7_BRACKET_PTS[i];
+    const ang = (-174 + i * 22.5) * Math.PI / 180 + rotRad;
+    const x = lerp(bx, cx + Math.cos(ang) * R, morphP);
+    const y = lerp(by, cy + Math.sin(ang) * R, morphP);
+    const [cr, cg, cb] = S7_CIRCLE_COLORS[i];
+    const r = Math.round(lerp(52, cr, morphP));
+    const g = Math.round(lerp(152, cg, morphP));
+    const b = Math.round(lerp(245, cb, morphP));
+    let alpha = 1;
+    if (t < 16.35 && (i === 0 || i === 1 || i === 14 || i === 15)) alpha = clamp((t - 16.20) / 0.15);
+    s7Ctx.beginPath();
+    s7Ctx.arc(x, y, lerp(6.2, 7.2, morphP), 0, Math.PI * 2);
+    s7Ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+    s7Ctx.fill();
+  }
+
+  if (t < 17.12) {
+    const words = [{ w:'Just', at:16.12 }, { w:'point', at:16.22 }, { w:'&amp;', at:16.35 }, { w:'speak.', at:16.52 }];
+    elS7Text.innerHTML = words.map(item => `<span class="s7-word" style="opacity:${clamp((t - item.at) / 0.18)};margin:0 5px;">${item.w}</span>`).join('');
+  } else {
+    const sentence = ['and', 'Yubiru', 'can', 'help', 'complete', 'the', 'work', 'for', 'you.'];
+    elS7Text.innerHTML = sentence.map((w, idx) => {
+      const p = clamp((t - (17.15 + idx * 0.11)) / 0.22);
+      const col = Math.round(lerp(175, 17, p));
+      return `<span class="s7-word" style="opacity:${p > 0.01 ? 1 : 0};color:rgb(${col},${col},${col});margin:0 3.5px;">${w}</span>`;
+    }).join('');
+  }
+}
+
+// Scene 8: Exact Split-Screen Black Card
+const elS8LeftImg = document.getElementById('s8-left-img');
+function renderScene8(t) {
+  showScene(elS8);
+  const idx = clamp(Math.floor((t - 19.90) * 30) + 1, 1, 111);
+  const src = `../assets/yubiru/s8_action/${String(idx).padStart(4,'0')}.jpg`;
+  if (elS8LeftImg.dataset.src !== src) { elS8LeftImg.src = src; elS8LeftImg.dataset.src = src; }
+
+  document.getElementById('s8-t-1').style.opacity    = t >= 19.95 ? 1 : 0;
+  document.getElementById('s8-ic-top').style.opacity = t >= 20.15 ? 1 : 0;
+  document.getElementById('s8-t-2').style.opacity    = t >= 20.32 ? 1 : 0;
+  document.getElementById('s8-ic-mid').style.opacity = t >= 20.52 ? 1 : 0;
+  document.getElementById('s8-t-3').style.opacity    = t >= 20.56 ? 1 : 0;
+
+  const exitP = easeInOutCubic(clamp((t - 23.22) / 0.30));
+  document.getElementById('s8-left-panel').style.transform  = `translateY(${-exitP * 220}px)`;
+  document.getElementById('s8-right-panel').style.transform = `translateY(${-exitP * 110}px)`;
+}
+
+// Scene 9: Exact Blue Sky + 3 Frosted Glass Hanging Cards
+const elS9Sky = document.getElementById('s9-sky');
+const elS9C1 = document.getElementById('s9-c1');
+const elS9C2 = document.getElementById('s9-c2');
+const elS9C3 = document.getElementById('s9-c3');
+
+function renderScene9(t) {
+  showScene(elS9);
+  elS9Sky.style.transform = `translateX(${-(t - 23.50) * 8}px) scale(1.04)`;
+
+  const c1In = easeOutCubic(clamp((t - 23.50) / 0.30));
+  const c1Out = easeInOutCubic(clamp((t - 24.55) / 0.40));
+  elS9C1.style.transform = `translateY(${lerp(340, 294, c1In) - c1Out * 420}px)`;
+  elS9C1.style.opacity = t < 25.0 ? 1 : 0;
+
+  const c2In = easeOutCubic(clamp((t - 24.85) / 0.45));
+  const c2Out = easeInOutCubic(clamp((t - 25.85) / 0.40));
+  elS9C2.style.transform = `translateY(${lerp(680, 294, c2In) - c2Out * 420}px)`;
+  elS9C2.style.opacity = (t >= 24.82 && t < 26.32) ? 1 : 0;
+
+  const c3In = easeOutCubic(clamp((t - 26.15) / 0.48));
+  elS9C3.style.transform = `translateY(${lerp(680, 284, c3In)}px)`;
+  elS9C3.style.opacity = t >= 26.10 ? 1 : 0;
+}
+
+// Scene 10: Exact Blue/Gray UI Grid + Kinetic Type
+const elS10Head = document.getElementById('s10-headline');
+const elS10Cur = document.getElementById('s10-cursor');
+
+function renderScene10(t) {
+  showScene(elS10);
+  const settle = easeOutCubic(clamp((t - 28.90) / 0.35));
+  const tilt = (1 - settle) * 4;
+  document.getElementById('s10-dock').style.transform = `rotate(${-tilt}deg)`;
+  document.getElementById('s10-cal').style.transform = `rotate(${tilt}deg)`;
+  document.getElementById('s10-timeline').style.transform = `rotate(${tilt * 0.5}deg)`;
+
+  if (t < 30.10) {
+    const chars = Math.max(1, Math.min(4, Math.ceil(clamp((t - 28.92) / 0.25) * 4)));
+    elS10Head.innerHTML = `<span>your </span><span class="s10-apps-stroke">${'apps'.slice(0, chars)}</span>`;
+    elS10Cur.style.left = lerp(710, 725, settle) + 'px';
+    elS10Cur.style.top  = lerp(420, 405, settle) + 'px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 31.50) {
+    const sweep = clamp((t - 30.15) / 1.15);
+    const cx = lerp(580, 995, sweep);
+    const spans = 'workflow'.split('').map((ch, i) => {
+      const lift = Math.max(0, 1 - Math.abs(cx - (565 + i * 52)) / 95) * -14;
+      return `<span class="s10-wf-char" style="transform:translateY(${lift.toFixed(1)}px)">${ch}</span>`;
+    }).join('');
+    elS10Head.innerHTML = `<span>your </span>${spans}`;
+    elS10Cur.style.left = cx + 'px';
+    elS10Cur.style.top = '402px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 32.30) {
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">ai buddy</span>`;
+    elS10Cur.style.left = '1135px';
+    elS10Cur.style.top = '286px';
+    elS10Cur.style.opacity = 1;
+  } else {
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">yubiru</span>`;
+    elS10Cur.style.opacity = 0;
+  }
+}
+
+// Scene 11: Exact Clean White Outro — Meet yubiru|
+const elS11Text  = document.getElementById('s11-text');
+const elS11Caret = document.getElementById('s11-caret');
+const elS11Wing  = document.getElementById('s11-wing');
+
+function renderScene11(t) {
+  showScene(elS11);
+  const full = 'Meet yubiru';
+  const count = Math.max(5, Math.round(5 + clamp((t - 32.55) / 0.65) * (full.length - 5)));
+  elS11Text.textContent = full.slice(0, count);
+
+  const pulse = (t >= 32.95 && t <= 33.15) ? Math.sin(((t - 32.95) / 0.20) * Math.PI) : 0;
+  elS11Wing.style.transform = `translate(${pulse * 4}px, ${pulse * 3}px)`;
+
+  let caretOn = true;
+  if (t >= 33.30) caretOn = (Math.floor((t - 33.30) / 0.45) % 2 === 1) && t < 34.80;
+  elS11Caret.style.opacity = caretOn ? 1 : 0;
+}
+
+window.renderFrame = function(tSec) {
+  const t = clamp(tSec, 0, DURATION);
+  if (t < 3.55)       renderScene12(t);
+  else if (t < 5.55)  renderScene3(t);
+  else if (t < 8.35)  renderScene4(t);
+  else if (t < 12.95) renderScene5(t);
+  else if (t < 16.15) renderScene6(t);
+  else if (t < 19.95) renderScene7(t);
+  else if (t < 23.55) renderScene8(t);
+  else if (t < 28.95) renderScene9(t);
+  else if (t < 32.55) renderScene10(t);
+  else                renderScene11(t);
+};
+
+function fitStage() {
+  if (RENDER_MODE) return;
+  const s = Math.min(window.innerWidth / 1276, window.innerHeight / 718);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+if (!RENDER_MODE) {
+  let playing = true, curT = 0, lastNow = performance.now();
+  const scrubber = document.getElementById('scrubber');
+  const timeLabel = document.getElementById('time-label');
+  const btnPlay = document.getElementById('btn-play');
+  btnPlay.onclick = () => { playing = !playing; btnPlay.textContent = playing ? 'Pause' : 'Play'; lastNow = performance.now(); };
+  scrubber.oninput = () => { curT = parseFloat(scrubber.value); window.renderFrame(curT); timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`; };
+  function tick(now) {
+    if (playing) {
+      curT = (curT + (now - lastNow) / 1000) % DURATION;
+      scrubber.value = curT.toFixed(2);
+      timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`;
+      window.renderFrame(curT);
+    }
+    lastNow = now;
+    requestAnimationFrame(tick);
+  }
+  window.renderFrame(0);
+  requestAnimationFrame(tick);
+} else {
+  window.renderFrame(0);
+}
+
+document.fonts.ready.then(() => { window.__READY__ = true; });
+</script>
+</body>
+</html>

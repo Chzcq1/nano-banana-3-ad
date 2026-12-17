@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yubiru — AI with Eyes and Hands (Launch Film)</title>
+<link rel="stylesheet" href="../assets/yubiru/fonts/fonts.css" />
+<style>
+  :root {
+    --paper: #f6f3ec;
+    --paper-2: #ede8dd;
+    --card: #ffffff;
+    --ink: #161614;
+    --ink-2: #66635b;
+    --ink-3: #9a958b;
+    --amber: #e66b2b;
+    --amber-soft: #fcd6b8;
+    --amber-wash: rgba(230, 107, 43, 0.14);
+    --terracotta: #c85524;
+    --line: rgba(22, 22, 20, 0.12);
+    --line-strong: rgba(22, 22, 20, 0.22);
+    --sans: "Geist", "Anuphan", "Noto Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+    --serif: "Instrument Serif", "Noto Serif Thai", Georgia, serif;
+    --mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #141412;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    font-family: var(--sans);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body.render-mode {
+    background: var(--paper);
+    display: block;
+  }
+  #stage {
+    position: relative;
+    width: 1276px;
+    height: 718px;
+    overflow: hidden;
+    background: var(--paper);
+    transform-origin: center center;
+  }
+  body.render-mode #stage { transform: none !important; }
+
+  /* Subtle 35mm Editorial Film Grain overlay */
+  #film-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 900;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Tactile paper dot-grid */
+  .paper-dots {
+    background-color: var(--paper);
+    background-image: radial-gradient(rgba(22, 22, 20, 0.11) 1.2px, transparent 1.2px);
+    background-size: 22px 22px;
+    background-position: 10px 10px;
+  }
+
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow: hidden;
+  }
+  .scene.active { display: block; }
+
+  /* Compact Yubiru Status Capsule (from Yubiru UI persona) */
+  .yb-capsule {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 36px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: #161614;
+    color: #f6f3ec;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    box-shadow: 0 10px 28px rgba(22, 22, 20, 0.18), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+  .yb-bars {
+    display: flex; align-items: center; gap: 2.5px; height: 14px;
+  }
+  .yb-bars i {
+    display: block; width: 2.5px; border-radius: 2px; background: var(--amber);
+  }
+
+  /* ==================== SCENE 1 & 2: EDITORIAL SUNLIT INTRO ==================== */
+  #scene-1-2 {
+    background: radial-gradient(120% 95% at 50% 10%, #fdf8ee 0%, #f5efe2 52%, #e9decb 100%);
+  }
+  #s12-sunwash {
+    position: absolute;
+    inset: -10%;
+    background:
+      radial-gradient(circle at 22% 24%, rgba(230, 107, 43, 0.22) 0%, transparent 48%),
+      radial-gradient(circle at 80% 78%, rgba(217, 155, 56, 0.20) 0%, transparent 52%);
+    pointer-events: none;
+  }
+  .s12-gallery-frame {
+    position: absolute;
+    inset: 24px;
+    border: 1px solid rgba(22, 22, 20, 0.11);
+    pointer-events: none;
+  }
+  .s12-corner-meta {
+    position: absolute;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-2);
+    text-transform: uppercase;
+  }
+  .s12-float-card {
+    position: absolute;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(22, 22, 20, 0.11);
+    box-shadow: 0 14px 36px rgba(22, 22, 20, 0.08);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    will-change: transform, opacity;
+  }
+  .s12-float-dot {
+    width: 24px; height: 24px; border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  #s12-hero-lockup {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+  }
+  #s12-logo-svg {
+    width: 72px; height: 72px;
+    margin-bottom: 14px;
+  }
+  #s12-title-row {
+    display: flex;
+    align-items: center;
+    font-size: 86px;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    color: var(--ink);
+  }
+  #s12-caret {
+    display: inline-block;
+    width: 5px;
+    height: 82px;
+    background: var(--amber);
+    margin-left: 6px;
+    border-radius: 2px;
+  }
+  #s12-subtitle {
+    margin-top: 18px;
+    font-size: 24px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    color: var(--ink-2);
+    min-height: 34px;
+  }
+  #s12-subtitle em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 29px;
+    color: var(--ink);
+    padding: 0 3px;
+  }
+  #s12-cursor-pill {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    will-change: transform, opacity;
+  }
+
+  /* ==================== SCENE 3: CAPSULE + GUIDANCE RING TRANSITION ==================== */
+  #s3-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  #s3-voice-bubble {
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 20, 0.12);
+    border-radius: 999px;
+    padding: 12px 26px;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(22, 22, 20, 0.08);
+    will-change: transform, opacity;
+  }
+  #s3-ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 1276px;
+    height: 718px;
+    pointer-events: none;
+  }
+  #s3-reveal-circle {
+    position: absolute;
+    inset: 0;
+    background: #1b1b19;
+    clip-path: circle(0% at 50% 50%);
+    pointer-events: none;
+  }
+
+  /* ==================== SCENE 4: BREAKING THE GLASS WALL ==================== */
+  #scene-4 {
+    background: var(--paper);
+  }
+  .s4-frame {
+    position: absolute;
+    left: 78px;
+    top: 48px;
+    width: 1120px;
+    height: 556px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #232321;
+    border: 1px solid rgba(22, 22, 20, 0.14);
+    box-shadow: 0 24px 60px rgba(22, 22, 20, 0.12);
+  }
+  #s4-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.04) sepia(0.06);
+  }
+  .s4-top-bar {
+    position: absolute;
+    left: 20px; right: 20px; top: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .s4-index {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #f6f3ec;
+    background: rgba(22, 22, 20, 0.72);
+    backdrop-filter: blur(8px);
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .s4-caption-bar {
+    position: absolute;
+    left: 78px;
+    right: 78px;
+    bottom: 24px;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+  }
+  .s4-quote {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .s4-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ==================== SCENE 5: 3 LIVE YUBIRU PRODUCT DEMOS ==================== */
+  #scene-5 {
+    background: var(--paper);
+  }
+  #s5-top-capsule {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+  .s5-stage-grid {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 98px;
+    height: 540px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+  }
+  .s5-stage-grid.reverse {
+    flex-direction: row-reverse;
+  }
+  .s5-window {
+    width: 740px;
+    height: 462px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 20, 0.14);
+    box-shadow: 0 22px 54px rgba(22, 22, 20, 0.11);
+    flex-shrink: 0;
+    position: relative;
+  }
+  .s5-window img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .s5-side {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .s5-kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .s5-voice-card {
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 20, 0.12);
+    border-radius: 16px;
+    padding: 18px 22px;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+    box-shadow: 0 12px 32px rgba(22, 22, 20, 0.06);
+  }
+  .s5-status-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .s5-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .s5-pill-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--amber);
+  }
+  .s5-os-pill {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  /* ==================== SCENE 6: EDITORIAL MANIFESTO NOTE ==================== */
+  #s6-camera {
+    position: absolute;
+    inset: 0;
+    transform-origin: 638px 344px;
+    will-change: transform;
+  }
+  .notes-card {
+    position: absolute;
+    left: 398px;
+    top: 62px;
+    width: 480px;
+    height: 594px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 18px 48px rgba(22, 22, 20, 0.08), 0 1px 4px rgba(22, 22, 20, 0.06);
+    border: 1px solid rgba(22, 22, 20, 0.08);
+    overflow: hidden;
+  }
+  .notes-header {
+    height: 38px;
+    background: #efeae0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 1px solid rgba(22, 22, 20, 0.07);
+  }
+  .notes-dots {
+    position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+    display: flex; gap: 7px;
+  }
+  .notes-dot { width: 10px; height: 10px; border-radius: 50%; background: #d4cec2; }
+  .notes-dot.a { background: var(--amber); }
+  .notes-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: var(--ink-2);
+  }
+  .notes-body {
+    padding: 16px 24px 18px 24px;
+    font-family: var(--sans);
+    font-size: 17.6px;
+    font-weight: 400;
+    line-height: 1.46;
+    letter-spacing: -0.02em;
+    color: #9b968c;
+  }
+  .notes-line {
+    white-space: nowrap;
+    position: relative;
+    height: 26.8px;
+  }
+  .notes-hl-wrap {
+    position: relative;
+    display: inline-block;
+  }
+  .notes-hl-bg {
+    position: absolute;
+    left: -5px; top: -1px; bottom: 0px;
+    background: var(--amber-soft);
+    border-radius: 3px;
+    width: 0%;
+    z-index: 0;
+  }
+  .notes-hl-text-gray { position: relative; z-index: 1; color: #9b968c; }
+  .notes-hl-text-black {
+    position: absolute; left: 0; top: 0; z-index: 2;
+    color: #161614; font-weight: 500;
+    overflow: hidden; white-space: nowrap; width: 0%;
+  }
+
+  /* ==================== SCENE 7: TACTILE FOCUS RING ==================== */
+  #s7-canvas { position: absolute; inset: 0; width: 1276px; height: 718px; }
+  #s7-text {
+    position: absolute; left: 0; right: 0; top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    font-family: var(--sans);
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    pointer-events: none;
+  }
+  #s7-text .s7-word { display: inline-block; }
+
+  /* ==================== SCENE 8: SPLIT-SCREEN "EYES & HANDS" ==================== */
+  #s8-left-panel {
+    position: absolute;
+    left: 75px; top: 75px;
+    width: 556px; height: 558px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid rgba(22, 22, 20, 0.14);
+    box-shadow: 0 18px 42px rgba(22, 22, 20, 0.08);
+    will-change: transform;
+  }
+  #s8-left-panel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  #s8-left-badge {
+    position: absolute; left: 16px; bottom: 16px;
+    background: rgba(22, 22, 20, 0.85); color: #f6f3ec;
+    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.05em;
+    padding: 6px 12px; border-radius: 999px;
+  }
+  #s8-right-panel {
+    position: absolute;
+    left: 647px; top: 75px;
+    width: 554px; height: 558px;
+    border-radius: 12px;
+    background-color: #161614;
+    background-image: radial-gradient(rgba(246, 243, 236, 0.22) 1.6px, transparent 1.6px);
+    background-size: 40px 40px;
+    background-position: 19px 19px;
+    overflow: hidden;
+    color: #f6f3ec;
+    will-change: transform;
+  }
+  .s8-row {
+    position: absolute;
+    left: 44px; right: 44px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 74px;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .s8-row em {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 84px;
+    color: var(--amber);
+    letter-spacing: -0.02em;
+  }
+  .s8-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 76px;
+    padding: 0 26px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(246, 243, 236, 0.24);
+    background: rgba(230, 107, 43, 0.16);
+  }
+  .s8-sub-tag {
+    position: absolute;
+    left: 44px;
+    bottom: 34px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.07em;
+    color: rgba(246, 243, 236, 0.62);
+    text-transform: uppercase;
+  }
+
+  /* ==================== SCENE 9: 35MM WARM LIGHT-WASH + HANGING CARDS ==================== */
+  #scene-9 {
+    background: radial-gradient(120% 100% at 50% 18%, #fdf6ea 0%, #f3e4cd 46%, #dfbfa0 100%);
+  }
+  #s9-glow {
+    position: absolute;
+    inset: -15%;
+    background:
+      radial-gradient(circle at 30% 35%, rgba(230, 107, 43, 0.28) 0%, transparent 45%),
+      radial-gradient(circle at 75% 65%, rgba(255, 250, 240, 0.72) 0%, transparent 50%);
+    will-change: transform;
+  }
+  .s9-card-wrap {
+    position: absolute;
+    left: 258px;
+    width: 760px;
+    height: 118px;
+    will-change: transform, opacity;
+  }
+  .s9-string {
+    position: absolute; left: 50%; bottom: 100%;
+    width: 1.5px; height: 640px;
+    background: linear-gradient(180deg, rgba(22,22,20,0.08), rgba(22,22,20,0.38));
+    transform: translateX(-50%);
+  }
+  .s9-pin {
+    position: absolute; left: 50%; top: -5px;
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--amber);
+    border: 2px solid #ffffff;
+    transform: translateX(-50%);
+    z-index: 3;
+  }
+  .s9-card {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    border: 1px solid rgba(22, 22, 20, 0.14);
+    background: rgba(255, 253, 248, 0.82);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 18px 46px rgba(22, 22, 20, 0.10), inset 0 1px 0 rgba(255,255,255,0.9);
+    display: flex; align-items: center;
+    padding: 0 26px; gap: 22px;
+    color: var(--ink);
+  }
+  .s9-icon-box {
+    width: 68px; height: 68px; border-radius: 16px;
+    background: var(--paper-2);
+    border: 1px solid rgba(22, 22, 20, 0.08);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .s9-card-title {
+    font-size: 26px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.2;
+  }
+  .s9-card-sub {
+    font-size: 17.5px; font-weight: 400; color: var(--ink-2); margin-top: 4px;
+  }
+
+  /* ==================== SCENE 10: TACTILE UI GRID + KINETIC TYPE ==================== */
+  #scene-10 { background-color: var(--paper); }
+  .s10-grid-v { position: absolute; top: 0; bottom: 0; width: 1px; background: rgba(22, 22, 20, 0.14); }
+  .s10-grid-h { position: absolute; left: 0; right: 0; height: 1px; background: rgba(22, 22, 20, 0.14); }
+  .s10-widget { position: absolute; will-change: transform; }
+  #s10-dock {
+    left: 145px; top: 75px; width: 67px; height: 194px;
+    border-radius: 12px;
+    background: #f2dfd0;
+    border: 1px solid rgba(230, 107, 43, 0.25);
+    box-shadow: 0 8px 22px rgba(22,22,20,0.05);
+    display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+    padding: 8px 0;
+  }
+  #s10-seg {
+    left: 433px; top: 123px; width: 222px; height: 61px;
+    border-radius: 12px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.08);
+    display: flex; align-items: center; padding: 6px; gap: 6px;
+  }
+  .s10-seg-btn {
+    flex: 1; height: 100%; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    background: #e3ddd0;
+  }
+  .s10-seg-btn.active {
+    background: var(--ink);
+    box-shadow: 0 2px 10px rgba(22,22,20,0.22);
+  }
+  #s10-slider {
+    left: 877px; top: 96px; width: 254px; height: 42px;
+    border-radius: 10px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.08);
+    display: flex; align-items: center; padding: 0 18px;
+  }
+  .s10-slider-track { position: relative; width: 100%; height: 8px; border-radius: 5px; background: #cfc9bc; }
+  .s10-slider-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 57%; border-radius: 5px; background: var(--amber); }
+  .s10-slider-knob {
+    position: absolute; left: 57%; top: 50%; width: 22px; height: 22px; border-radius: 50%;
+    background: #ffffff; border: 1.5px solid var(--ink);
+    transform: translate(-50%, -50%);
+  }
+  #s10-drop {
+    left: 997px; top: 175px; width: 158px; height: 83px;
+    border-radius: 10px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.08);
+    padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .s10-bar { height: 7px; border-radius: 4px; background: #c5bfb2; }
+  #s10-cal {
+    left: 91px; top: 505px; width: 148px; height: 142px;
+    border-radius: 12px; background: #ffffff;
+    border: 1px solid rgba(22,22,20,0.1); overflow: hidden;
+  }
+  .s10-cal-top {
+    height: 32px; background: #161614;
+    display: flex; align-items: center; padding-left: 12px; gap: 6px;
+  }
+  .s10-cal-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(246,243,236,0.55); }
+  .s10-cal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; padding: 14px 16px; }
+  .s10-cal-cell { width: 14px; height: 14px; border-radius: 3px; background: #e5e0d5; }
+  .s10-cal-cell.hi { background: var(--amber); }
+  #s10-media {
+    left: 335px; top: 518px; width: 170px; height: 61px;
+    border-radius: 10px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.08);
+    display: flex; align-items: center; padding: 10px 12px; gap: 12px;
+  }
+  .s10-media-thumb { width: 38px; height: 38px; border-radius: 7px; background: #cfc9bc; flex-shrink: 0; }
+  #s10-swatch {
+    left: 580px; top: 483px; width: 144px; height: 55px;
+    border-radius: 12px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.08);
+    display: flex; align-items: center; justify-content: space-between; padding: 9px 11px;
+  }
+  .s10-sw { width: 36px; height: 36px; border-radius: 7px; }
+  #s10-timeline {
+    left: 763px; top: 495px; width: 530px; height: 240px;
+    border-radius: 16px; background: #ede8dd;
+    border: 1px solid rgba(22,22,20,0.12);
+    padding: 58px 24px 0 24px; overflow: hidden;
+  }
+  .s10-tl-row { height: 76px; border-top: 1px solid rgba(22,22,20,0.1); display: flex; align-items: center; gap: 24px; }
+  .s10-tl-dot { width: 18px; height: 18px; border-radius: 50%; background: #a8a296; flex-shrink: 0; }
+  .s10-tl-bar { height: 48px; border-radius: 10px; background: #f2b78a; }
+
+  #s10-headline {
+    position: absolute; left: 0; right: 0; top: 303px; height: 88px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--sans); font-size: 82px; font-weight: 500;
+    letter-spacing: -0.035em; color: var(--ink); line-height: 88px; white-space: pre;
+  }
+  .s10-stroke { color: #fde4cf; -webkit-text-stroke: 1.8px var(--amber); }
+  .s10-selected {
+    background: var(--amber-soft);
+    padding: 0 12px 0 8px;
+    display: inline-block;
+    height: 88px; line-height: 88px;
+  }
+  .s10-wf-char { display: inline-block; will-change: transform; }
+  #s10-cursor { position: absolute; width: 30px; height: 30px; pointer-events: none; z-index: 10; }
+
+  /* ==================== SCENE 11: EDITORIAL OUTRO ==================== */
+  #s11-wrap {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  #s11-logo { width: 84px; height: 84px; margin-bottom: 14px; }
+  #s11-text-wrap {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 82px; font-weight: 500; letter-spacing: -0.045em; color: var(--ink); line-height: 1;
+  }
+  #s11-caret {
+    display: inline-block; width: 5.5px; height: 84px;
+    background: var(--amber); margin-left: 6px; border-radius: 2px;
+  }
+  #s11-tagline {
+    margin-top: 22px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 29px;
+    color: var(--ink-2);
+  }
+  #s11-meta {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  /* Interactive Controls */
+  #controls {
+    position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(22, 22, 20, 0.9); backdrop-filter: blur(12px);
+    color: #f6f3ec; padding: 8px 16px; border-radius: 999px;
+    display: flex; align-items: center; gap: 12px; font-size: 13px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.35); z-index: 9999;
+  }
+  body.render-mode #controls { display: none !important; }
+  #controls button {
+    background: var(--amber); color: #fff; border: none; border-radius: 999px;
+    padding: 5px 14px; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  }
+  #controls input[type="range"] { width: 280px; accent-color: var(--amber); }
+  #controls .time-label { font-variant-numeric: tabular-nums; min-width: 90px; opacity: 0.85; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="film-grain"></div>
+
+  <!-- SCENE 1 & 2: Editorial Sunlit Intro & Hero Lockup -->
+  <div id="scene-1-2" class="scene">
+    <div id="s12-sunwash"></div>
+    <div class="s12-gallery-frame"></div>
+    <div class="s12-corner-meta" style="left: 44px; top: 38px;">YUBIRU · 35MM LAUNCH</div>
+    <div class="s12-corner-meta" style="right: 44px; top: 38px;">MAC &amp; WINDOWS</div>
+    <div class="s12-corner-meta" style="left: 44px; bottom: 38px;">EYES &amp; HANDS</div>
+    <div class="s12-corner-meta" style="right: 44px; bottom: 38px;">YUBIRU.COM</div>
+
+    <!-- Floating Tactile App Cards (Scene 1) -->
+    <div id="s12-f1" class="s12-float-card" style="left: 110px; top: 128px;">
+      <span class="s12-float-dot" style="background:#e6f2ea;color:#1e7e46;">⊞</span> Google Sheets
+    </div>
+    <div id="s12-f2" class="s12-float-card" style="right: 130px; top: 146px;">
+      <span class="s12-float-dot" style="background:#fce8d8;color:#c85524;">♪</span> Studio DAW
+    </div>
+    <div id="s12-f3" class="s12-float-card" style="left: 148px; bottom: 132px;">
+      <span class="s12-float-dot" style="background:#efe8d4;color:#8a6b24;">✎</span> Notes
+    </div>
+    <div id="s12-f4" class="s12-float-card" style="right: 150px; bottom: 148px;">
+      <span class="s12-float-dot" style="background:#e6e3dc;color:#161614;">⌘</span> Mac &amp; Windows
+    </div>
+
+    <div id="s12-hero-lockup">
+      <svg id="s12-logo-svg" viewBox="10 14 88 88" fill="none">
+        <g transform="translate(4 -2.45)">
+          <path fill="#161614" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+          <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+        </g>
+      </svg>
+      <div id="s12-title-row"><span id="s12-title"></span><span id="s12-caret"></span></div>
+      <div id="s12-subtitle"></div>
+    </div>
+
+    <div id="s12-cursor-pill">
+      <svg width="24" height="24" viewBox="10 14 88 88" fill="none">
+        <g transform="translate(4 -2.45)">
+          <path fill="#161614" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+          <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+        </g>
+      </svg>
+      <div class="yb-capsule" style="height:32px;padding:0 12px;font-size:12.5px;">
+        <span class="yb-bars"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:11px"></i></span>
+        <span>กำลังดูหน้าจอ...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: Compact Status Capsule + Hand-Drawn Amber Guidance Ring -->
+  <div id="scene-3" class="scene paper-dots">
+    <div id="s3-center">
+      <div id="s3-cap" class="yb-capsule" style="height:44px;padding:0 20px;font-size:15px;">
+        <svg width="18" height="18" viewBox="10 14 88 88" fill="none">
+          <g transform="translate(4 -2.45)">
+            <path fill="#f6f3ec" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+            <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+          </g>
+        </svg>
+        <span class="yb-bars" id="s3-bars"><i style="height:7px"></i><i style="height:14px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:6px"></i></span>
+        <span>Yubiru · Guidance Mode</span>
+      </div>
+      <div id="s3-voice-bubble">“แค่พูดภาษาไทย ไม่ต้องแคปจอ”</div>
+    </div>
+    <svg id="s3-ring-svg" viewBox="0 0 1276 718" fill="none">
+      <ellipse id="s3-ring-path" cx="638" cy="359" rx="235" ry="118"
+        stroke="#e66b2b" stroke-width="5.5" stroke-linecap="round"
+        stroke-dasharray="1160" stroke-dashoffset="1160" />
+    </svg>
+    <div id="s3-reveal-circle"></div>
+  </div>
+
+  <!-- SCENE 4: Breaking the Glass Wall (Real Yubiru 50s Film Clip) -->
+  <div id="scene-4" class="scene">
+    <div class="s4-frame">
+      <img id="s4-img" src="../assets/yubiru/s4_glass/0001.jpg" alt="" />
+      <div class="s4-top-bar">
+        <span class="s4-index">01 · BREAKING THE GLASS WALL</span>
+        <div class="yb-capsule" style="height:32px;padding:0 13px;font-size:12px;">
+          <span class="yb-bars"><i style="height:6px"></i><i style="height:11px"></i><i style="height:8px"></i></span>
+          <span>Eyes + Hands</span>
+        </div>
+      </div>
+    </div>
+    <div class="s4-caption-bar">
+      <div class="s4-quote">“Because computers should understand our world, not the other way around.”</div>
+      <div class="s4-tag">Anti-Chatbox AI</div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: 3 Live Yubiru Product Demos (Real Footage) -->
+  <div id="scene-5" class="scene paper-dots">
+    <div id="s5-top-capsule" class="yb-capsule">
+      <svg width="16" height="16" viewBox="10 14 88 88" fill="none">
+        <g transform="translate(4 -2.45)">
+          <path fill="#f6f3ec" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+          <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+        </g>
+      </svg>
+      <span class="yb-bars"><i style="height:6px"></i><i style="height:12px"></i><i style="height:8px"></i><i style="height:10px"></i></span>
+      <span id="s5-cap-label">Yubiru · กำลังดูหน้าจอ</span>
+    </div>
+    <div id="s5-grid" class="s5-stage-grid">
+      <div class="s5-window">
+        <img id="s5-img" src="../assets/yubiru/s5a_sheets/0001.jpg" alt="" />
+      </div>
+      <div class="s5-side">
+        <div id="s5-kicker" class="s5-kicker">01 · GUIDANCE &amp; FORMULAS</div>
+        <div id="s5-voice" class="s5-voice-card">“ช่วยคิดคะแนนรวมกับตัดเกรดตามตารางนี้ให้หน่อย”</div>
+        <div class="s5-status-row">
+          <span class="s5-pill"><span class="s5-pill-dot"></span><span id="s5-status">วงกลมชี้จุด · ลงมือทำทันที</span></span>
+          <span class="s5-os-pill" id="s5-os">Mac &amp; Windows</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6: Editorial Paper Manifesto (Notes Zoom-Out, 100% HTML/CSS) -->
+  <div id="scene-6" class="scene paper-dots">
+    <div id="s6-camera">
+      <div class="notes-card">
+        <div class="notes-header">
+          <div class="notes-dots">
+            <span class="notes-dot a"></span>
+            <span class="notes-dot"></span>
+            <span class="notes-dot"></span>
+          </div>
+          <div class="notes-title">yubiru · manifesto.txt</div>
+        </div>
+        <div class="notes-body">
+          <div class="notes-line">Meet Yubiru — an AI with eyes and hands</div>
+          <div class="notes-line">that works right beside you on Mac &amp; Windows.</div>
+          <div class="notes-line">Because computers should understand our world,</div>
+          <div class="notes-line">not the other way around.</div>
+          <div class="notes-line">No more screenshots, copy-pasting, or</div>
+          <div class="notes-line">memorizing hidden menus and shortcuts.</div>
+          <div class="notes-line">Speak naturally in Thai. Circle what you mean.</div>
+          <div class="notes-line">
+            <span class="notes-hl-wrap">
+              <span class="notes-hl-bg" id="s6-hl-bg"></span>
+              <span class="notes-hl-text-gray">But Yubiru isn't another chat box.</span>
+              <span class="notes-hl-text-black" id="s6-hl-black">But Yubiru isn't another chat box.</span>
+            </span>
+          </div>
+          <div class="notes-line">It sees your live workspace in real time,</div>
+          <div class="notes-line">circles the exact button in Guidance Mode,</div>
+          <div class="notes-line">or steps in to complete the task alongside you.</div>
+          <div class="notes-line">Quiet, tactile, and never in your way.</div>
+          <div class="notes-line">Just a calm deskmate sitting next to you,</div>
+          <div class="notes-line">ready whenever you point and speak.</div>
+          <div class="notes-line">Your screen. Your workflow. Your deskmate.</div>
+          <div class="notes-line">Meet Yubiru.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7: Tactile Focus Ring (100% HTML/CSS/Canvas) -->
+  <div id="scene-7" class="scene paper-dots">
+    <canvas id="s7-canvas" width="1276" height="718"></canvas>
+    <div id="s7-text"></div>
+  </div>
+
+  <!-- SCENE 8: Split-Screen "Eyes & Hands on your screen" -->
+  <div id="scene-8" class="scene paper-dots">
+    <div id="s8-left-panel">
+      <img id="s8-left-img" src="../assets/yubiru/s8_action/0001.jpg" alt="" />
+      <div id="s8-left-badge">LIVE · AUTO-CALCULATING GRADES IN SHEETS</div>
+    </div>
+    <div id="s8-right-panel">
+      <div id="s8-r1" class="s8-row" style="top: 108px;">
+        <span>Eyes</span>
+        <span class="s8-badge-pill">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#e66b2b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3" fill="#e66b2b"/>
+          </svg>
+        </span>
+      </div>
+      <div id="s8-r2" class="s8-row" style="top: 234px;">
+        <span class="s8-badge-pill">
+          <svg width="38" height="38" viewBox="10 14 88 88" fill="none">
+            <g transform="translate(4 -2.45)">
+              <path fill="#f6f3ec" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+              <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+            </g>
+          </svg>
+        </span>
+        <span>&amp; <em>Hands</em></span>
+      </div>
+      <div id="s8-r3" class="s8-row" style="top: 368px; font-size: 66px;">
+        <span>on your screen</span>
+      </div>
+      <div class="s8-sub-tag">NOT ANOTHER CHAT BOX · MAC &amp; WINDOWS</div>
+    </div>
+  </div>
+
+  <!-- SCENE 9: 35mm Warm Light-Wash + 3 Hanging Tactile Cards -->
+  <div id="scene-9" class="scene">
+    <div id="s9-glow"></div>
+
+    <div id="s9-c1" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box" style="background:#fce8d8;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c85524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <div class="s9-card-title">Sees your workspace</div>
+          <div class="s9-card-sub">No more screenshots, copy-paste, or explaining context.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s9-c2" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box" style="background:#efe8d8;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" stroke="#e66b2b"/>
+          </svg>
+        </div>
+        <div>
+          <div class="s9-card-title">Points where to click</div>
+          <div class="s9-card-sub">Guidance Mode circles the exact button — calm and clear.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s9-c3" class="s9-card-wrap">
+      <div class="s9-string"></div>
+      <div class="s9-pin"></div>
+      <div class="s9-card">
+        <div class="s9-icon-box" style="background:#161614;">
+          <svg width="32" height="32" viewBox="10 14 88 88" fill="none">
+            <g transform="translate(4 -2.45)">
+              <path fill="#f6f3ec" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+              <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="s9-card-title">Works on Mac &amp; Windows</div>
+          <div class="s9-card-sub">Speak naturally in Thai. Your quiet deskmate handles the rest.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 10: Tactile Architectural Grid + Warm Widgets + Kinetic Type -->
+  <div id="scene-10" class="scene paper-dots">
+    <div class="s10-grid-v" style="left: 173px;"></div>
+    <div class="s10-grid-v" style="left: 546px;"></div>
+    <div class="s10-grid-v" style="left: 1024px;"></div>
+    <div class="s10-grid-v" style="left: 1221px;"></div>
+    <div class="s10-grid-h" style="top: 303px;"></div>
+    <div class="s10-grid-h" style="top: 391px;"></div>
+
+    <div id="s10-dock" class="s10-widget">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+      </svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c85524" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3" fill="#c85524"/><circle cx="18" cy="16" r="3" fill="#c85524"/>
+      </svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </div>
+
+    <div id="s10-seg" class="s10-widget">
+      <div class="s10-seg-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#161614"><path d="M5 3l14 9-6.5 1.5L9 20z"/></svg>
+      </div>
+      <div class="s10-seg-btn active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e66b2b" stroke-width="2.2"><circle cx="12" cy="12" r="7"/></svg>
+      </div>
+      <div class="s10-seg-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="8" x2="20" y2="8"/><circle cx="14" cy="8" r="2.5" fill="#161614"/>
+          <line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="16" r="2.5" fill="#161614"/>
+        </svg>
+      </div>
+    </div>
+
+    <div id="s10-slider" class="s10-widget">
+      <div class="s10-slider-track">
+        <div class="s10-slider-fill"></div>
+        <div class="s10-slider-knob"></div>
+      </div>
+    </div>
+
+    <div id="s10-drop" class="s10-widget">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div class="s10-bar" style="width:76px;"></div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#161614" stroke-width="2.4" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="s10-bar" style="width:52px;"></div>
+      <div class="s10-bar" style="width:74px;"></div>
+    </div>
+
+    <div id="s10-cal" class="s10-widget">
+      <div class="s10-cal-top">
+        <span class="s10-cal-dot" style="background:#e66b2b;"></span><span class="s10-cal-dot"></span><span class="s10-cal-dot"></span>
+      </div>
+      <div class="s10-cal-grid">
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell hi"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+        <div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div><div class="s10-cal-cell"></div>
+      </div>
+    </div>
+
+    <div id="s10-media" class="s10-widget">
+      <div class="s10-media-thumb"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+        <div class="s10-bar" style="width:92%;height:7px;"></div>
+        <div class="s10-bar" style="width:65%;height:6px;opacity:0.7;"></div>
+      </div>
+    </div>
+
+    <div id="s10-swatch" class="s10-widget">
+      <div class="s10-sw" style="background:#e66b2b;"></div>
+      <div class="s10-sw" style="background:#f2b78a;"></div>
+      <div class="s10-sw" style="background:#161614;"></div>
+    </div>
+
+    <div id="s10-timeline" class="s10-widget">
+      <div class="s10-tl-row">
+        <div class="s10-tl-dot"></div>
+        <div class="s10-tl-bar" style="width:356px;margin-left:24px;"></div>
+        <div class="s10-tl-bar" style="width:120px;background:#e66b2b;"></div>
+      </div>
+      <div class="s10-tl-row">
+        <div class="s10-tl-dot"></div>
+        <div class="s10-tl-bar" style="width:270px;margin-left:220px;background:#d8d2c5;"></div>
+      </div>
+    </div>
+
+    <div id="s10-headline"></div>
+
+    <svg id="s10-cursor" viewBox="10 14 88 88" fill="none">
+      <g transform="translate(4 -2.45)">
+        <path fill="#161614" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+        <path fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- SCENE 11: Editorial Outro — Meet yubiru| -->
+  <div id="scene-11" class="scene paper-dots">
+    <div id="s11-wrap">
+      <svg id="s11-logo" viewBox="10 14 88 88" fill="none">
+        <g transform="translate(4 -2.45)">
+          <path fill="#161614" d="M15.24 17.56A3.16 3.16 0 0 0 9.88 19.84L9.88 73.58A4.45 4.45 0 0 0 17.44 76.76L24.62 69.75A2.57 2.57 0 0 1 28.77 70.56L37.65 90.91A4.45 4.45 0 0 0 43.53 93.19L47.23 91.54A4.45 4.45 0 0 0 49.52 85.77L41.42 66.35A2.57 2.57 0 0 1 43.79 62.79L51.06 62.79A4.45 4.45 0 0 0 54.15 55.15Z"/>
+          <path id="s11-wing" fill="#e66b2b" d="M61.84 69.99A2.82 2.82 0 0 1 65.51 66.32L90.21 76.41A4.88 4.88 0 0 1 91.82 84.39L79.9 96.3A4.88 4.88 0 0 1 71.92 94.7Z"/>
+        </g>
+      </svg>
+      <div id="s11-text-wrap"><span id="s11-text"></span><span id="s11-caret"></span></div>
+      <div id="s11-tagline">Because computers should understand our world.</div>
+      <div id="s11-meta">yubiru.com · Mac &amp; Windows</div>
+    </div>
+  </div>
+</div>
+
+<div id="controls">
+  <button id="btn-play">Pause</button>
+  <input id="scrubber" type="range" min="0" max="35.22" step="0.01" value="0" />
+  <span class="time-label" id="time-label">0.00 / 35.22s</span>
+</div>
+
+<script>
+const DURATION = 35.22;
+const params = new URLSearchParams(location.search);
+const RENDER_MODE = params.get('render') === '1';
+if (RENDER_MODE) document.body.classList.add('render-mode');
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t), 3);
+const easeOutExpo = t => t >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp(t));
+const easeInOutCubic = t => { t = clamp(t); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+
+const elS12 = document.getElementById('scene-1-2');
+const elS3  = document.getElementById('scene-3');
+const elS4  = document.getElementById('scene-4');
+const elS5  = document.getElementById('scene-5');
+const elS6  = document.getElementById('scene-6');
+const elS7  = document.getElementById('scene-7');
+const elS8  = document.getElementById('scene-8');
+const elS9  = document.getElementById('scene-9');
+const elS10 = document.getElementById('scene-10');
+const elS11 = document.getElementById('scene-11');
+const allScenes = [elS12, elS3, elS4, elS5, elS6, elS7, elS8, elS9, elS10, elS11];
+
+function showScene(s) {
+  for (const el of allScenes) el.classList.toggle('active', el === s);
+}
+
+// Scene 1 & 2
+const elS12Title = document.getElementById('s12-title');
+const elS12Caret = document.getElementById('s12-caret');
+const elS12Sub   = document.getElementById('s12-subtitle');
+const elS12Lock  = document.getElementById('s12-hero-lockup');
+const elS12Cur   = document.getElementById('s12-cursor-pill');
+const s12Cards   = ['s12-f1','s12-f2','s12-f3','s12-f4'].map(id => document.getElementById(id));
+
+function renderScene12(t) {
+  showScene(elS12);
+  // Typing "Meet yubiru" from t=0.05 to t=0.85
+  const full = 'Meet yubiru';
+  const chars = Math.round(clamp((t - 0.05) / 0.78) * full.length);
+  elS12Title.textContent = full.slice(0, chars);
+  elS12Caret.style.opacity = (t < 1.1 || Math.floor(t * 2.4) % 2 === 0) ? 1 : 0;
+
+  // Floating cards fade in during S1 (0.1..1.45s) and disperse as S2 zooms in (1.50s)
+  const s2Zoom = easeOutCubic(clamp((t - 1.48) / 0.35));
+  elS12Lock.style.transform = `scale(${lerp(0.84, 1.08, s2Zoom)})`;
+
+  s12Cards.forEach((c, i) => {
+    const enter = easeOutCubic(clamp((t - (0.12 + i * 0.08)) / 0.45));
+    const exit  = easeInOutCubic(clamp((t - 1.42) / 0.30));
+    const dirX  = (i % 2 === 0 ? -1 : 1) * (40 * (1 - enter) + 120 * exit);
+    const dirY  = (i < 2 ? -1 : 1) * (25 * (1 - enter) + 60 * exit);
+    c.style.opacity = clamp(enter * (1 - exit));
+    c.style.transform = `translate(${dirX}px, ${dirY}px)`;
+  });
+
+  // Subtitle reveals in S2 (t=1.65..3.10)
+  if (t >= 1.62) {
+    const subP = clamp((t - 1.62) / 1.15);
+    const parts = [
+      'AI with ',
+      '<em>eyes &amp; hands</em>',
+      ' — for Mac &amp; Windows'
+    ];
+    if (subP < 0.25) elS12Sub.innerHTML = parts[0];
+    else if (subP < 0.62) elS12Sub.innerHTML = parts[0] + parts[1];
+    else elS12Sub.innerHTML = parts.join('');
+    elS12Sub.style.opacity = clamp((t - 1.62) / 0.25);
+  } else {
+    elS12Sub.innerHTML = '';
+  }
+
+  // Status capsule cursor glides in on right (t=2.10..3.50)
+  const cpIn = easeOutExpo(clamp((t - 2.08) / 0.55));
+  elS12Cur.style.opacity = cpIn;
+  elS12Cur.style.left = lerp(980, 845, cpIn) + 'px';
+  elS12Cur.style.top  = lerp(470, 412, cpIn) + 'px';
+}
+
+// Scene 3: Status Capsule + Hand-Drawn Amber Guidance Ring
+const elS3Cap = document.getElementById('s3-cap');
+const elS3Bub = document.getElementById('s3-voice-bubble');
+const elS3Ring = document.getElementById('s3-ring-path');
+const elS3Rev = document.getElementById('s3-reveal-circle');
+
+function renderScene3(t) {
+  showScene(elS3);
+  const pIn = easeOutCubic(clamp((t - 3.55) / 0.32));
+  elS3Cap.style.transform = `translateY(${lerp(24, 0, pIn)}px) scale(${lerp(0.9, 1, pIn)})`;
+  elS3Cap.style.opacity = pIn;
+
+  const bIn = easeOutCubic(clamp((t - 3.78) / 0.32));
+  elS3Bub.style.transform = `translateY(${lerp(18, 0, bIn)}px)`;
+  elS3Bub.style.opacity = bIn;
+
+  // Draw hand-drawn amber guidance ring around bubble (4.25s -> 5.05s)
+  const ringP = easeInOutCubic(clamp((t - 4.25) / 0.78));
+  elS3Ring.style.strokeDashoffset = (1160 * (1 - ringP)).toFixed(1);
+
+  // Radial dark gallery reveal into Scene 4 (5.18s -> 5.55s)
+  const revP = easeInOutCubic(clamp((t - 5.18) / 0.37));
+  elS3Rev.style.clipPath = `circle(${(revP * 85).toFixed(1)}% at 50% 50%)`;
+}
+
+// Scene 4: Breaking the Glass Wall (real vid3.mov clip)
+const elS4Img = document.getElementById('s4-img');
+function renderScene4(t) {
+  showScene(elS4);
+  const idx = clamp(Math.floor((t - 5.55) * 30) + 1, 1, 87);
+  const src = `../assets/yubiru/s4_glass/${String(idx).padStart(4, '0')}.jpg`;
+  if (elS4Img.dataset.src !== src) { elS4Img.src = src; elS4Img.dataset.src = src; }
+}
+
+// Scene 5: 3 Real Yubiru Live Product Demos
+const elS5Grid   = document.getElementById('s5-grid');
+const elS5Img    = document.getElementById('s5-img');
+const elS5Kick   = document.getElementById('s5-kicker');
+const elS5Voice  = document.getElementById('s5-voice');
+const elS5Status = document.getElementById('s5-status');
+const elS5CapLbl = document.getElementById('s5-cap-label');
+
+function renderScene5(t) {
+  showScene(elS5);
+  let src = '';
+  if (t < 10.55) {
+    elS5Grid.classList.remove('reverse');
+    const idx = clamp(Math.floor((t - 8.35) * 30) + 1, 1, 69);
+    src = `../assets/yubiru/s5a_sheets/${String(idx).padStart(4, '0')}.jpg`;
+    elS5CapLbl.textContent = 'Yubiru · กำลังดู Google Sheets';
+    elS5Kick.textContent   = '01 · CIRCLE & CALCULATE';
+    elS5Voice.textContent  = '“ช่วยคิดคะแนนรวมกับตัดเกรดตามตารางนี้ให้หน่อย”';
+    elS5Status.textContent = 'วงกลมชี้จุด · ลงมือทำทันที';
+  } else if (t < 11.95) {
+    elS5Grid.classList.add('reverse');
+    const idx = clamp(Math.floor((t - 10.55) * 30) + 1, 1, 45);
+    src = `../assets/yubiru/s5b_pasta/${String(idx).padStart(4, '0')}.jpg`;
+    elS5CapLbl.textContent = 'Yubiru · กำลังดูภาพบนจอ';
+    elS5Kick.textContent   = '02 · POINT AT ANYTHING';
+    elS5Voice.textContent  = '“จดวัตถุดิบจานนี้ลงโน้ตให้หน่อย”';
+    elS5Status.textContent = 'มองเห็นตรงหน้า · ไม่ต้องแคปจอ';
+  } else {
+    elS5Grid.classList.remove('reverse');
+    const idx = clamp(Math.floor((t - 11.95) * 30) + 1, 1, 33);
+    src = `../assets/yubiru/s5c_winmac/${String(idx).padStart(4, '0')}.jpg`;
+    elS5CapLbl.textContent = 'Yubiru · กำลังคลิก';
+    elS5Kick.textContent   = '03 · HANDS IN YOUR APPS';
+    elS5Voice.textContent  = '“ช่วยวางคอร์ดเปียโนในโปรเจกต์นี้ให้หน่อย”';
+    elS5Status.textContent = 'ลงมือทำเคียงข้างคุณ';
+  }
+  if (elS5Img.dataset.src !== src) { elS5Img.src = src; elS5Img.dataset.src = src; }
+}
+
+// Scene 6: Editorial Manifesto Note (100% HTML/CSS)
+const elS6Cam = document.getElementById('s6-camera');
+const elS6HlBg = document.getElementById('s6-hl-bg');
+const elS6HlBlack = document.getElementById('s6-hl-black');
+
+function renderScene6(t) {
+  showScene(elS6);
+  const hlP = clamp((t - 13.12) / 1.15);
+  const pct = (easeOutCubic(hlP) * 102).toFixed(2) + '%';
+  elS6HlBg.style.width = pct;
+  elS6HlBlack.style.width = pct;
+
+  const zoomP = easeOutCubic(clamp((t - 13.88) / 0.30));
+  const scale = lerp(2.85, 1.0, zoomP);
+  const ty = lerp(76, 0, zoomP);
+  elS6Cam.style.transform = `translate(0px, ${ty}px) scale(${scale})`;
+}
+
+// Scene 7: Tactile Editorial Focus Ring (100% HTML/CSS/Canvas)
+const s7Ctx = document.getElementById('s7-canvas').getContext('2d');
+const elS7Text = document.getElementById('s7-text');
+const S7_BRACKET_PTS = [
+  [347, 206], [930, 205],
+  [338, 268], [397, 268], [498, 268],
+  [777, 268], [880, 268], [935, 268],
+  [341, 448], [397, 448], [499, 448],
+  [777, 448], [880, 448], [935, 448],
+  [347, 511], [930, 511],
+];
+// Editorial warm tactile palette (zero neon!)
+const S7_EDITORIAL_COLORS = [
+  [230, 107, 43],  // amber
+  [22, 22, 20],    // charcoal
+  [140, 134, 122], // warm stone
+  [200, 85, 36],   // terracotta
+  [217, 155, 56],  // warm gold
+  [22, 22, 20],
+  [230, 107, 43],
+  [140, 134, 122],
+  [200, 85, 36],
+  [22, 22, 20],
+  [217, 155, 56],
+  [230, 107, 43],
+  [140, 134, 122],
+  [22, 22, 20],
+  [200, 85, 36],
+  [230, 107, 43],
+];
+
+function renderScene7(t) {
+  showScene(elS7);
+  s7Ctx.clearRect(0, 0, 1276, 718);
+  const cx = 638, cy = 359, R = 328;
+  const morphP = easeInOutCubic(clamp((t - 17.05) / 0.38));
+  const rotRad = ((t - 18.4) * 5.5) * Math.PI / 180;
+
+  for (let i = 0; i < 16; i++) {
+    const [bx, by] = S7_BRACKET_PTS[i];
+    const ang = (-174 + i * 22.5) * Math.PI / 180 + rotRad;
+    const x = lerp(bx, cx + Math.cos(ang) * R, morphP);
+    const y = lerp(by, cy + Math.sin(ang) * R, morphP);
+
+    const [cr, cg, cb] = S7_EDITORIAL_COLORS[i];
+    const r = Math.round(lerp(230, cr, morphP));
+    const g = Math.round(lerp(107, cg, morphP));
+    const b = Math.round(lerp(43, cb, morphP));
+
+    let alpha = 1;
+    if (t < 16.35 && (i === 0 || i === 1 || i === 14 || i === 15)) {
+      alpha = clamp((t - 16.18) / 0.16);
+    }
+    s7Ctx.beginPath();
+    s7Ctx.arc(x, y, lerp(6.0, 7.0, morphP), 0, Math.PI * 2);
+    s7Ctx.fillStyle = `rgba(${r},${g},${b},${alpha})`;
+    s7Ctx.fill();
+  }
+
+  if (t < 17.12) {
+    const words = [
+      { w: 'Just', at: 16.12 },
+      { w: 'point', at: 16.25 },
+      { w: '&amp;', at: 16.40 },
+      { w: 'speak.', at: 16.55 },
+    ];
+    elS7Text.innerHTML = words.map(item => {
+      const p = clamp((t - item.at) / 0.18);
+      return `<span class="s7-word" style="opacity:${p};margin:0 5px;">${item.w}</span>`;
+    }).join('');
+  } else {
+    const sentence = ['and', 'Yubiru', 'sees', 'your', 'screen', 'and', 'works', 'right', 'beside', 'you.'];
+    elS7Text.innerHTML = sentence.map((w, idx) => {
+      const p = clamp((t - (17.15 + idx * 0.11)) / 0.22);
+      const col = Math.round(lerp(175, 22, p));
+      return `<span class="s7-word" style="opacity:${p > 0.01 ? 1 : 0};color:rgb(${col},${col},${col});margin:0 3.5px;">${w}</span>`;
+    }).join('');
+  }
+}
+
+// Scene 8: Split-Screen "Eyes & Hands on your screen"
+const elS8LeftImg = document.getElementById('s8-left-img');
+const elS8LeftPan = document.getElementById('s8-left-panel');
+const elS8RightPan = document.getElementById('s8-right-panel');
+const elS8R1 = document.getElementById('s8-r1');
+const elS8R2 = document.getElementById('s8-r2');
+const elS8R3 = document.getElementById('s8-r3');
+
+function renderScene8(t) {
+  showScene(elS8);
+  const idx = clamp(Math.floor((t - 19.90) * 30) + 1, 1, 111);
+  const src = `../assets/yubiru/s8_action/${String(idx).padStart(4, '0')}.jpg`;
+  if (elS8LeftImg.dataset.src !== src) { elS8LeftImg.src = src; elS8LeftImg.dataset.src = src; }
+
+  elS8R1.style.opacity = easeOutCubic(clamp((t - 19.95) / 0.20));
+  elS8R2.style.opacity = easeOutCubic(clamp((t - 20.25) / 0.22));
+  elS8R3.style.opacity = easeOutCubic(clamp((t - 20.55) / 0.22));
+
+  const exitP = easeInOutCubic(clamp((t - 23.20) / 0.32));
+  elS8LeftPan.style.transform  = `translateY(${-exitP * 240}px)`;
+  elS8RightPan.style.transform = `translateY(${-exitP * 140}px)`;
+}
+
+// Scene 9: 35mm Warm Light-Wash + 3 Hanging Tactile Cards
+const elS9Glow = document.getElementById('s9-glow');
+const elS9C1 = document.getElementById('s9-c1');
+const elS9C2 = document.getElementById('s9-c2');
+const elS9C3 = document.getElementById('s9-c3');
+
+function renderScene9(t) {
+  showScene(elS9);
+  const drift = (t - 23.50) * 14;
+  elS9Glow.style.transform = `translate(${-drift}px, ${Math.sin(t) * 8}px)`;
+
+  const c1In = easeOutCubic(clamp((t - 23.50) / 0.30));
+  const c1Out = easeInOutCubic(clamp((t - 24.55) / 0.40));
+  elS9C1.style.transform = `translateY(${lerp(350, 294, c1In) - c1Out * 440}px)`;
+  elS9C1.style.opacity = t < 25.02 ? 1 : 0;
+
+  const c2In = easeOutCubic(clamp((t - 24.85) / 0.45));
+  const c2Out = easeInOutCubic(clamp((t - 25.85) / 0.40));
+  elS9C2.style.transform = `translateY(${lerp(690, 294, c2In) - c2Out * 440}px)`;
+  elS9C2.style.opacity = (t >= 24.82 && t < 26.32) ? 1 : 0;
+
+  const c3In = easeOutCubic(clamp((t - 26.15) / 0.48));
+  elS9C3.style.transform = `translateY(${lerp(690, 294, c3In)}px)`;
+  elS9C3.style.opacity = t >= 26.10 ? 1 : 0;
+}
+
+// Scene 10: Tactile Grid + Kinetic Type
+const elS10Head = document.getElementById('s10-headline');
+const elS10Cur = document.getElementById('s10-cursor');
+
+function renderScene10(t) {
+  showScene(elS10);
+  const settle = easeOutCubic(clamp((t - 28.90) / 0.35));
+  const tilt = (1 - settle) * 4;
+  document.getElementById('s10-dock').style.transform = `rotate(${-tilt}deg)`;
+  document.getElementById('s10-cal').style.transform = `rotate(${tilt}deg)`;
+  document.getElementById('s10-timeline').style.transform = `rotate(${tilt * 0.5}deg)`;
+
+  if (t < 30.10) {
+    const chars = Math.max(1, Math.min(6, Math.ceil(clamp((t - 28.92) / 0.28) * 6)));
+    elS10Head.innerHTML = `<span>your </span><span class="s10-stroke">${'screen'.slice(0, chars)}</span>`;
+    elS10Cur.style.left = lerp(740, 765, settle) + 'px';
+    elS10Cur.style.top  = lerp(420, 405, settle) + 'px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 31.50) {
+    const sweep = clamp((t - 30.15) / 1.15);
+    const cx = lerp(560, 990, sweep);
+    const word = 'workflow';
+    const spans = word.split('').map((ch, i) => {
+      const dist = Math.abs(cx - (555 + i * 50));
+      const lift = Math.max(0, 1 - dist / 95) * -14;
+      return `<span class="s10-wf-char" style="transform:translateY(${lift.toFixed(1)}px)">${ch}</span>`;
+    }).join('');
+    elS10Head.innerHTML = `<span>your </span>${spans}`;
+    elS10Cur.style.left = cx + 'px';
+    elS10Cur.style.top = '402px';
+    elS10Cur.style.opacity = 1;
+  } else if (t < 32.30) {
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">eyes &amp; hands</span>`;
+    elS10Cur.style.left = '1125px';
+    elS10Cur.style.top  = '282px';
+    elS10Cur.style.opacity = 1;
+  } else {
+    elS10Head.innerHTML = `<span>your </span><span class="s10-selected">deskmate</span>`;
+    elS10Cur.style.opacity = 0;
+  }
+}
+
+// Scene 11: Editorial Outro
+const elS11Text = document.getElementById('s11-text');
+const elS11Caret = document.getElementById('s11-caret');
+const elS11Wing = document.getElementById('s11-wing');
+const elS11Tag = document.getElementById('s11-tagline');
+const elS11Meta = document.getElementById('s11-meta');
+
+function renderScene11(t) {
+  showScene(elS11);
+  const full = 'Meet yubiru';
+  const count = Math.max(5, Math.round(5 + clamp((t - 32.55) / 0.62) * (full.length - 5)));
+  elS11Text.textContent = full.slice(0, count);
+
+  // Subtle wing pulse at 32.95..33.25
+  const pulse = (t >= 32.95 && t <= 33.25) ? Math.sin(((t - 32.95) / 0.30) * Math.PI) : 0;
+  elS11Wing.style.transform = `translate(${pulse * 4}px, ${pulse * 3}px)`;
+
+  let caretOn = true;
+  if (t >= 33.25) caretOn = (Math.floor((t - 33.25) / 0.45) % 2 === 1) && t < 34.85;
+  elS11Caret.style.opacity = caretOn ? 1 : 0;
+
+  const tagP = easeOutCubic(clamp((t - 33.20) / 0.45));
+  elS11Tag.style.opacity = tagP;
+  elS11Tag.style.transform = `translateY(${lerp(12, 0, tagP)}px)`;
+  elS11Meta.style.opacity = tagP * 0.85;
+}
+
+window.renderFrame = function(tSec) {
+  const t = clamp(tSec, 0, DURATION);
+  if (t < 3.55)       renderScene12(t);
+  else if (t < 5.55)  renderScene3(t);
+  else if (t < 8.35)  renderScene4(t);
+  else if (t < 12.95) renderScene5(t);
+  else if (t < 16.15) renderScene6(t);
+  else if (t < 19.95) renderScene7(t);
+  else if (t < 23.55) renderScene8(t);
+  else if (t < 28.95) renderScene9(t);
+  else if (t < 32.55) renderScene10(t);
+  else                renderScene11(t);
+};
+
+function fitStage() {
+  if (RENDER_MODE) return;
+  const s = Math.min(window.innerWidth / 1276, window.innerHeight / 718);
+  document.getElementById('stage').style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fitStage);
+fitStage();
+
+if (!RENDER_MODE) {
+  let playing = true, curT = 0, lastNow = performance.now();
+  const scrubber = document.getElementById('scrubber');
+  const timeLabel = document.getElementById('time-label');
+  const btnPlay = document.getElementById('btn-play');
+  btnPlay.onclick = () => { playing = !playing; btnPlay.textContent = playing ? 'Pause' : 'Play'; lastNow = performance.now(); };
+  scrubber.oninput = () => { curT = parseFloat(scrubber.value); window.renderFrame(curT); timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`; };
+  function tick(now) {
+    if (playing) {
+      curT = (curT + (now - lastNow) / 1000) % DURATION;
+      scrubber.value = curT.toFixed(2);
+      timeLabel.textContent = `${curT.toFixed(2)} / ${DURATION.toFixed(2)}s`;
+      window.renderFrame(curT);
+    }
+    lastNow = now;
+    requestAnimationFrame(tick);
+  }
+  window.renderFrame(0);
+  requestAnimationFrame(tick);
+} else {
+  window.renderFrame(0);
+}
+
+document.fonts.ready.then(() => { window.__READY__ = true; });
+</script>
+</body>
+</html>
